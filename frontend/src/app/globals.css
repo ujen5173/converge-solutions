@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fcfcfd;
+  --foreground: #0b1226;
+  --card: #ffffff;
+  --card-foreground: #0b1226;
+  --popover: #ffffff;
+  --popover-foreground: #0b1226;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f8;
+  --secondary-foreground: #0b1226;
+  --muted: #f1f3f7;
+  --muted-foreground: #5b6478;
+  --accent: #eef2f8;
+  --accent-foreground: #0b1226;
+  --destructive: #dc2626;
+  --border: #e4e7ee;
+  --input: #e4e7ee;
+  --ring: #2563eb;
+  --radius: 0.625rem;
+}
+
+/* Dark tokens applied to dark bands (hero, stats, CTA, footer) via class="dark" */
+.dark {
+  --background: #060b1a;
+  --foreground: #f4f6fb;
+  --card: #0d1730;
+  --card-foreground: #f4f6fb;
+  --popover: #0d1730;
+  --popover-foreground: #f4f6fb;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #16223f;
+  --secondary-foreground: #f4f6fb;
+  --muted: #131e3a;
+  --muted-foreground: #96a0b8;
+  --accent: #16223f;
+  --accent-foreground: #f4f6fb;
+  --destructive: #ef4444;
+  --border: rgba(148, 163, 200, 0.16);
+  --input: rgba(148, 163, 200, 0.22);
+  --ring: #3b82f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand */
+  --color-navy-950: #060b1a;
+  --color-navy-900: #0a1128;
+  --color-navy-800: #111b33;
+  --color-electric: #3b82f6;
+  --color-violet-brand: #8b5cf6;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  ::selection {
+    background: rgba(59, 130, 246, 0.25);
+  }
+}
+
+@layer utilities {
+  /* Blue → violet brand gradient text */
+  .text-gradient {
+    background: linear-gradient(92deg, #3b82f6 10%, #8b5cf6 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Dark band background with soft radial glows */
+  .band-dark {
+    background-color: #060b1a;
+    background-image:
+      radial-gradient(
+        55% 70% at 78% 12%,
+        rgba(59, 130, 246, 0.16),
+        transparent 60%
+      ),
+      radial-gradient(
+        45% 60% at 12% 85%,
+        rgba(139, 92, 246, 0.13),
+        transparent 60%
+      );
+  }
+
+  /* Faint blueprint grid overlay for dark bands */
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(148, 163, 200, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 200, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(
+      75% 75% at 50% 40%,
+      black 30%,
+      transparent 100%
+    );
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 48px -8px rgba(59, 130, 246, 0.35);
+  }
+}
+
+/* Infinite marquee (tech stack strip) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-slow {
+  animation-duration: 48s;
+}
+.marquee-paused:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Long-form CMS content (blog articles, legal pages) */
+.prose-converge {
+  @apply text-[0.99rem] leading-7 text-foreground/85;
+}
+.prose-converge h2 {
+  @apply mt-10 mb-4 font-display font-semibold text-foreground text-2xl tracking-tight;
+}
+.prose-converge h3 {
+  @apply mt-8 mb-3 font-display font-semibold text-foreground text-xl tracking-tight;
+}
+.prose-converge p {
+  @apply my-4;
+}
+.prose-converge ul,
+.prose-converge ol {
+  @apply space-y-2 my-4 pl-6;
+}
+.prose-converge ul {
+  @apply list-disc;
+}
+.prose-converge ol {
+  @apply list-decimal;
+}
+.prose-converge strong {
+  @apply font-semibold text-foreground;
+}
+.prose-converge a {
+  @apply text-primary underline underline-offset-4;
+}
+.prose-converge blockquote {
+  @apply border-l-2 border-primary/60 pl-4 italic text-muted-foreground my-6;
+}

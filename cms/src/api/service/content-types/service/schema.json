@@ -1,0 +1,79 @@
+{
+  "kind": "collectionType",
+  "collectionName": "services",
+  "info": {
+    "singularName": "service",
+    "pluralName": "services",
+    "displayName": "Service"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "icon": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "overview": {
+      "type": "text"
+    },
+    "offerings": {
+      "type": "json"
+    },
+    "benefits": {
+      "type": "component",
+      "component": "shared.feature",
+      "repeatable": true
+    },
+    "processSteps": {
+      "type": "component",
+      "component": "shared.process-step",
+      "repeatable": true
+    },
+    "caseStudyTitle": {
+      "type": "string"
+    },
+    "caseStudySummary": {
+      "type": "text"
+    },
+    "caseStudyResults": {
+      "type": "component",
+      "component": "shared.stat",
+      "repeatable": true
+    },
+    "faqs": {
+      "type": "component",
+      "component": "shared.faq",
+      "repeatable": true
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::project.project",
+      "mappedBy": "service"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroEyebrow": {
+      "type": "string"
+    },
+    "heroTitle": {
+      "type": "string"
+    },
+    "heroSubtitle": {
+      "type": "text"
+    },
+    "missionTitle": {
+      "type": "string"
+    },
+    "missionText": {
+      "type": "text"
+    },
+    "stats": {
+      "type": "component",
+      "component": "shared.stat",
+      "repeatable": true
+    },
+    "processTitle": {
+      "type": "string"
+    },
+    "processSteps": {
+      "type": "component",
+      "component": "shared.process-step",
+      "repeatable": true
+    },
+    "industriesTitle": {
+      "type": "string"
+    },
+    "industries": {
+      "type": "component",
+      "component": "shared.feature",
+      "repeatable": true
+    },
+    "whyUsTitle": {
+      "type": "string"
+    },
+    "whyUs": {
+      "type": "component",
+      "component": "shared.feature",
+      "repeatable": true
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

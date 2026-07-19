@@ -1,0 +1,64 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroTitle": {
+      "type": "string"
+    },
+    "heroText": {
+      "type": "text"
+    },
+    "storyTitle": {
+      "type": "string"
+    },
+    "storyText": {
+      "type": "text"
+    },
+    "globalTitle": {
+      "type": "string"
+    },
+    "globalText": {
+      "type": "text"
+    },
+    "milestonesTitle": {
+      "type": "string"
+    },
+    "milestones": {
+      "type": "component",
+      "component": "shared.milestone",
+      "repeatable": true
+    },
+    "valuesTitle": {
+      "type": "string"
+    },
+    "values": {
+      "type": "component",
+      "component": "shared.feature",
+      "repeatable": true
+    },
+    "team": {
+      "type": "component",
+      "component": "shared.team-member",
+      "repeatable": true
+    },
+    "stats": {
+      "type": "component",
+      "component": "shared.stat",
+      "repeatable": true
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}
