@@ -1,10 +1,4 @@
-"use client";
-
-import { RotateCw } from "lucide-react";
-import { useState } from "react";
-
 import type { TeamMember } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 function initials(name: string) {
   return name
@@ -15,79 +9,57 @@ function initials(name: string) {
 }
 
 /**
- * 3D flip card for team members: front shows who they are, the back flips
- * over to their bio and a personal hook. Hover-flips on desktop, tap-flips
- * on touch.
+ * Leadership card.
+ *
+ * This used to be a 3D hover-flip. It looked impressive in isolation and was
+ * awful in a grid: four cards spinning as the cursor crossed them, the bio
+ * unreadable while it moved, and no way to see a name and its story at once.
+ *
+ * The replacement shows the whole person up front — name, role, bio, and hook
+ * are all just there — so hover has nothing left to disclose and cannot reflow
+ * the grid. What's left is a lift, a warmed border, and a hairline that draws
+ * itself across the top edge: enough to confirm the pointer landed, not enough
+ * to compete with the text. Everything is CSS, so the card stays a server
+ * component and keyboard focus gets the identical treatment.
  */
 export function TeamCard({ member }: { member: TeamMember }) {
-  const [flipped, setFlipped] = useState(false);
-
-  const onClick = () => {
-    // Tap-to-flip for touch devices; desktop already flips on hover
-    if (!window.matchMedia("(hover: hover)").matches) {
-      setFlipped((f) => !f);
-    }
-  };
-
   return (
-    <div
-      className="group h-full min-h-80 cursor-pointer [perspective:1200px]"
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          setFlipped((f) => !f);
-        }
-      }}
-      aria-label={`${member.name}, ${member.role} flip for bio`}
+    <article
+      className="group relative flex flex-col bg-card p-6 border rounded-xl h-full
+                 transition-[transform,border-color,box-shadow] duration-500 ease-out
+                 hover:shadow-lg hover:border-primary/35 hover:-translate-y-1 motion-reduce:transform-none"
     >
-      <div
-        className={cn(
-          "relative h-full transition-transform duration-600 ease-out [transform-style:preserve-3d]",
-          "group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)]",
-          flipped && "[transform:rotateY(180deg)]",
-        )}
-      >
-        {/* Front */}
-        <div className="absolute inset-0 flex flex-col justify-center items-center bg-card p-6 border rounded-xl text-center [backface-visibility:hidden]">
-          <span className="flex justify-center items-center rounded-full size-20 font-display font-bold text-white text-xl dark band-dark">
-            {initials(member.name)}
-          </span>
-          <h3 className="mt-4 font-display font-semibold text-lg">
+      {/* Hairline accent that draws itself along the top edge on hover */}
+      <span
+        aria-hidden="true"
+        className="top-0 left-6 absolute bg-linear-to-r from-electric to-violet-brand rounded-full w-0 h-px
+                   transition-[width] duration-500 ease-out group-hover:w-[calc(100%-3rem)]"
+      />
+
+      <div className="flex items-center gap-4">
+        <span
+          aria-hidden="true"
+          className="flex justify-center items-center rounded-full size-14 font-display font-semibold text-white text-base shrink-0 dark band-dark
+                     transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
+        >
+          {initials(member.name)}
+        </span>
+        <div className="min-w-0">
+          <h3 className="font-display font-semibold text-base leading-snug">
             {member.name}
           </h3>
-          <p className="mt-0.5 font-medium text-primary text-sm">
-            {member.role}
-          </p>
-          <span className="inline-flex items-center gap-1.5 mt-5 text-muted-foreground text-xs">
-            <RotateCw className="size-3" />
-            Flip for the story
-          </span>
-        </div>
-
-        {/* Back */}
-        <div className="absolute inset-0 flex flex-col p-6 border border-white/10 rounded-xl text-white dark band-dark [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <div
-            className="absolute inset-0 grid-overlay rounded-xl"
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-col h-full">
-            <p className="font-display font-semibold text-electric text-sm">
-              {member.name}
-            </p>
-            <p className="flex-1 mt-3 text-white/80 text-sm leading-6">
-              {member.bio}
-            </p>
-            {member.funFact && (
-              <p className="mt-4 pt-3 border-white/10 border-t text-white/60 text-xs italic leading-5">
-                {member.funFact}
-              </p>
-            )}
-          </div>
+          <p className="mt-0.5 text-primary text-sm">{member.role}</p>
         </div>
       </div>
-    </div>
+
+      <p className="flex-1 mt-4 text-muted-foreground text-sm leading-6">
+        {member.bio}
+      </p>
+      {member.funFact && (
+        <p className="mt-4 pt-3 border-t text-muted-foreground/80 text-xs italic leading-5">
+          {member.funFact}
+        </p>
+      )}
+    </article>
   );
 }

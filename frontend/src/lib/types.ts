@@ -3,6 +3,15 @@ export interface Stat {
   label: string;
 }
 
+/**
+ * Optional per-entry metadata overrides. Absent on bundled seed content, so
+ * every consumer falls back to values derived from the entry itself.
+ */
+export interface Seo {
+  metaTitle?: string;
+  metaDescription?: string;
+}
+
 export interface Feature {
   title: string;
   description: string;
@@ -47,6 +56,7 @@ export interface Service {
   caseStudySummary: string;
   caseStudyResults: Stat[];
   faqs: Faq[];
+  seo?: Seo;
 }
 
 export interface Project {
@@ -67,6 +77,18 @@ export interface Project {
   testimonialQuote: string;
   testimonialAuthor: string;
   testimonialRole: string;
+  seo?: Seo;
+}
+
+export interface Author {
+  name: string;
+  role: string;
+  bio: string;
+}
+
+export interface Category {
+  name: string;
+  slug: string;
 }
 
 export interface Article {
@@ -77,8 +99,9 @@ export interface Article {
   publishedDate: string;
   readingTime: number;
   featured: boolean;
-  category: { name: string; slug: string } | null;
-  author: { name: string; role: string } | null;
+  category: Category | null;
+  author: Author | null;
+  seo?: Seo;
 }
 
 export interface Testimonial {
@@ -135,6 +158,7 @@ export interface Homepage {
   industries: Feature[];
   whyUsTitle: string;
   whyUs: Feature[];
+  seo?: Seo;
 }
 
 export interface AboutPage {
@@ -150,6 +174,7 @@ export interface AboutPage {
   values: Feature[];
   team: TeamMember[];
   stats: Stat[];
+  seo?: Seo;
 }
 
 export interface CareersPage {
@@ -161,6 +186,7 @@ export interface CareersPage {
   benefits: Feature[];
   hiringTitle: string;
   hiringSteps: ProcessStep[];
+  seo?: Seo;
 }
 
 export interface LegalPage {

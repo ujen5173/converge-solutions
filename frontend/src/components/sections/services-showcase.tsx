@@ -8,7 +8,6 @@ import { ArrowRight, Check, MoveRight } from "lucide-react";
 
 import { Icon } from "@/components/icon";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { HeroShapes } from "@/components/three/hero-shapes";
 import type { Service } from "@/lib/types";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -95,7 +94,6 @@ export function ServicesShowcase({ services }: { services: Service[] }) {
       className="dark band-dark relative overflow-hidden py-20 text-white lg:flex lg:h-screen lg:min-h-[720px] lg:flex-col lg:justify-center lg:py-0"
     >
       <div className="grid-overlay absolute inset-0" aria-hidden="true" />
-      <HeroShapes className="opacity-50" />
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading

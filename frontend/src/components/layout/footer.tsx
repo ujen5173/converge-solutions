@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 
-import { Logo } from "@/components/logo";
+import Logo from "@/components/logo";
 import type { GlobalContent } from "@/lib/types";
 
 /* Brand icons were removed from lucide minimal inline SVGs instead. */
@@ -70,7 +70,7 @@ export function Footer({ global }: { global: GlobalContent }) {
         <div className="gap-12 grid md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:pr-6">
             <Link href="/" aria-label="Converge Solutions home">
-              <Logo textClassName="text-white" />
+              <Logo />
             </Link>
             <p className="mt-4 text-white/60 text-sm leading-6">
               {global.footerText}

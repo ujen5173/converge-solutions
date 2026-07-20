@@ -55,21 +55,18 @@ export async function getServices(): Promise<Service[]> {
     "populate[processSteps]": "true",
     "populate[caseStudyResults]": "true",
     "populate[faqs]": "true",
+    "populate[seo]": "true",
     "pagination[pageSize]": "100",
   });
   const services = data && data.length > 0 ? data : seed.services;
   return [...services].sort(byOrder) as Service[];
 }
 
-export async function getService(slug: string): Promise<Service | null> {
-  const services = await getServices();
-  return services.find((s) => s.slug === slug) ?? null;
-}
-
 export async function getProjects(): Promise<Project[]> {
   const data = await fetchApi<any[]>("projects", {
     "populate[results]": "true",
     "populate[service]": "true",
+    "populate[seo]": "true",
     "pagination[pageSize]": "100",
     sort: "year:desc",
   });
@@ -77,25 +74,16 @@ export async function getProjects(): Promise<Project[]> {
   return seedProjects();
 }
 
-export async function getProject(slug: string): Promise<Project | null> {
-  const projects = await getProjects();
-  return projects.find((p) => p.slug === slug) ?? null;
-}
-
 export async function getArticles(): Promise<Article[]> {
   const data = await fetchApi<any[]>("articles", {
     "populate[category]": "true",
     "populate[author]": "true",
+    "populate[seo]": "true",
     "pagination[pageSize]": "100",
     sort: "publishedDate:desc",
   });
   if (data && data.length > 0) return data as Article[];
   return seedArticles().sort(byDateDesc("publishedDate"));
-}
-
-export async function getArticle(slug: string): Promise<Article | null> {
-  const articles = await getArticles();
-  return articles.find((a) => a.slug === slug) ?? null;
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
@@ -130,11 +118,6 @@ export async function getJobs(): Promise<Job[]> {
   })) as Job[];
 }
 
-export async function getJob(slug: string): Promise<Job | null> {
-  const jobs = await getJobs();
-  return jobs.find((j) => j.slug === slug) ?? null;
-}
-
 export async function getGlobal(): Promise<GlobalContent> {
   const data = await fetchApi<GlobalContent>("global");
   return data ?? seed.global;
@@ -146,6 +129,7 @@ export async function getHomepage(): Promise<Homepage> {
     "populate[processSteps]": "true",
     "populate[industries]": "true",
     "populate[whyUs]": "true",
+    "populate[seo]": "true",
   });
   return (data as Homepage) ?? seed.homepage;
 }
@@ -156,6 +140,7 @@ export async function getAboutPage(): Promise<AboutPage> {
     "populate[team]": "true",
     "populate[stats]": "true",
     "populate[milestones]": "true",
+    "populate[seo]": "true",
   });
   return (data as AboutPage) ?? seed.aboutPage;
 }
@@ -165,6 +150,7 @@ export async function getCareersPage(): Promise<CareersPage> {
     "populate[cultureValues]": "true",
     "populate[benefits]": "true",
     "populate[hiringSteps]": "true",
+    "populate[seo]": "true",
   });
   return (data as CareersPage) ?? seed.careersPage;
 }

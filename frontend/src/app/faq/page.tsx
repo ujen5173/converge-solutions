@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { FaqAccordion } from "@/components/sections/faq-accordion";
 import { PageHero } from "@/components/sections/page-hero";
 import { getFaqItems } from "@/lib/content";
+import { jsonLdScript } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -32,7 +33,7 @@ export default async function FaqPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
       <PageHero
         eyebrow="FAQ"

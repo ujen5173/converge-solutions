@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Logo } from "@/components/logo";
+import { CommandPalette } from "@/components/layout/command-palette";
+import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -13,6 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import type { SearchEntry } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -24,7 +26,7 @@ const NAV = [
   { href: "/faq", label: "FAQ" },
 ];
 
-export function Header() {
+export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -57,7 +59,7 @@ export function Header() {
     >
       <div className="flex justify-between items-center mx-auto px-4 sm:px-6 max-w-6xl h-16">
         <Link href="/" aria-label="Converge Solutions home">
-          <Logo textClassName="text-white" />
+          <Logo />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
@@ -75,46 +77,50 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <Button asChild>
-            <Link href="/contact">Get in Touch</Link>
-          </Button>
-        </div>
+        <div className="flex items-center gap-2">
+          <CommandPalette entries={searchEntries} />
 
-        {/* Mobile menu */}
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild className="lg:hidden">
-            <Button variant="ghost" size="icon" aria-label="Open menu">
-              <Menu className="size-5 text-white" />
+          <div className="hidden lg:block">
+            <Button asChild>
+              <Link href="/contact">Get in Touch</Link>
             </Button>
-          </SheetTrigger>
-          <SheetContent
-            side="right"
-            className="bg-navy-950 border-white/10 w-72 text-white dark"
-          >
-            <SheetTitle className="sr-only">Navigation</SheetTitle>
-            <div className="flex flex-col gap-1 mt-8 px-4">
-              {NAV.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "hover:bg-white/5 px-3 py-2.5 rounded-md text-white/80 hover:text-white text-base",
-                    pathname.startsWith(item.href) && "bg-white/5 text-white",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Button asChild className="mt-4">
-                <Link href="/contact" onClick={() => setOpen(false)}>
-                  Get in Touch
-                </Link>
+          </div>
+
+          {/* Mobile menu */}
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild className="lg:hidden">
+              <Button variant="ghost" size="icon" aria-label="Open menu">
+                <Menu className="size-5 text-white" />
               </Button>
-            </div>
-          </SheetContent>
-        </Sheet>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="bg-navy-950 border-white/10 w-72 text-white dark"
+            >
+              <SheetTitle className="sr-only">Navigation</SheetTitle>
+              <div className="flex flex-col gap-1 mt-8 px-4">
+                {NAV.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "hover:bg-white/5 px-3 py-2.5 rounded-md text-white/80 hover:text-white text-base",
+                      pathname.startsWith(item.href) && "bg-white/5 text-white",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <Button asChild className="mt-4">
+                  <Link href="/contact" onClick={() => setOpen(false)}>
+                    Get in Touch
+                  </Link>
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

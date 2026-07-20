@@ -4,6 +4,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
+import { canvasDpr, glProps, prefersReducedMotion } from "@/lib/perf";
+
 /**
  * A horizontal "data stream": particles drifting steadily across the band at
  * varied depths and speeds, wrapping seamlessly quiet motion for the dark
@@ -60,16 +62,14 @@ function Stream({ color, speedScale }: { color: string; speedScale: number }) {
 }
 
 export default function StreamCanvas() {
-  const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = prefersReducedMotion();
 
   return (
     <Canvas
       camera={{ position: [0, 0, 5], fov: 50 }}
-      dpr={[1, 1.5]}
+      dpr={canvasDpr()}
       frameloop={reduced ? "demand" : "always"}
-      gl={{ antialias: true, alpha: true }}
+      gl={glProps()}
       className="!absolute inset-0"
     >
       <Stream color="#3b82f6" speedScale={1} />

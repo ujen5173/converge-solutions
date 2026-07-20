@@ -113,7 +113,7 @@ export function JobsExplorer({ jobs }: { jobs: Job[] }) {
             type="button"
             onClick={() => setDepartment(null)}
             className={cn(
-              "px-4 py-1.5 border rounded-full font-medium text-sm transition-colors",
+              "inline-flex items-center px-4 py-1.5 min-h-11 sm:min-h-9 border rounded-full font-medium text-sm transition-colors",
               !department
                 ? "border-primary bg-primary text-white"
                 : "hover:border-primary/50",
@@ -127,7 +127,7 @@ export function JobsExplorer({ jobs }: { jobs: Job[] }) {
               type="button"
               onClick={() => setDepartment((d) => (d === dept ? null : dept))}
               className={cn(
-                "px-4 py-1.5 border rounded-full font-medium text-sm transition-colors",
+                "inline-flex items-center px-4 py-1.5 min-h-11 sm:min-h-9 border rounded-full font-medium text-sm transition-colors",
                 department === dept
                   ? "border-primary bg-primary text-white"
                   : "hover:border-primary/50",
@@ -162,7 +162,7 @@ export function JobsExplorer({ jobs }: { jobs: Job[] }) {
       >
         {grouped.map(({ dept, jobs: deptJobs }) => (
           <div key={dept}>
-            <h3 className="mb-4 font-display font-semibold text-muted-foreground text-sm uppercase tracking-widest">
+            <h3 className="mb-4 font-mono font-medium text-muted-foreground text-xs uppercase tracking-[0.18em]">
               {dept} {deptJobs.length}{" "}
               {deptJobs.length === 1 ? "role" : "roles"}
             </h3>

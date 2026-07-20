@@ -3,35 +3,8 @@ import { ArrowRight, ArrowUpRight, Calendar, Clock, MapPin } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Icon } from "@/components/icon";
 import { TiltCard } from "@/components/motion/tilt-card";
-import type { Article, Job, Project, Service } from "@/lib/types";
-
-export function ServiceCard({ service }: { service: Service }) {
-  return (
-    <Link href={`/services/${service.slug}`} className="group block h-full">
-      <TiltCard>
-        <Card className="h-full transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-lg">
-        <CardContent className="flex h-full flex-col p-6">
-          <span className="mb-4 inline-flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <Icon name={service.icon} className="size-5" />
-          </span>
-          <h3 className="font-display text-lg font-semibold tracking-tight">
-            {service.name}
-          </h3>
-          <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
-            {service.excerpt}
-          </p>
-          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-            Learn more
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </CardContent>
-        </Card>
-      </TiltCard>
-    </Link>
-  );
-}
+import type { Article, Job, Project } from "@/lib/types";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -51,12 +24,23 @@ export function ProjectCard({ project }: { project: Project }) {
             <Badge variant="secondary">{project.industry}</Badge>
             <span className="text-xs text-muted-foreground">{project.year}</span>
           </div>
-          <h3 className="mt-3 font-display text-lg font-semibold tracking-tight">
+          <h3 className="mt-3 font-display text-lg font-semibold tracking-tight transition-colors duration-300 group-hover:text-primary">
             {project.title}
           </h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {project.summary}
           </p>
+          {/* Lead with the outcome it's the reason the case study exists */}
+          {project.results.length > 0 && (
+            <div className="mt-4 flex items-baseline gap-2 border-t pt-4">
+              <span className="font-display text-xl font-bold text-gradient">
+                {project.results[0].value}
+              </span>
+              <span className="text-xs leading-5 text-muted-foreground">
+                {project.results[0].label}
+              </span>
+            </div>
+          )}
         </CardContent>
         </Card>
       </TiltCard>

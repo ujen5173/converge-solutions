@@ -1,10 +1,11 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/sections/contact-form";
 import { PageHero } from "@/components/sections/page-hero";
-import { getGlobal, getTestimonials } from "@/lib/content";
+import { getGlobal } from "@/lib/content";
 
 export const revalidate = 60;
 
@@ -15,11 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const [global, testimonials] = await Promise.all([
-    getGlobal(),
-    getTestimonials(),
-  ]);
-  const quote = testimonials[0];
+  const global = await getGlobal();
 
   const details = [
     {
@@ -92,16 +89,6 @@ export default async function ContactPage() {
               />
             </Reveal>
 
-            {quote && (
-              <Reveal delay={0.15} className="mt-8">
-                <blockquote className="bg-muted/50 p-5 border-primary border-l-2 rounded-xl text-muted-foreground text-sm italic leading-6">
-                  “{quote.quote}”
-                  <footer className="mt-3 font-medium text-foreground not-italic">
-                    {quote.authorName} {quote.authorRole}, {quote.company}
-                  </footer>
-                </blockquote>
-              </Reveal>
-            )}
           </div>
 
           <Reveal delay={0.05}>
@@ -113,7 +100,11 @@ export default async function ContactPage() {
                 Fields marked <span className="text-primary">*</span> are
                 required.
               </p>
-              <ContactForm />
+              {/* ContactForm reads ?message= to prefill from the estimator, so
+                  it needs a Suspense boundary to keep this page static. */}
+              <Suspense fallback={null}>
+                <ContactForm />
+              </Suspense>
             </div>
           </Reveal>
         </div>

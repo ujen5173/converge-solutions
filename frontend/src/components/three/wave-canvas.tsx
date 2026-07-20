@@ -4,6 +4,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
+import { canvasDpr, glProps, prefersReducedMotion } from "@/lib/perf";
+
 /**
  * An undulating particle ocean for CTA bands two interleaved point planes
  * (blue + violet) rolling in slow sine waves, tilted away from the camera.
@@ -73,16 +75,14 @@ function WavePlane({
 }
 
 export default function WaveCanvas() {
-  const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = prefersReducedMotion();
 
   return (
     <Canvas
       camera={{ position: [0, 2.6, 7], fov: 50, rotation: [-0.42, 0, 0] }}
-      dpr={[1, 1.5]}
+      dpr={canvasDpr()}
       frameloop={reduced ? "demand" : "always"}
-      gl={{ antialias: true, alpha: true }}
+      gl={glProps()}
       className="!absolute inset-0"
     >
       <WavePlane color="#3b82f6" phase={0} yOffset={0} />

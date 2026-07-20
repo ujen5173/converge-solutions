@@ -31,7 +31,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const service = (await getServices()).find((s) => s.slug === slug);
   if (!service) return {};
-  return { title: service.name, description: service.excerpt };
+  return {
+    title: service.seo?.metaTitle ?? service.name,
+    description: service.seo?.metaDescription ?? service.excerpt,
+  };
 }
 
 const ANCHORS = [

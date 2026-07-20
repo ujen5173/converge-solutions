@@ -2,8 +2,11 @@ import type { Core } from '@strapi/strapi';
 import * as seed from './seed-data';
 
 /**
- * Content types the public role can read; contact-submission is create-only
- * so the website's contact form can post without an API token.
+ * Content types the public role can read. Reads only — the form intake types
+ * (contact-submission, job-application) and the upload plugin are deliberately
+ * absent, so the frontend must authenticate its writes with STRAPI_API_TOKEN.
+ * Leaving them public would let anyone POST entries or files straight at
+ * Strapi, bypassing the validation in the Next server actions.
  */
 const PUBLIC_READ_UIDS = [
   'api::service.service',
@@ -32,7 +35,6 @@ async function setPublicPermissions(strapi: Core.Strapi) {
   for (const uid of PUBLIC_READ_UIDS) {
     actions.push(`${uid}.find`, `${uid}.findOne`);
   }
-  actions.push('api::contact-submission.contact-submission.create');
 
   for (const action of actions) {
     const existing = await strapi.db
@@ -42,6 +44,33 @@ async function setPublicPermissions(strapi: Core.Strapi) {
       await strapi.db
         .query('plugin::users-permissions.permission')
         .create({ data: { action, role: publicRole.id } });
+    }
+  }
+
+  await revokePublicWrites(strapi, publicRole.id);
+}
+
+/**
+ * Earlier builds granted the public role create access on contact-submission.
+ * Databases seeded back then keep that permission row, so drop it explicitly
+ * rather than only omitting it from the grant list above.
+ */
+const REVOKED_PUBLIC_ACTIONS = [
+  'api::contact-submission.contact-submission.create',
+  'api::job-application.job-application.create',
+  'plugin::upload.content-api.upload',
+];
+
+async function revokePublicWrites(strapi: Core.Strapi, roleId: number) {
+  for (const action of REVOKED_PUBLIC_ACTIONS) {
+    const existing = await strapi.db
+      .query('plugin::users-permissions.permission')
+      .findOne({ where: { action, role: roleId } });
+    if (existing) {
+      await strapi.db
+        .query('plugin::users-permissions.permission')
+        .delete({ where: { id: existing.id } });
+      strapi.log.info(`[permissions] Revoked public access: ${action}`);
     }
   }
 }

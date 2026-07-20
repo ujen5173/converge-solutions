@@ -8,12 +8,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Variant = "up" | "left" | "right" | "scale" | "blur";
 
+// `blur` animates a real CSS filter, which is composited per frame at the
+// element's full size — cheap on a headline, expensive on a card grid. 6px
+// still reads as a focus-in and costs noticeably less fill rate than 10px.
 const FROM: Record<Variant, gsap.TweenVars> = {
   up: { autoAlpha: 0, y: 28 },
   left: { autoAlpha: 0, x: -44 },
   right: { autoAlpha: 0, x: 44 },
   scale: { autoAlpha: 0, y: 18, scale: 0.94 },
-  blur: { autoAlpha: 0, y: 24, filter: "blur(10px)" },
+  blur: { autoAlpha: 0, y: 24, filter: "blur(6px)" },
 };
 
 const TO: Record<Variant, gsap.TweenVars> = {
@@ -55,8 +58,16 @@ export function Reveal({
         duration: 0.9,
         delay,
         ease: "power3.out",
+        // Keep the transform on the compositor for the life of the tween and
+        // hand the layer back afterwards — a permanent will-change on every
+        // Reveal on the page would pin dozens of layers in GPU memory.
+        force3D: true,
+        onComplete: () => {
+          el.style.willChange = "";
+        },
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
       });
+      el.style.willChange = "transform, opacity";
     });
     return () => ctx.revert();
   }, [delay, y, variant]);

@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = (await getProjects()).find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: `${project.title} ${project.client}`,
-    description: project.summary,
+    title: project.seo?.metaTitle ?? `${project.title} — ${project.client}`,
+    description: project.seo?.metaDescription ?? project.summary,
   };
 }
 

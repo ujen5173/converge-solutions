@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 
 import { submitContact, type ContactFormState } from "@/app/contact/actions";
@@ -46,6 +47,9 @@ export function ContactForm() {
     submitContact,
     initialState
   );
+  // The project estimator links here with its selections already written out,
+  // so the first message we receive says what the visitor is trying to build.
+  const prefill = useSearchParams().get("message") ?? "";
 
   if (state.status === "success") {
     return (
@@ -102,7 +106,9 @@ export function ContactForm() {
           id="message"
           name="message"
           required
-          rows={5}
+          rows={10}
+          className="min-h-56"
+          defaultValue={prefill}
           placeholder="Tell us about your project, challenge, or goal…"
         />
       </Field>

@@ -1,7 +1,7 @@
 "use client";
 
 import gsap from "gsap";
-import { useLayoutEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -27,8 +27,8 @@ const CATEGORIES: { label: string; techs: Tech[] }[] = [
       {
         name: "Next.js",
         mark: "N",
-        color: "#eeeeee",
-        blurb: "SSR, SEO, and speed the frame around our React work.",
+        color: "#0f172a",
+        blurb: "SSR, SEO, and speed — the frame around our React work.",
       },
       {
         name: "TypeScript",
@@ -104,7 +104,7 @@ const CATEGORIES: { label: string; techs: Tech[] }[] = [
         name: "AWS",
         mark: "AWS",
         color: "#FF9900",
-        blurb: "Our most-used cloud landing zones to FinOps.",
+        blurb: "Our most-used cloud — landing zones to FinOps.",
       },
       {
         name: "Azure",
@@ -145,7 +145,7 @@ const CATEGORIES: { label: string; techs: Tech[] }[] = [
         name: "Flutter",
         mark: "Fl",
         color: "#54C5F8",
-        blurb: "Member apps, driver apps, field tools one codebase.",
+        blurb: "Member apps, driver apps, field tools — one codebase.",
       },
       {
         name: "React Native",
@@ -175,7 +175,7 @@ const CATEGORIES: { label: string; techs: Tech[] }[] = [
         name: "IoT & Devices",
         mark: "IoT",
         color: "#8B5CF6",
-        blurb: "Cash recyclers, turnstiles, sensors the physical edge.",
+        blurb: "Cash recyclers, turnstiles, sensors — the physical edge.",
       },
     ],
   },
@@ -188,6 +188,7 @@ const CATEGORIES: { label: string; techs: Tech[] }[] = [
 export function TechExplorer() {
   const [active, setActive] = useState(0);
   const grid = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const el = grid.current;
@@ -204,11 +205,27 @@ export function TechExplorer() {
           duration: 0.45,
           stagger: 0.05,
           ease: "power2.out",
+          // Clear the inline transform/visibility GSAP leaves behind, so the
+          // tiles' own hover transitions aren't overridden once settled.
+          clearProps: "transform,visibility,opacity",
         },
       );
     }, el);
     return () => ctx.revert();
   }, [active]);
+
+  /** Roving arrow-key navigation between category tabs. */
+  const onTabKeyDown = (e: KeyboardEvent) => {
+    const delta =
+      e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!delta) return;
+    e.preventDefault();
+    const next = (active + delta + CATEGORIES.length) % CATEGORIES.length;
+    setActive(next);
+    tabs.current
+      ?.querySelectorAll<HTMLButtonElement>("[role='tab']")
+      [next]?.focus();
+  };
 
   return (
     <section className="py-24 border-b">
@@ -216,49 +233,56 @@ export function TechExplorer() {
         <SectionHeading
           eyebrow="Our Toolbox"
           title="Technologies we build with"
-          intro="Boring where boring is right, cutting-edge where it pays. Every tool here has shipped to production for a real client no résumé-driven development."
+          intro="Boring where boring is right, cutting-edge where it pays. Every tool here has shipped to production for a real client — no résumé-driven development."
           align="center"
         />
 
-        <Reveal className="flex flex-wrap justify-center gap-2 mb-10">
-          {CATEGORIES.map((cat, i) => (
-            <button
-              key={cat.label}
-              type="button"
-              onClick={() => setActive(i)}
-              className={cn(
-                "px-5 py-2 border rounded-full font-display font-medium text-sm transition-all",
-                i === active
-                  ? "border-primary bg-primary text-white shadow-glow"
-                  : "hover:border-primary/50 hover:text-primary",
-              )}
-            >
-              {cat.label}
-            </button>
-          ))}
+        <Reveal className="mb-10">
+          <div
+            ref={tabs}
+            role="tablist"
+            aria-label="Technology categories"
+            onKeyDown={onTabKeyDown}
+            className="flex flex-wrap justify-center gap-2"
+          >
+            {CATEGORIES.map((cat, i) => (
+              <button
+                key={cat.label}
+                type="button"
+                role="tab"
+                id={`tech-tab-${i}`}
+                aria-selected={i === active}
+                aria-controls="tech-panel"
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => setActive(i)}
+                className={cn(
+                  "px-5 py-2 border rounded-full font-display font-medium text-sm transition-all",
+                  i === active
+                    ? "border-primary bg-primary text-white shadow-glow"
+                    : "hover:border-primary/50 hover:text-primary",
+                )}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
         </Reveal>
 
-        <div ref={grid} className="gap-4 grid sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          ref={grid}
+          id="tech-panel"
+          role="tabpanel"
+          aria-labelledby={`tech-tab-${active}`}
+          className="gap-4 grid sm:grid-cols-2 lg:grid-cols-3"
+        >
           {CATEGORIES[active].techs.map((tech) => (
             <div
               key={tech.name}
               data-tech-tile
-              className="group flex items-start gap-4 bg-card hover:shadow-lg p-5 border rounded-xl transition-all hover:-translate-y-0.5 duration-300"
+              className="tech-tile group flex items-start gap-4 bg-card hover:shadow-lg p-5 border rounded-xl transition-all hover:-translate-y-0.5 duration-300"
               style={{ ["--tc" as string]: tech.color }}
-              onMouseEnter={(e) =>
-                e.currentTarget.style.setProperty("border-color", tech.color)
-              }
-              onMouseLeave={(e) =>
-                e.currentTarget.style.removeProperty("border-color")
-              }
             >
-              <span
-                className="flex justify-center items-center rounded-lg size-12 font-display font-bold text-sm shrink-0"
-                style={{
-                  backgroundColor: `color-mix(in srgb, ${tech.color} 14%, transparent)`,
-                  color: tech.color,
-                }}
-              >
+              <span className="tech-tile-mark flex justify-center items-center rounded-lg size-12 font-display font-bold text-sm shrink-0">
                 {tech.mark}
               </span>
               <span>

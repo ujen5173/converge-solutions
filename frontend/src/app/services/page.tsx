@@ -6,6 +6,7 @@ import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { ProjectEstimator } from "@/components/sections/project-estimator";
 import { Card, CardContent } from "@/components/ui/card";
 import { getServices } from "@/lib/content";
 
@@ -82,6 +83,8 @@ export default async function ServicesPage() {
           ))}
         </div>
       </section>
+
+      <ProjectEstimator />
 
       <CtaBand
         title="Not sure which service fits?"

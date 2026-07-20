@@ -4,6 +4,8 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { cn } from "@/lib/utils";
+
 gsap.registerPlugin(ScrollTrigger);
 
 /**
@@ -45,8 +47,10 @@ export function CountUp({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
+  // tabular-nums keeps the digits a fixed width: the value is rewritten every
+  // frame while counting, and proportional numerals make the layout jitter.
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={cn("tabular-nums", className)}>
       {value}
     </span>
   );

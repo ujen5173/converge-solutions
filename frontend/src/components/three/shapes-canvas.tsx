@@ -5,6 +5,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 
+import { canvasDpr, glProps, prefersReducedMotion } from "@/lib/perf";
+
 /**
  * Floating wireframe polyhedra for interior page heroes slow independent
  * rotation, gentle float, mouse parallax. Deliberately sparse and dim so the
@@ -135,16 +137,14 @@ function Rig({ children }: { children: React.ReactNode }) {
 }
 
 export default function ShapesCanvas() {
-  const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = prefersReducedMotion();
 
   return (
     <Canvas
       camera={{ position: [0, 0, 6], fov: 50 }}
-      dpr={[1, 1.5]}
+      dpr={canvasDpr()}
       frameloop={reduced ? "demand" : "always"}
-      gl={{ antialias: true, alpha: true }}
+      gl={glProps()}
       className="!absolute inset-0"
     >
       <Rig>

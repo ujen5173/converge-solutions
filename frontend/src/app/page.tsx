@@ -50,9 +50,12 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden text-white dark band-dark">
         <div className="absolute inset-0 grid-overlay" aria-hidden="true" />
-        <HeroVisual className="hidden lg:block right-0 absolute inset-y-0 opacity-80 w-[58%]" />
+        {/* Full-bleed at every size so the entire hero responds to the cursor;
+            the scene offsets itself right on desktop to clear the copy. */}
+        <HeroVisual className="absolute inset-0 opacity-40 lg:opacity-80 w-full" />
+        {/* Scrim keeps the copy legible without blocking the canvas */}
         <div
-          className="hidden lg:block right-0 absolute inset-y-0 bg-linear-to-r from-navy-950 via-transparent to-transparent w-[58%] pointer-events-none"
+          className="absolute inset-0 bg-linear-to-b lg:bg-linear-to-r from-navy-950 via-navy-950/70 lg:via-navy-950/60 to-transparent lg:to-transparent pointer-events-none"
           aria-hidden="true"
         />
         <div className="relative flex flex-col justify-center mx-auto px-4 sm:px-6 pt-24 pb-16 max-w-6xl min-h-[92vh]">

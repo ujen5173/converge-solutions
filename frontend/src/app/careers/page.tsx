@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { WordRotator } from "@/components/motion/word-rotator";
 import { CtaBand } from "@/components/sections/cta-band";
+import { InterviewLogistics } from "@/components/sections/interview-logistics";
 import { JobsExplorer } from "@/components/sections/jobs-explorer";
 import { PageHero } from "@/components/sections/page-hero";
 import { ProcessSteps } from "@/components/sections/process-steps";
@@ -15,11 +16,15 @@ import { getCareersPage, getJobs } from "@/lib/content";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description:
-    "Join Converge Solutions in Kathmandu interesting problems, senior colleagues, and room to grow. See our open roles.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getCareersPage();
+  return {
+    title: seo?.metaTitle ?? "Careers",
+    description:
+      seo?.metaDescription ??
+      "Join Converge Solutions in Kathmandu — interesting problems, senior colleagues, and room to grow. See our open roles.",
+  };
+}
 
 const ANCHORS = [
   { id: "culture", label: "Culture" },
@@ -182,6 +187,10 @@ export default async function CareersPage() {
           </div>
         </section>
       )}
+
+      {/* Interview logistics — the "how does this actually work" questions the
+          process steps above deliberately stay high-level about. */}
+      <InterviewLogistics />
 
       {/* Open roles */}
       <section id="open-roles" className="bg-muted/50 py-20 scroll-mt-24">

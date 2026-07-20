@@ -37,7 +37,7 @@ export function PageHero({
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           {eyebrow && (
-            <p className="mb-4 font-display text-sm font-medium tracking-widest text-electric uppercase">
+            <p className="mb-4 font-mono text-xs font-medium tracking-[0.18em] text-electric uppercase">
               {eyebrow}
             </p>
           )}

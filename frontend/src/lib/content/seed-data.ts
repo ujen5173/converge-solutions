@@ -1,8 +1,38 @@
 /**
  * Seed content for Converge Solutions.
- * Copied into cms/src/seed-data.ts consumed by the bootstrap seeder in cms/src/index.ts.
- * The frontend fallback content (frontend/src/lib/content/seed-data.ts) is the same file.
+ *
+ * Mirrored into cms/src/seed-data.ts, which the bootstrap seeder in
+ * cms/src/index.ts consumes — keep the two files identical.
+ *
+ * The `satisfies` clauses below are load-bearing: content.ts falls back to
+ * these values whenever Strapi is unreachable, so a field added to types.ts
+ * but forgotten here would otherwise only surface as a runtime hole on the
+ * exact path that is hardest to test. Relations are stored by slug/name and
+ * resolved in content.ts, hence the two Seed* shapes.
  */
+
+import type {
+  AboutPage,
+  Article,
+  Author,
+  CareersPage,
+  Category,
+  FaqItem,
+  GlobalContent,
+  Homepage,
+  Job,
+  LegalPage,
+  Project,
+  Service,
+  Testimonial,
+} from "../types";
+
+type SeedProject = Omit<Project, "serviceName">;
+
+type SeedArticle = Omit<Article, "category" | "author"> & {
+  categorySlug: string;
+  authorName: string;
+};
 
 export const global = {
   siteName: "Converge Solutions",
@@ -17,7 +47,7 @@ export const global = {
   githubUrl: "https://github.com/converge-solutions",
   footerText:
     "Converge Solutions is a Kathmandu-based software company building custom platforms, cloud infrastructure, and digital transformation for clients in Nepal and worldwide. Senior teams, honest estimates, and code you own always.",
-};
+} satisfies GlobalContent;
 
 export const homepage = {
   heroEyebrow: "Software · Consulting · Cloud · Transformation",
@@ -135,7 +165,7 @@ export const homepage = {
       icon: "handshake",
     },
   ],
-};
+} satisfies Homepage;
 
 export const services = [
   {
@@ -575,7 +605,7 @@ export const services = [
       },
     ],
   },
-];
+] satisfies Service[];
 
 export const projects = [
   {
@@ -812,7 +842,7 @@ export const projects = [
     testimonialAuthor: "Patricia Nwosu",
     testimonialRole: "CIO, Veridian Energy",
   },
-];
+] satisfies SeedProject[];
 
 export const testimonials = [
   {
@@ -887,7 +917,7 @@ export const testimonials = [
     featured: false,
     order: 8,
   },
-];
+] satisfies Testimonial[];
 
 export const authors = [
   {
@@ -905,14 +935,14 @@ export const authors = [
     role: "VP of Client Services",
     bio: "Sagar heads Converge's consulting practice, advising executive teams on technology strategy, cloud economics, and transformation programs across Nepal and abroad.",
   },
-];
+] satisfies Author[];
 
 export const categories = [
   { name: "Cloud & Infrastructure", slug: "cloud-infrastructure" },
   { name: "Engineering", slug: "engineering" },
   { name: "Strategy", slug: "strategy" },
   { name: "Company News", slug: "company-news" },
-];
+] satisfies Category[];
 
 export const articles = [
   {
@@ -1010,7 +1040,7 @@ export const articles = [
     content:
       "## Twelve years in\n\nConverge Solutions turned twelve this month. We marked it the way we mark most things shipping but a birthday is a fair excuse to look back at what three engineers in a borrowed room in Kathmandu have become: a 40-person team whose software runs banking kiosks across six banks, tracks fleets on three continents, and checks thousands of gym members through turnstiles every morning.\n\n## What the numbers say\n\nThis year our client retention reached 98%, our 150th project shipped, and our KIOSK banking platform the most technically demanding thing we've ever built crossed six tenant banks with zero reconciliation incidents since launch. Meanwhile our consulting practice guided two clients through SOC 2 and ISO 27001 certifications on schedule.\n\nWe're prouder of a quieter number: more than half of this year's new business came from referrals by existing clients. Marketing budgets can buy attention; only delivery buys that.\n\n## The one big lesson\n\nIf twelve years compress into a single lesson, it's this: **trust is an engineering practice.** It's built in weekly demos where clients see real software, in estimates that survive contact with reality, in code repositories that live under the client's name from day one, and in the occasional uncomfortable conversation where we recommend against the bigger project.\n\nEvery practice we're known for exists because trust demanded it. The technology changes every few years; that doesn't.\n\n## What's next\n\n2026 is a building year: we're growing our cloud and data engineering practices, expanding the kiosk platform into new markets, and hiring across engineering, design, and consulting in Kathmandu including remote roles. If building things that matter, honestly, sounds like your kind of work, our careers page is open.\n\nTo our clients in Nepal and around the world thank you for twelve years of hard problems and straight talk. Here's to the next twelve.",
   },
-];
+] satisfies SeedArticle[];
 
 export const faqItems = [
   {
@@ -1097,7 +1127,7 @@ export const faqItems = [
     category: "General",
     order: 12,
   },
-];
+] satisfies FaqItem[];
 
 export const careersPage = {
   heroTitle: "Do the best work of your career, from Kathmandu",
@@ -1204,7 +1234,7 @@ export const careersPage = {
       icon: "sun",
     },
   ],
-};
+} satisfies CareersPage;
 
 export const jobs = [
   {
@@ -1455,7 +1485,7 @@ export const jobs = [
       "Mobile and kiosk testing experience",
     ],
   },
-];
+] satisfies Job[];
 
 export const aboutPage = {
   heroTitle: "World-class software, built in Kathmandu",
@@ -1591,7 +1621,7 @@ export const aboutPage = {
     { value: "40+", label: "Specialists on staff" },
     { value: "98%", label: "Client retention" },
   ],
-};
+} satisfies AboutPage;
 
 export const legalPages = {
   privacyPolicy: {
@@ -1606,4 +1636,4 @@ export const legalPages = {
     content:
       '## Agreement to terms\n\nBy accessing convergesolutions.com (the "Site"), you agree to these Terms of Service. If you do not agree, please do not use the Site. Services we provide to clients are governed by separate written agreements; these terms cover use of the Site itself.\n\n## Use of the site\n\nYou may use the Site for lawful purposes only. You agree not to attempt to gain unauthorized access to any systems, interfere with the Site\'s operation, scrape content at scale, or use the Site to transmit malicious code or unsolicited communications.\n\n## Intellectual property\n\nAll content on the Site text, graphics, logos, and design is the property of Converge Solutions or its licensors and is protected by intellectual property laws. You may view and share links to our content; you may not republish it commercially without written permission.\n\n## Content and no warranties\n\nContent on the Site, including blog articles and case studies, is provided for general information only and does not constitute professional advice for your specific situation. The Site is provided "as is" without warranties of any kind, express or implied. We do not guarantee the Site will be uninterrupted, error-free, or free of harmful components.\n\n## Limitation of liability\n\nTo the maximum extent permitted by law, Converge Solutions shall not be liable for any indirect, incidental, consequential, or punitive damages arising from your use of the Site.\n\n## Third-party links\n\nThe Site may link to third-party websites. We are not responsible for their content or privacy practices, and a link does not imply endorsement.\n\n## Changes\n\nWe may update these terms from time to time. The "last updated" date at the top reflects the current version; continued use of the Site after changes constitutes acceptance.\n\n## Governing law\n\nThese terms are governed by the laws of Nepal. Any disputes shall be resolved in the courts of Kathmandu, Nepal.\n\n## Contact\n\nQuestions about these terms: legal@convergesolutions.com.',
   },
-};
+} satisfies Record<"privacyPolicy" | "termsOfService", LegalPage>;

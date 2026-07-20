@@ -29,7 +29,7 @@ export function SectionHeading({
       )}
     >
       {(index || eyebrow) && (
-        <p className="mb-3 font-display font-medium text-primary text-sm uppercase tracking-widest">
+        <p className="mb-3 font-mono font-medium text-primary text-xs uppercase tracking-[0.18em]">
           {index && <span className="opacity-60">{index} / </span>}
           {eyebrow}
         </p>

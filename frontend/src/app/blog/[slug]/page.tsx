@@ -9,6 +9,7 @@ import { ArticleCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Badge } from "@/components/ui/badge";
 import { getArticles } from "@/lib/content";
+import { jsonLdScript } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -23,14 +24,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const article = (await getArticles()).find((a) => a.slug === slug);
   if (!article) return {};
+  const title = article.seo?.metaTitle ?? article.title;
+  const description = article.seo?.metaDescription ?? article.excerpt;
   return {
-    title: article.title,
-    description: article.excerpt,
-    openGraph: {
-      type: "article",
-      title: article.title,
-      description: article.excerpt,
-    },
+    title,
+    description,
+    openGraph: { type: "article", title, description },
   };
 }
 
@@ -68,7 +67,7 @@ export default async function ArticlePage({ params }: Params) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
 
       <section className="relative pt-36 pb-16 overflow-hidden text-white dark band-dark">
