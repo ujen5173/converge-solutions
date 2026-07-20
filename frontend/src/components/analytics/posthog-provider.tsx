@@ -8,7 +8,7 @@ const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
 
-function PageViewTracker() {
+const PageViewTracker = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -21,10 +21,10 @@ function PageViewTracker() {
   }, [pathname, searchParams]);
 
   return null;
-}
+};
 
 /** Initializes PostHog analytics when NEXT_PUBLIC_POSTHOG_KEY is set; no-op otherwise. */
-export function Analytics() {
+export const Analytics = () => {
   useEffect(() => {
     if (!KEY) return;
     posthog.init(KEY, {
@@ -40,4 +40,4 @@ export function Analytics() {
       <PageViewTracker />
     </Suspense>
   );
-}
+};

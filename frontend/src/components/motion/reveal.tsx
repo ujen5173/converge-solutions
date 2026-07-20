@@ -31,7 +31,7 @@ const TO: Record<Variant, gsap.TweenVars> = {
  * Scroll-into-view reveal with directional variants.
  * Respects prefers-reduced-motion (renders statically).
  */
-export function Reveal({
+export const Reveal = ({
   children,
   className,
   delay = 0,
@@ -43,7 +43,7 @@ export function Reveal({
   delay?: number;
   y?: number;
   variant?: Variant;
-}) {
+}) => {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -77,4 +77,4 @@ export function Reveal({
       {children}
     </div>
   );
-}
+};

@@ -15,7 +15,7 @@ const COLS = 90;
 const ROWS = 22;
 const SPACING = 0.34;
 
-function WavePlane({
+const WavePlane = ({
   color,
   phase,
   yOffset,
@@ -23,7 +23,7 @@ function WavePlane({
   color: string;
   phase: number;
   yOffset: number;
-}) {
+}) => {
   const geo = useRef<THREE.BufferGeometry>(null);
 
   const positions = useMemo(() => {
@@ -72,9 +72,9 @@ function WavePlane({
       />
     </points>
   );
-}
+};
 
-export default function WaveCanvas() {
+const WaveCanvas = () => {
   const reduced = prefersReducedMotion();
 
   return (
@@ -89,4 +89,6 @@ export default function WaveCanvas() {
       <WavePlane color="#8b5cf6" phase={1.7} yOffset={-0.4} />
     </Canvas>
   );
-}
+};
+
+export default WaveCanvas;

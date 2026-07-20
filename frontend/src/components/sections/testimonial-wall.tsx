@@ -19,13 +19,13 @@ function initials(name: string) {
     .join("");
 }
 
-function QuoteCard({
+const QuoteCard = ({
   testimonial,
   dark,
 }: {
   testimonial: Testimonial;
   dark?: boolean;
-}) {
+}) => {
   return (
     <figure
       className={cn(
@@ -72,17 +72,17 @@ function QuoteCard({
       </figcaption>
     </figure>
   );
-}
+};
 
 /**
  * Three-column quote wall whose columns drift at different speeds as you
  * scroll the columns breathe instead of sitting in a static grid.
  */
-export function TestimonialWall({
+export const TestimonialWall = ({
   testimonials,
 }: {
   testimonials: Testimonial[];
-}) {
+}) => {
   const ref = useRef<HTMLDivElement>(null);
 
   const columns: Testimonial[][] = [[], [], []];
@@ -136,4 +136,4 @@ export function TestimonialWall({
       ))}
     </div>
   );
-}
+};

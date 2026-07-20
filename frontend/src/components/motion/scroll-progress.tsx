@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /** Thin gradient reading-progress bar pinned above the header. */
-export function ScrollProgress() {
+export const ScrollProgress = () => {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -36,4 +36,4 @@ export function ScrollProgress() {
       className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-linear-to-r from-electric to-violet-brand"
     />
   );
-}
+};

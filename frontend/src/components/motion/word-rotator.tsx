@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { cn } from "@/lib/utils";
 
 /** Cycles through words with a masked roll-up animation. */
-export function WordRotator({
+export const WordRotator = ({
   words,
   className,
   interval = 2600,
@@ -14,7 +14,7 @@ export function WordRotator({
   words: string[];
   className?: string;
   interval?: number;
-}) {
+}) => {
   const [index, setIndex] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const reduced = useRef(false);
@@ -56,4 +56,4 @@ export function WordRotator({
       </span>
     </span>
   );
-}
+};

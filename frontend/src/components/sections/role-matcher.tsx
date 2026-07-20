@@ -113,7 +113,7 @@ function jobTraits(job: Job) {
   };
 }
 
-export function RoleMatcher({ jobs }: { jobs: Job[] }) {
+export const RoleMatcher = ({ jobs }: { jobs: Job[] }) => {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const done = step >= QUESTIONS.length;
@@ -155,7 +155,6 @@ export function RoleMatcher({ jobs }: { jobs: Job[] }) {
             <Sparkles className="size-4" />
             Find your fit 3 questions
           </p>
-          {/* Progress */}
           <div className="flex items-center gap-1.5">
             {QUESTIONS.map((q, i) => (
               <span
@@ -247,4 +246,4 @@ export function RoleMatcher({ jobs }: { jobs: Job[] }) {
       </div>
     </div>
   );
-}
+};

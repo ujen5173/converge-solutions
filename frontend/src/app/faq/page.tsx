@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Answers to common questions about Converge Solutions' services, process, and pricing.",
 };
 
-export default async function FaqPage() {
+const FaqPage = async () => {
   const faqs = await getFaqItems();
   const categories = [...new Set(faqs.map((f) => f.category))];
 
@@ -63,4 +63,6 @@ export default async function FaqPage() {
       />
     </>
   );
-}
+};
+
+export default FaqPage;

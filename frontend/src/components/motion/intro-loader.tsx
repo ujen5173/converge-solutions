@@ -22,7 +22,7 @@ export const INTRO_DONE_EVENT = "converge:intro-done";
  * it eases to 90 on its own and only completes once the browser says the page
  * is ready (with a ceiling so a slow third-party asset can't strand it).
  */
-export function IntroLoader() {
+export const IntroLoader = () => {
   const root = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -204,4 +204,4 @@ export function IntroLoader() {
       </div>
     </div>
   );
-}
+};

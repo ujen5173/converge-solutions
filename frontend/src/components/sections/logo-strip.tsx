@@ -41,11 +41,11 @@ const CLIENTS = [
   },
 ];
 
-export function LogoStrip({
+export const LogoStrip = ({
   label = "Trusted by teams at",
 }: {
   label?: string;
-}) {
+}) => {
   const doubled = [...CLIENTS, ...CLIENTS];
   return (
     <section className="group/strip py-10 border-border/70 border-b marquee-paused">
@@ -80,4 +80,4 @@ export function LogoStrip({
       </Reveal>
     </section>
   );
-}
+};

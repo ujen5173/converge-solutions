@@ -16,13 +16,13 @@ import { cn } from "@/lib/utils";
  * full navigation (and kept the route dynamic) on every click. Results
  * re-stagger in on each change so filtering feels physical.
  */
-export function PortfolioExplorer({
+export const PortfolioExplorer = ({
   projects,
   services,
 }: {
   projects: Project[];
   services: Service[];
-}) {
+}) => {
   const [query, setQuery] = useState("");
   const [service, setService] = useState<string | null>(null);
   const [industry, setIndustry] = useState<string | null>(null);
@@ -188,4 +188,4 @@ export function PortfolioExplorer({
       )}
     </div>
   );
-}
+};

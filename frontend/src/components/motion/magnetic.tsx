@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /** Magnetic hover wrapper the child eases toward the cursor and snaps back elastically. */
-export function Magnetic({
+export const Magnetic = ({
   children,
   className,
   strength = 0.35,
@@ -14,7 +14,7 @@ export function Magnetic({
   children: React.ReactNode;
   className?: string;
   strength?: number;
-}) {
+}) => {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
 
@@ -54,4 +54,4 @@ export function Magnetic({
       </div>
     </div>
   );
-}
+};

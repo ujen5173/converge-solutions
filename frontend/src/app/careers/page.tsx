@@ -33,7 +33,7 @@ const ANCHORS = [
   { id: "open-roles", label: "Open Roles" },
 ];
 
-export default async function CareersPage() {
+const CareersPage = async () => {
   const [careers, jobs] = await Promise.all([getCareersPage(), getJobs()]);
   const departments = [...new Set(jobs.map((j) => j.department))];
   const remoteCount = jobs.filter((j) =>
@@ -101,7 +101,6 @@ export default async function CareersPage() {
         </Reveal>
       </PageHero>
 
-      {/* Culture values */}
       <section id="culture" className="py-20 scroll-mt-24">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -137,7 +136,6 @@ export default async function CareersPage() {
         </div>
       </section>
 
-      {/* Benefits */}
       <section id="benefits" className="bg-muted/50 py-20 scroll-mt-24">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -172,7 +170,6 @@ export default async function CareersPage() {
         </div>
       </section>
 
-      {/* Hiring process */}
       {careers.hiringSteps?.length > 0 && (
         <section id="hiring" className="py-20 scroll-mt-24">
           <div className="mx-auto px-4 sm:px-6 max-w-6xl">
@@ -192,7 +189,6 @@ export default async function CareersPage() {
           process steps above deliberately stay high-level about. */}
       <InterviewLogistics />
 
-      {/* Open roles */}
       <section id="open-roles" className="bg-muted/50 py-20 scroll-mt-24">
         <div className="mx-auto px-4 sm:px-6 max-w-4xl">
           <SectionHeading
@@ -215,4 +211,6 @@ export default async function CareersPage() {
       />
     </>
   );
-}
+};
+
+export default CareersPage;

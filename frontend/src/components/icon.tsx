@@ -89,13 +89,13 @@ const ICONS: Record<string, LucideIcon> = {
   zap: Zap,
 };
 
-export function Icon({
+export const Icon = ({
   name,
   className,
 }: {
   name?: string;
   className?: string;
-}) {
+}) => {
   const Cmp = (name && ICONS[name]) || CircleDot;
   return <Cmp className={className} aria-hidden="true" />;
-}
+};

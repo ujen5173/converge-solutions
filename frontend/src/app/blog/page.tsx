@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 type SearchParams = { searchParams: Promise<{ category?: string }> };
 
-export default async function BlogPage({ searchParams }: SearchParams) {
+const BlogPage = async ({ searchParams }: SearchParams) => {
   const [{ category }, articles] = await Promise.all([
     searchParams,
     getArticles(),
@@ -130,4 +130,6 @@ export default async function BlogPage({ searchParams }: SearchParams) {
       />
     </>
   );
-}
+};
+
+export default BlogPage;

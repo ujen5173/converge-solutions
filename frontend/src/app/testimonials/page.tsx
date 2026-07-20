@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "What clients say about working with Converge Solutions in their own words.",
 };
 
-export default async function TestimonialsPage() {
+const TestimonialsPage = async () => {
   const [testimonials, home] = await Promise.all([
     getTestimonials(),
     getHomepage(),
@@ -34,7 +34,6 @@ export default async function TestimonialsPage() {
         text="98% of our clients continue working with us year over year. Here's why, straight from the people who hired us."
       />
 
-      {/* Spotlight quote */}
       {spotlight && (
         <section className="py-20">
           <div className="mx-auto px-4 sm:px-6 max-w-6xl">
@@ -68,7 +67,6 @@ export default async function TestimonialsPage() {
         </section>
       )}
 
-      {/* Proof in numbers */}
       <section className="bg-muted/50 py-14 border-y">
         <div className="gap-8 grid grid-cols-2 lg:grid-cols-4 mx-auto px-4 sm:px-6 max-w-5xl">
           {home.stats.map((stat, i) => (
@@ -89,7 +87,6 @@ export default async function TestimonialsPage() {
         </div>
       </section>
 
-      {/* Quote wall */}
       <section className="py-20">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -110,4 +107,6 @@ export default async function TestimonialsPage() {
       />
     </>
   );
-}
+};
+
+export default TestimonialsPage;

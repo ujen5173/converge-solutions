@@ -22,7 +22,7 @@ const GlobeCanvas = dynamic(() => import("./globe-canvas"), {
  * the globe are the keyboard path to every pin — WebGL has no accessibility
  * tree, so the interaction has to exist twice or it doesn't exist at all.
  */
-export function AboutGlobe({ className }: { className?: string }) {
+export const AboutGlobe = ({ className }: { className?: string }) => {
   const { ref, inView } = useInView<HTMLDivElement>();
   const [selected, setSelected] = useState<number | null>(null);
   const active = selected === null ? null : GLOBE_ALL[selected];
@@ -114,4 +114,4 @@ export function AboutGlobe({ className }: { className?: string }) {
       </ul>
     </div>
   );
-}
+};

@@ -11,7 +11,7 @@ const WaveCanvas = dynamic(() => import("./wave-canvas"), {
 });
 
 /** Lazy, visibility-gated particle-wave backdrop for CTA bands. */
-export function CtaWave({ className }: { className?: string }) {
+export const CtaWave = ({ className }: { className?: string }) => {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
     <div
@@ -22,4 +22,4 @@ export function CtaWave({ className }: { className?: string }) {
       {inView && <WaveCanvas />}
     </div>
   );
-}
+};

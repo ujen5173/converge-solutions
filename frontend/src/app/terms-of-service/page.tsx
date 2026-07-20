@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Terms governing the use of the Converge Solutions website and services.",
 };
 
-export default async function TermsOfServicePage() {
+const TermsOfServicePage = async () => {
   const page = await getTermsOfService();
 
   return (
@@ -32,4 +32,6 @@ export default async function TermsOfServicePage() {
       </section>
     </>
   );
-}
+};
+
+export default TermsOfServicePage;

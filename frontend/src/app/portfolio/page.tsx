@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Client success stories from Converge Solutions measurable results across logistics, healthcare, retail, finance, manufacturing, and energy.",
 };
 
-export default async function PortfolioPage() {
+const PortfolioPage = async () => {
   const [projects, services] = await Promise.all([
     getProjects(),
     getServices(),
@@ -40,4 +40,6 @@ export default async function PortfolioPage() {
       />
     </>
   );
-}
+};
+
+export default PortfolioPage;

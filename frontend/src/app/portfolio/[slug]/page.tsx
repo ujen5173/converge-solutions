@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export default async function ProjectDetailPage({ params }: Params) {
+const ProjectDetailPage = async ({ params }: Params) => {
   const { slug } = await params;
   const projects = await getProjects();
   const project = projects.find((p) => p.slug === slug);
@@ -54,7 +54,6 @@ export default async function ProjectDetailPage({ params }: Params) {
         </Reveal>
       </PageHero>
 
-      {/* Results */}
       <section className="py-14 border-b">
         <div className="gap-8 grid grid-cols-1 sm:grid-cols-3 mx-auto px-4 sm:px-6 max-w-4xl">
           {project.results.map((stat, i) => (
@@ -70,7 +69,6 @@ export default async function ProjectDetailPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Challenge / solution */}
       <section className="py-20">
         <div className="mx-auto px-4 sm:px-6 max-w-3xl">
           <Reveal>
@@ -158,7 +156,6 @@ export default async function ProjectDetailPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Related work */}
       {related.length > 0 && (
         <section className="bg-muted/50 py-20">
           <div className="mx-auto px-4 sm:px-6 max-w-6xl">
@@ -192,4 +189,6 @@ export default async function ProjectDetailPage({ params }: Params) {
       <CtaBand />
     </>
   );
-}
+};
+
+export default ProjectDetailPage;

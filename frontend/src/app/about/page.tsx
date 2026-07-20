@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AboutPage() {
+const AboutPage = async () => {
   const about = await getAboutPage();
 
   return (
@@ -36,7 +36,6 @@ export default async function AboutPage() {
         showCtas
       />
 
-      {/* Story + stats */}
       <section className="py-20">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -73,7 +72,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Global reach */}
       <section className="relative overflow-hidden py-24 text-white dark band-dark">
         <div className="absolute inset-0 grid-overlay" aria-hidden="true" />
         <div className="relative items-center gap-12 grid lg:grid-cols-2 mx-auto px-4 sm:px-6 max-w-6xl">
@@ -92,7 +90,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Milestones */}
       <section className="py-24">
         <div className="mx-auto px-4 sm:px-6 max-w-5xl">
           <SectionHeading
@@ -105,7 +102,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
       <section className="bg-muted/50 py-20">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -134,7 +130,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
       <section className="py-20">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -159,4 +154,6 @@ export default async function AboutPage() {
       />
     </>
   );
-}
+};
+
+export default AboutPage;

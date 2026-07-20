@@ -11,7 +11,7 @@ const HeroCanvas = dynamic(() => import("./hero-canvas"), {
   loading: () => null,
 });
 
-export function HeroVisual({ className }: { className?: string }) {
+export const HeroVisual = ({ className }: { className?: string }) => {
   // The hero simulation is the most expensive thing on the page, and it used to
   // keep stepping for the entire scroll of the home page — competing with Lenis
   // and every ScrollTrigger below the fold for the same 16ms budget.
@@ -32,4 +32,4 @@ export function HeroVisual({ className }: { className?: string }) {
       {(inView || everSeen.current) && <HeroCanvas paused={!inView} />}
     </div>
   );
-}
+};

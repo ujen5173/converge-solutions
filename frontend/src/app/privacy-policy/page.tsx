@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "How Converge Solutions collects, uses, and protects your personal information.",
 };
 
-export default async function PrivacyPolicyPage() {
+const PrivacyPolicyPage = async () => {
   const page = await getPrivacyPolicy();
 
   return (
@@ -32,4 +32,6 @@ export default async function PrivacyPolicyPage() {
       </section>
     </>
   );
-}
+};
+
+export default PrivacyPolicyPage;

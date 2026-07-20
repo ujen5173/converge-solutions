@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import type { Faq } from "@/lib/types";
 
-export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
+export const FaqAccordion = ({ faqs }: { faqs: Faq[] }) => {
   return (
     <Accordion type="single" collapsible className="w-full">
       {faqs.map((faq, i) => (
@@ -21,4 +21,4 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
       ))}
     </Accordion>
   );
-}
+};

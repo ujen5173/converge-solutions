@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Numbered process cards over a gradient timeline that draws itself as the
  * section scrolls into view; cards pop in sequence along it.
  */
-export function ProcessSteps({ steps }: { steps: ProcessStep[] }) {
+export const ProcessSteps = ({ steps }: { steps: ProcessStep[] }) => {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -81,4 +81,4 @@ export function ProcessSteps({ steps }: { steps: ProcessStep[] }) {
       </div>
     </div>
   );
-}
+};

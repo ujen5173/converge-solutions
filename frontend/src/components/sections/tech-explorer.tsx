@@ -185,7 +185,7 @@ const CATEGORIES: { label: string; techs: Tech[] }[] = [
  * Interactive toolbox: category tabs swap a grid of brand-colored tech tiles
  * with a staggered GSAP entrance; each tile explains how we actually use it.
  */
-export function TechExplorer() {
+export const TechExplorer = () => {
   const [active, setActive] = useState(0);
   const grid = useRef<HTMLDivElement>(null);
   const tabs = useRef<HTMLDivElement>(null);
@@ -299,4 +299,4 @@ export function TechExplorer() {
       </div>
     </section>
   );
-}
+};

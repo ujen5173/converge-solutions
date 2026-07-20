@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 
 /** Softly drifting gradient orbs for dark hero bands. */
-export function FloatingOrbs() {
+export const FloatingOrbs = () => {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -49,4 +49,4 @@ export function FloatingOrbs() {
       />
     </div>
   );
-}
+};

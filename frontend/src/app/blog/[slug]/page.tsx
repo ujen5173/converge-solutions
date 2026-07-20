@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export default async function ArticlePage({ params }: Params) {
+const ArticlePage = async ({ params }: Params) => {
   const { slug } = await params;
   const articles = await getArticles();
   const article = articles.find((a) => a.slug === slug);
@@ -159,4 +159,6 @@ export default async function ArticlePage({ params }: Params) {
       <CtaBand />
     </>
   );
-}
+};
+
+export default ArticlePage;

@@ -56,7 +56,7 @@ function formatSize(bytes: number) {
  * default "Choose file / no file chosen" gives no room for the filename, size,
  * or a way to change your mind.
  */
-function FileField({
+const FileField = ({
   name,
   label,
   hint,
@@ -70,7 +70,7 @@ function FileField({
   required?: boolean;
   error?: string;
   id: string;
-}) {
+}) => {
   const ref = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [tooBig, setTooBig] = useState(false);
@@ -162,9 +162,9 @@ function FileField({
       )}
     </div>
   );
-}
+};
 
-export function ApplyModal({
+export const ApplyModal = ({
   jobTitle,
   jobSlug,
   children,
@@ -172,7 +172,7 @@ export function ApplyModal({
   jobTitle: string;
   jobSlug: string;
   children: React.ReactNode;
-}) {
+}) => {
   const [open, setOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, formAction, pending] = useActionState(
@@ -396,4 +396,4 @@ export function ApplyModal({
       </DialogContent>
     </Dialog>
   );
-}
+};

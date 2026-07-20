@@ -38,7 +38,7 @@ const INTERACTIVE =
 /** Text-entry fields, where the native I-beam is the useful signal. */
 const TEXT_FIELD = "input, textarea, select, [contenteditable='true']";
 
-export function Cursor() {
+export const Cursor = () => {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLSpanElement>(null);
@@ -314,7 +314,6 @@ export function Cursor() {
         />
       ))}
 
-      {/* Click sparks */}
       {Array.from({ length: SPARKS }).map((_, i) => (
         <div
           key={`spark-${i}`}
@@ -326,7 +325,6 @@ export function Cursor() {
         />
       ))}
 
-      {/* Click ripple */}
       <div
         aria-hidden="true"
         ref={ripple}
@@ -351,4 +349,4 @@ export function Cursor() {
       />
     </>
   );
-}
+};

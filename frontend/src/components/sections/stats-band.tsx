@@ -4,7 +4,7 @@ import { StatsStream } from "@/components/three/stats-stream";
 import type { Stat } from "@/lib/types";
 
 /** Dark band of animated key figures over a drifting particle stream. */
-export function StatsBand({ stats }: { stats: Stat[] }) {
+export const StatsBand = ({ stats }: { stats: Stat[] }) => {
   return (
     <section className="dark band-dark relative overflow-hidden py-16 text-white">
       <StatsStream className="opacity-60" />
@@ -27,4 +27,4 @@ export function StatsBand({ stats }: { stats: Stat[] }) {
       </div>
     </section>
   );
-}
+};

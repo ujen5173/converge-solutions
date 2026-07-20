@@ -9,7 +9,7 @@ import { HeroShapes } from "@/components/three/hero-shapes";
 import { cn } from "@/lib/utils";
 
 /** Dark hero band used on all interior pages. */
-export function PageHero({
+export const PageHero = ({
   eyebrow,
   title,
   text,
@@ -23,7 +23,7 @@ export function PageHero({
   showCtas?: boolean;
   children?: React.ReactNode;
   className?: string;
-}) {
+}) => {
   return (
     <section
       className={cn(
@@ -76,4 +76,4 @@ export function PageHero({
       </div>
     </section>
   );
-}
+};

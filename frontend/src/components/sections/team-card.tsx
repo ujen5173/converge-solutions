@@ -22,7 +22,7 @@ function initials(name: string) {
  * to compete with the text. Everything is CSS, so the card stays a server
  * component and keyboard focus gets the identical treatment.
  */
-export function TeamCard({ member }: { member: TeamMember }) {
+export const TeamCard = ({ member }: { member: TeamMember }) => {
   return (
     <article
       className="group relative flex flex-col bg-card p-6 border rounded-xl h-full
@@ -62,4 +62,4 @@ export function TeamCard({ member }: { member: TeamMember }) {
       )}
     </article>
   );
-}
+};

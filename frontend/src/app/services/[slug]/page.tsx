@@ -44,7 +44,7 @@ const ANCHORS = [
   { id: "faq", label: "FAQ" },
 ];
 
-export default async function ServiceDetailPage({ params }: Params) {
+const ServiceDetailPage = async ({ params }: Params) => {
   const { slug } = await params;
   const services = await getServices();
   const service = services.find((s) => s.slug === slug);
@@ -93,7 +93,6 @@ export default async function ServiceDetailPage({ params }: Params) {
         </Reveal>
       </PageHero>
 
-      {/* Overview + benefits */}
       <section id="overview" className="scroll-mt-24 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading index="01" eyebrow="Overview" title={service.tagline} />
@@ -142,7 +141,6 @@ export default async function ServiceDetailPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Process */}
       <section id="process" className="scroll-mt-24 bg-muted/50 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
@@ -155,7 +153,6 @@ export default async function ServiceDetailPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Case study */}
       <section id="case-study" className="scroll-mt-24 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading index="03" eyebrow="Case Study" title={service.caseStudyTitle} />
@@ -188,7 +185,6 @@ export default async function ServiceDetailPage({ params }: Params) {
         </div>
       </section>
 
-      {/* FAQ */}
       <section id="faq" className="scroll-mt-24 bg-muted/50 py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionHeading
@@ -203,7 +199,6 @@ export default async function ServiceDetailPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Related services */}
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading eyebrow="Related Services" title="Explore other practices" />
@@ -239,4 +234,6 @@ export default async function ServiceDetailPage({ params }: Params) {
       />
     </>
   );
-}
+};
+
+export default ServiceDetailPage;

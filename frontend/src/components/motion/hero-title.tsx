@@ -9,13 +9,13 @@ import { cn } from "@/lib/utils";
  * Masked word-by-word hero headline reveal. The final two words get the brand
  * gradient. Renders statically under prefers-reduced-motion.
  */
-export function HeroTitle({
+export const HeroTitle = ({
   title,
   className,
 }: {
   title: string;
   className?: string;
-}) {
+}) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const words = title.split(" ");
   const gradientFrom = Math.max(words.length - 2, 1);
@@ -64,4 +64,4 @@ export function HeroTitle({
       ))}
     </h1>
   );
-}
+};

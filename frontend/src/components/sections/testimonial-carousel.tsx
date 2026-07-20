@@ -6,11 +6,11 @@ import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Testimonial } from "@/lib/types";
 
-export function TestimonialCarousel({
+export const TestimonialCarousel = ({
   testimonials,
 }: {
   testimonials: Testimonial[];
-}) {
+}) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = testimonials.length;
@@ -90,4 +90,4 @@ export function TestimonialCarousel({
       )}
     </div>
   );
-}
+};

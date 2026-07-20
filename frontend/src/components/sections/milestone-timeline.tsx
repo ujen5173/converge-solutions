@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
  * dot travels down it; milestone cards alternate sides and slide in from
  * their own edge. Single-column with a left spine on mobile.
  */
-export function MilestoneTimeline({ milestones }: { milestones: Milestone[] }) {
+export const MilestoneTimeline = ({ milestones }: { milestones: Milestone[] }) => {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -61,7 +61,6 @@ export function MilestoneTimeline({ milestones }: { milestones: Milestone[] }) {
 
   return (
     <div ref={ref} className="relative">
-      {/* Spine */}
       <div
         aria-hidden="true"
         className="absolute top-0 bottom-0 left-4 w-px bg-border md:left-1/2"
@@ -119,4 +118,4 @@ export function MilestoneTimeline({ milestones }: { milestones: Milestone[] }) {
       </ol>
     </div>
   );
-}
+};

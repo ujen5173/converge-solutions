@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * 3D perspective tilt on hover with a cursor-tracking glare highlight.
  * No-ops on touch devices and under prefers-reduced-motion.
  */
-export function TiltCard({
+export const TiltCard = ({
   children,
   className,
   max = 7,
@@ -17,7 +17,7 @@ export function TiltCard({
   children: React.ReactNode;
   className?: string;
   max?: number;
-}) {
+}) => {
   const inner = useRef<HTMLDivElement>(null);
 
   const inert = () =>
@@ -75,4 +75,4 @@ export function TiltCard({
       </div>
     </div>
   );
-}
+};

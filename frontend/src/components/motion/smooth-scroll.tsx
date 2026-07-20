@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Lenis smooth scrolling synced with GSAP ScrollTrigger, plus an instant
  * scroll-to-top whenever the route changes.
  */
-export function SmoothScroll() {
+export const SmoothScroll = () => {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
 
@@ -47,4 +47,4 @@ export function SmoothScroll() {
   }, [pathname]);
 
   return null;
-}
+};

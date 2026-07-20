@@ -30,7 +30,7 @@ import {
 
 export const revalidate = 60;
 
-export default async function HomePage() {
+const HomePage = async () => {
   const [home, services, projects, articles, testimonials, faqs] =
     await Promise.all([
       getHomepage(),
@@ -47,7 +47,6 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
       <section className="relative overflow-hidden text-white dark band-dark">
         <div className="absolute inset-0 grid-overlay" aria-hidden="true" />
         {/* Full-bleed at every size so the entire hero responds to the cursor;
@@ -109,7 +108,6 @@ export default async function HomePage() {
 
       <LogoStrip />
 
-      {/* Mission */}
       <section className="py-24">
         <div className="items-start gap-10 grid lg:grid-cols-2 mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -136,7 +134,6 @@ export default async function HomePage() {
       {/* Services pinned horizontal showcase on desktop */}
       <ServicesShowcase services={services} />
 
-      {/* Industries */}
       <section className="py-24">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -167,7 +164,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Process */}
       <section className="bg-muted/50 py-24">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -210,7 +206,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className="bg-muted/50 py-24">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -235,7 +230,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Portfolio preview */}
       <section className="py-24">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -262,7 +256,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Blog preview */}
       <section className="bg-muted/50 py-24">
         <div className="mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading
@@ -288,7 +281,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* FAQ teaser */}
       <section className="py-24">
         <div className="mx-auto px-4 sm:px-6 max-w-3xl">
           <SectionHeading
@@ -314,4 +306,6 @@ export default async function HomePage() {
       <CtaBand />
     </>
   );
-}
+};
+
+export default HomePage;

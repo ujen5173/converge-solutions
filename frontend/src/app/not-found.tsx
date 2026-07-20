@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-export default function NotFound() {
+const NotFound = () => {
   return (
     <section className="dark band-dark flex min-h-screen items-center justify-center text-white">
       <div className="grid-overlay absolute inset-0" aria-hidden="true" />
@@ -25,4 +25,6 @@ export default function NotFound() {
       </div>
     </section>
   );
-}
+};
+
+export default NotFound;

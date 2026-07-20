@@ -139,7 +139,7 @@ const ATMOSPHERE = {
   `,
 };
 
-function Marker({
+const Marker = ({
   city,
   hovered,
   selected,
@@ -156,7 +156,7 @@ function Marker({
   onOver: () => void;
   onOut: () => void;
   onClick: (e: ThreeEvent<MouseEvent>) => void;
-}) {
+}) => {
   const pos = useMemo(
     () => latLongToVec3(city.lat, city.lon, R),
     [city.lat, city.lon],
@@ -230,9 +230,9 @@ function Marker({
       )}
     </group>
   );
-}
+};
 
-function Globe({
+const Globe = ({
   selected,
   onSelect,
   reduced,
@@ -240,7 +240,7 @@ function Globe({
   selected: number | null;
   onSelect: (index: number | null) => void;
   reduced: boolean;
-}) {
+}) => {
   const group = useRef<THREE.Group>(null);
   const pulse = useRef<THREE.Mesh>(null);
   const core = useRef<THREE.Mesh>(null!);
@@ -571,15 +571,15 @@ function Globe({
       ))}
     </group>
   );
-}
+};
 
-export default function GlobeCanvas({
+const GlobeCanvas = ({
   selected,
   onSelect,
 }: {
   selected: number | null;
   onSelect: (index: number | null) => void;
-}) {
+}) => {
   const reduced = prefersReducedMotion();
 
   return (
@@ -609,4 +609,6 @@ export default function GlobeCanvas({
       />
     </Canvas>
   );
-}
+};
+
+export default GlobeCanvas;

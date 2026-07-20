@@ -12,13 +12,13 @@ gsap.registerPlugin(ScrollTrigger);
  * Animates the numeric part of a stat value ("150+", "$1.2M", "98%") counting
  * up when scrolled into view. Non-numeric values render statically.
  */
-export function CountUp({
+export const CountUp = ({
   value,
   className,
 }: {
   value: string;
   className?: string;
-}) {
+}) => {
   const ref = useRef<HTMLSpanElement>(null);
   const match = /^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/.exec(value);
 
@@ -54,4 +54,4 @@ export function CountUp({
       {value}
     </span>
   );
-}
+};

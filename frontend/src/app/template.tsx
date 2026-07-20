@@ -21,7 +21,7 @@ let hasEntered = false;
  * left edge — branded cover on the front, paper on the back — rotates open in
  * 3D to reveal the incoming page, its shadow sliding off the content beneath.
  */
-export default function Template({ children }: { children: React.ReactNode }) {
+const Template = ({ children }: { children: React.ReactNode }) => {
   const root = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -102,7 +102,6 @@ export default function Template({ children }: { children: React.ReactNode }) {
           className="absolute inset-0 will-change-transform [transform-style:preserve-3d]"
           style={{ transformOrigin: "left center" }}
         >
-          {/* Front branded cover */}
           <div className="absolute inset-0 flex justify-center items-center band-dark [backface-visibility:hidden]">
             <div className="absolute inset-0 grid-overlay" />
             {/* Page-curl sheen along the turning edge */}
@@ -122,4 +121,6 @@ export default function Template({ children }: { children: React.ReactNode }) {
       <div data-page-content>{children}</div>
     </div>
   );
-}
+};
+
+export default Template;

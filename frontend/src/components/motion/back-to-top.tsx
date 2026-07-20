@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Floating back-to-top control appears after the first screenful. */
-export function BackToTop() {
+export const BackToTop = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -39,4 +39,4 @@ export function BackToTop() {
       <ArrowUp className="size-5" />
     </button>
   );
-}
+};

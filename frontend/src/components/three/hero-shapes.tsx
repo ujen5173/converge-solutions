@@ -11,7 +11,7 @@ const ShapesCanvas = dynamic(() => import("./shapes-canvas"), {
 });
 
 /** Lazy, visibility-gated floating-shapes backdrop for interior page heroes. */
-export function HeroShapes({ className }: { className?: string }) {
+export const HeroShapes = ({ className }: { className?: string }) => {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
     <div
@@ -22,4 +22,4 @@ export function HeroShapes({ className }: { className?: string }) {
       {inView && <ShapesCanvas />}
     </div>
   );
-}
+};

@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { TiltCard } from "@/components/motion/tilt-card";
 import type { Article, Job, Project } from "@/lib/types";
 
-export function ProjectCard({ project }: { project: Project }) {
+export const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <Link href={`/portfolio/${project.slug}`} className="group block h-full">
       <TiltCard>
@@ -46,9 +46,9 @@ export function ProjectCard({ project }: { project: Project }) {
       </TiltCard>
     </Link>
   );
-}
+};
 
-export function ArticleCard({ article }: { article: Article }) {
+export const ArticleCard = ({ article }: { article: Article }) => {
   return (
     <Link href={`/blog/${article.slug}`} className="group block h-full">
       <TiltCard>
@@ -85,9 +85,9 @@ export function ArticleCard({ article }: { article: Article }) {
       </TiltCard>
     </Link>
   );
-}
+};
 
-export function JobCard({ job }: { job: Job }) {
+export const JobCard = ({ job }: { job: Job }) => {
   const isNew =
     Date.now() - new Date(job.postedDate).getTime() < 45 * 24 * 3600 * 1000;
   return (
@@ -117,4 +117,4 @@ export function JobCard({ job }: { job: Job }) {
       </Card>
     </Link>
   );
-}
+};

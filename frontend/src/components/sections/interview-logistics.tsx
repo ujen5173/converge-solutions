@@ -31,7 +31,7 @@ const STEPS = [
   },
 ];
 
-export function InterviewLogistics() {
+export const InterviewLogistics = () => {
   return (
     <section className="py-20">
       <div className="mx-auto px-4 sm:px-6 max-w-5xl">
@@ -71,4 +71,4 @@ export function InterviewLogistics() {
       </div>
     </section>
   );
-}
+};

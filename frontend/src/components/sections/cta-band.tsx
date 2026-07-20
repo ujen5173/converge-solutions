@@ -7,7 +7,7 @@ import { CtaWave } from "@/components/three/cta-wave";
 import { Button } from "@/components/ui/button";
 
 /** Dark closing call-to-action band "Move forward with confidence" pattern. */
-export function CtaBand({
+export const CtaBand = ({
   title = "Ready to build what's next?",
   text = "Tell us where your business needs to go. We'll help you get there with technology that works and a team that delivers.",
   buttonLabel = "Start the Conversation",
@@ -17,7 +17,7 @@ export function CtaBand({
   text?: string;
   buttonLabel?: string;
   buttonHref?: string;
-}) {
+}) => {
   return (
     <section className="relative py-24 overflow-hidden text-white dark band-dark">
       <div className="absolute inset-0 grid-overlay" aria-hidden="true" />
@@ -42,4 +42,4 @@ export function CtaBand({
       </div>
     </section>
   );
-}
+};

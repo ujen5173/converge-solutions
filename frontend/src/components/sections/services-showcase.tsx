@@ -18,7 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
  * as it enters (scrubbed against the horizontal container animation), and a
  * progress bar tracks the journey. Vertical grid on mobile / reduced motion.
  */
-export function ServicesShowcase({ services }: { services: Service[] }) {
+export const ServicesShowcase = ({ services }: { services: Service[] }) => {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
@@ -173,4 +173,4 @@ export function ServicesShowcase({ services }: { services: Service[] }) {
       </div>
     </section>
   );
-}
+};

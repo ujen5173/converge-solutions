@@ -11,7 +11,7 @@ const StreamCanvas = dynamic(() => import("./stream-canvas"), {
 });
 
 /** Lazy, visibility-gated data-stream backdrop for the stats band. */
-export function StatsStream({ className }: { className?: string }) {
+export const StatsStream = ({ className }: { className?: string }) => {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
     <div
@@ -22,4 +22,4 @@ export function StatsStream({ className }: { className?: string }) {
       {inView && <StreamCanvas />}
     </div>
   );
-}
+};

@@ -154,13 +154,13 @@ function smoothstep(edge0: number, edge1: number, x: number) {
   return t * t * (3 - 2 * t);
 }
 
-function ConvergingNetwork({
+const ConvergingNetwork = ({
   reduced,
   winPointer,
 }: {
   reduced: boolean;
   winPointer: PointerRef;
-}) {
+}) => {
   const system = useMemo(() => buildSystem(particleCount()), []);
   const COUNT = system.count;
   const pointsGeo = useRef<THREE.BufferGeometry>(null);
@@ -379,9 +379,9 @@ function ConvergingNetwork({
       <Core progress={progress} />
     </group>
   );
-}
+};
 
-function Core({ progress }: { progress: React.RefObject<{ p: number }> }) {
+const Core = ({ progress }: { progress: React.RefObject<{ p: number }> }) => {
   const outer = useRef<THREE.Mesh>(null);
   const inner = useRef<THREE.Mesh>(null);
 
@@ -424,15 +424,15 @@ function Core({ progress }: { progress: React.RefObject<{ p: number }> }) {
       </mesh>
     </group>
   );
-}
+};
 
-function Rig({
+const Rig = ({
   children,
   pointer,
 }: {
   children: React.ReactNode;
   pointer: PointerRef;
-}) {
+}) => {
   const ref = useRef<THREE.Group>(null);
   useFrame((_, delta) => {
     if (!ref.current) return;
@@ -443,19 +443,19 @@ function Rig({
       (-pointer.current.y * 0.12 - ref.current.rotation.x) * k;
   });
   return <group ref={ref}>{children}</group>;
-}
+};
 
 /** Owns the single shared pointer so both the rig and the particles agree. */
-function Scene({ reduced }: { reduced: boolean }) {
+const Scene = ({ reduced }: { reduced: boolean }) => {
   const pointer = useCanvasPointer();
   return (
     <Rig pointer={pointer}>
       <ConvergingNetwork reduced={reduced} winPointer={pointer} />
     </Rig>
   );
-}
+};
 
-export default function HeroCanvas({ paused = false }: { paused?: boolean }) {
+const HeroCanvas = ({ paused = false }: { paused?: boolean }) => {
   const reduced = prefersReducedMotion();
 
   return (
@@ -471,4 +471,6 @@ export default function HeroCanvas({ paused = false }: { paused?: boolean }) {
       <Scene reduced={reduced} />
     </Canvas>
   );
-}
+};
+
+export default HeroCanvas;

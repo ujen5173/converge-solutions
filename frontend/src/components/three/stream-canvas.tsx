@@ -15,7 +15,7 @@ import { canvasDpr, glProps, prefersReducedMotion } from "@/lib/perf";
 const COUNT = 420;
 const WIDTH = 18;
 
-function Stream({ color, speedScale }: { color: string; speedScale: number }) {
+const Stream = ({ color, speedScale }: { color: string; speedScale: number }) => {
   const geo = useRef<THREE.BufferGeometry>(null);
 
   const { positions, speeds, phases } = useMemo(() => {
@@ -59,9 +59,9 @@ function Stream({ color, speedScale }: { color: string; speedScale: number }) {
       />
     </points>
   );
-}
+};
 
-export default function StreamCanvas() {
+const StreamCanvas = () => {
   const reduced = prefersReducedMotion();
 
   return (
@@ -76,4 +76,6 @@ export default function StreamCanvas() {
       <Stream color="#8b5cf6" speedScale={0.65} />
     </Canvas>
   );
-}
+};
+
+export default StreamCanvas;

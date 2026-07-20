@@ -69,11 +69,11 @@ const SHAPES: {
   },
 ];
 
-function ShapeGeometry({
+const ShapeGeometry = ({
   kind,
 }: {
   kind: (typeof SHAPES)[number]["geometry"];
-}) {
+}) => {
   switch (kind) {
     case "icosahedron":
       return <icosahedronGeometry args={[1, 0]} />;
@@ -86,15 +86,15 @@ function ShapeGeometry({
     case "tetrahedron":
       return <tetrahedronGeometry args={[1, 0]} />;
   }
-}
+};
 
-function Shape({
+const Shape = ({
   shape,
   index,
 }: {
   shape: (typeof SHAPES)[number];
   index: number;
-}) {
+}) => {
   const mesh = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
@@ -122,9 +122,9 @@ function Shape({
       </mesh>
     </Float>
   );
-}
+};
 
-function Rig({ children }: { children: React.ReactNode }) {
+const Rig = ({ children }: { children: React.ReactNode }) => {
   const ref = useRef<THREE.Group>(null);
   useFrame((state) => {
     if (!ref.current) return;
@@ -134,9 +134,9 @@ function Rig({ children }: { children: React.ReactNode }) {
       (-state.pointer.y * 0.08 - ref.current.rotation.x) * 0.04;
   });
   return <group ref={ref}>{children}</group>;
-}
+};
 
-export default function ShapesCanvas() {
+const ShapesCanvas = () => {
   const reduced = prefersReducedMotion();
 
   return (
@@ -154,4 +154,6 @@ export default function ShapesCanvas() {
       </Rig>
     </Canvas>
   );
-}
+};
+
+export default ShapesCanvas;

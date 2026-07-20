@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Custom software development, IT consulting, cloud solutions, and digital transformation four practices, one accountable partner.",
 };
 
-export default async function ServicesPage() {
+const ServicesPage = async () => {
   const services = await getServices();
 
   return (
@@ -92,4 +92,6 @@ export default async function ServicesPage() {
       />
     </>
   );
-}
+};
+
+export default ServicesPage;

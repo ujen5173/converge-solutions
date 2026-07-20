@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: `${job.title} Careers`, description: job.summary };
 }
 
-function ListSection({
+const ListSection = ({
   title,
   items,
   icon: ItemIcon,
@@ -45,7 +45,7 @@ function ListSection({
   title: string;
   items: string[];
   icon: typeof Check;
-}) {
+}) => {
   if (items.length === 0) return null;
   return (
     <Reveal className="mt-10">
@@ -62,9 +62,9 @@ function ListSection({
       </ul>
     </Reveal>
   );
-}
+};
 
-export default async function JobDetailPage({ params }: Params) {
+const JobDetailPage = async ({ params }: Params) => {
   const { slug } = await params;
   const [jobs, global, careers] = await Promise.all([
     getJobs(),
@@ -267,4 +267,6 @@ export default async function JobDetailPage({ params }: Params) {
       </section>
     </>
   );
-}
+};
+
+export default JobDetailPage;

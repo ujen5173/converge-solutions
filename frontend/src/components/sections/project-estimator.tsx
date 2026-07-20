@@ -105,7 +105,7 @@ function money(n: number) {
   return `$${rounded.toLocaleString("en-US")}`;
 }
 
-function Choice<T extends string>({
+const Choice = <T extends string>({
   legend,
   options,
   value,
@@ -117,7 +117,7 @@ function Choice<T extends string>({
   value: T | T[];
   onChange: (v: T) => void;
   multi?: boolean;
-}) {
+}) => {
   const isOn = (v: T) => (Array.isArray(value) ? value.includes(v) : value === v);
   return (
     <fieldset>
@@ -160,9 +160,9 @@ function Choice<T extends string>({
       )}
     </fieldset>
   );
-}
+};
 
-export function ProjectEstimator() {
+export const ProjectEstimator = () => {
   const [kind, setKind] = useState<Kind>("web");
   const [size, setSize] = useState<Size>("mvp");
   const [speed, setSpeed] = useState<Speed>("planned");
@@ -337,4 +337,4 @@ export function ProjectEstimator() {
       </div>
     </section>
   );
-}
+};

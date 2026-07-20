@@ -2,7 +2,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 /** Numbered section heading "01 / Services" pattern from the reference sites. */
-export function SectionHeading({
+export const SectionHeading = ({
   index,
   eyebrow,
   title,
@@ -18,7 +18,7 @@ export function SectionHeading({
   align?: "left" | "center";
   variant?: "up" | "left" | "right" | "scale" | "blur";
   className?: string;
-}) {
+}) => {
   return (
     <Reveal
       variant={variant}
@@ -44,4 +44,4 @@ export function SectionHeading({
       )}
     </Reveal>
   );
-}
+};

@@ -4,7 +4,7 @@ import { getArticles, getJobs, getProjects, getServices } from "@/lib/content";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   const [services, projects, articles, jobs] = await Promise.all([
     getServices(),
     getProjects(),
@@ -44,4 +44,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   return [...staticRoutes, ...dynamicRoutes];
-}
+};
+
+export default sitemap;

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Get in touch with Converge Solutions tell us about your project and we'll respond within one business day.",
 };
 
-export default async function ContactPage() {
+const ContactPage = async () => {
   const global = await getGlobal();
 
   const details = [
@@ -111,4 +111,6 @@ export default async function ContactPage() {
       </section>
     </>
   );
-}
+};
+
+export default ContactPage;

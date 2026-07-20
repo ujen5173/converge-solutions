@@ -102,7 +102,7 @@ function rank(entries: SearchEntry[], query: string): SearchEntry[] {
     .map((r) => r.entry);
 }
 
-export function CommandPalette({ entries }: { entries: SearchEntry[] }) {
+export const CommandPalette = ({ entries }: { entries: SearchEntry[] }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -295,4 +295,4 @@ export function CommandPalette({ entries }: { entries: SearchEntry[] }) {
       </Dialog>
     </>
   );
-}
+};

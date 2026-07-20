@@ -20,7 +20,7 @@ const SOURCES = [
   "Other",
 ];
 
-function Field({
+const Field = ({
   label,
   htmlFor,
   required,
@@ -30,7 +30,7 @@ function Field({
   htmlFor: string;
   required?: boolean;
   children: React.ReactNode;
-}) {
+}) => {
   return (
     <div className="space-y-1.5">
       <label htmlFor={htmlFor} className="text-sm font-medium">
@@ -40,9 +40,9 @@ function Field({
       {children}
     </div>
   );
-}
+};
 
-export function ContactForm() {
+export const ContactForm = () => {
   const [state, formAction, pending] = useActionState(
     submitContact,
     initialState
@@ -129,4 +129,4 @@ export function ContactForm() {
       </p>
     </form>
   );
-}
+};

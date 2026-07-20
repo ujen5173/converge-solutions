@@ -26,7 +26,7 @@ const NAV = [
   { href: "/faq", label: "FAQ" },
 ];
 
-export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
+export const Header = ({ searchEntries }: { searchEntries: SearchEntry[] }) => {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -86,7 +86,6 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
             </Button>
           </div>
 
-          {/* Mobile menu */}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild className="lg:hidden">
               <Button variant="ghost" size="icon" aria-label="Open menu">
@@ -124,4 +123,4 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
       </div>
     </header>
   );
-}
+};

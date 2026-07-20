@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * Instant client-side job filtering: keyword search, department pills, and
  * type/location dropdowns no page reloads, with a friendly empty state.
  */
-export function JobsExplorer({ jobs }: { jobs: Job[] }) {
+export const JobsExplorer = ({ jobs }: { jobs: Job[] }) => {
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState<string | null>(null);
   const [type, setType] = useState("");
@@ -67,7 +67,6 @@ export function JobsExplorer({ jobs }: { jobs: Job[] }) {
 
   return (
     <div>
-      {/* Controls */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-56">
@@ -139,7 +138,6 @@ export function JobsExplorer({ jobs }: { jobs: Job[] }) {
         </div>
       </div>
 
-      {/* Result count */}
       <p className="mt-6 text-muted-foreground text-sm" aria-live="polite">
         {filtered.length === jobs.length
           ? `${jobs.length} open positions`
@@ -155,7 +153,6 @@ export function JobsExplorer({ jobs }: { jobs: Job[] }) {
         )}
       </p>
 
-      {/* Results */}
       <div
         key={`${query}|${department}|${type}|${location}`}
         className="slide-in-from-bottom-2 space-y-10 mt-8 animate-in duration-300 fade-in"
@@ -191,4 +188,4 @@ export function JobsExplorer({ jobs }: { jobs: Job[] }) {
       </div>
     </div>
   );
-}
+};
