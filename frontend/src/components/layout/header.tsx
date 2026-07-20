@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { CommandPalette } from "@/components/layout/command-palette";
 import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -78,8 +77,6 @@ export const Header = ({ searchEntries }: { searchEntries: SearchEntry[] }) => {
         </nav>
 
         <div className="flex items-center gap-2">
-          <CommandPalette entries={searchEntries} />
-
           <div className="hidden lg:block">
             <Button asChild>
               <Link href="/contact">Get in Touch</Link>

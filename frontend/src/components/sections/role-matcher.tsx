@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { JobCard } from "@/components/sections/cards";
@@ -152,7 +152,6 @@ export const RoleMatcher = ({ jobs }: { jobs: Job[] }) => {
       <div className="relative">
         <div className="flex flex-wrap justify-between items-center gap-3">
           <p className="inline-flex items-center gap-2 font-display font-medium text-electric text-sm uppercase tracking-widest">
-            <Sparkles className="size-4" />
             Find your fit 3 questions
           </p>
           <div className="flex items-center gap-1.5">
