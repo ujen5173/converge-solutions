@@ -1,0 +1,36 @@
+18:09:26.376 
+ ✓ Finished writing to disk in 43ms
+18:09:26.409 
+ ✓ Compiled successfully in 16.7s
+18:09:26.414 
+   Linting and checking validity of types ...
+18:09:37.966 
+Failed to compile.
+18:09:37.967 
+18:09:37.968 
+./src/components/three/globe-canvas.tsx:11:24
+18:09:37.968 
+Type error: Could not find a declaration file for module 'three'. '/vercel/path0/frontend/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+18:09:37.968 
+  If the 'three' package actually exposes this module, consider sending a pull request to amend 'https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/three'
+18:09:37.968 
+18:09:37.969 
+   9 | } from "@react-three/fiber";
+18:09:37.969 
+  10 | import { type RefObject, useMemo, useRef, useState } from "react";
+18:09:37.969 
+> 11 | import * as THREE from "three";
+18:09:37.970 
+     |                        ^
+18:09:37.971 
+  12 |
+18:09:37.971 
+  13 | import { GLOBE_ALL, type GlobeLocation } from "@/lib/globe-locations";
+18:09:37.971 
+  14 | import { budget, canvasDpr, glProps, prefersReducedMotion } from "@/lib/perf";
+18:09:38.005 
+Next.js build worker exited with code: 1 and signal: null
+18:09:38.045 
+ ELIFECYCLE  Command failed with exit code 1.
+18:09:38.075 
+Error: Command "pnpm run build" exited with 1
