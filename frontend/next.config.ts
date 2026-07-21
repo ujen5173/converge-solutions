@@ -59,6 +59,21 @@ const securityHeaders = [
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
+  /**
+   * Not a security header — one of the site's Easter eggs, for whoever reads
+   * response headers out of habit. Redeemed in the hidden terminal; see
+   * `src/lib/eggs.ts`. Costs ~70 bytes per response.
+   *
+   * ASCII only, and that is not a style preference: header values are
+   * byte-strings, so a stray em dash here makes Node throw ERR_INVALID_CHAR
+   * while writing the response — on every route, for every visitor. An Easter
+   * egg is not worth an outage. Keep it to printable ASCII.
+   */
+  {
+    key: "X-Converge-Hint",
+    value:
+      "You read headers. We like that. passphrase=summit - redeem at /hidden",
+  },
 ];
 
 const nextConfig: NextConfig = {

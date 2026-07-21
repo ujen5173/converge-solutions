@@ -1,0 +1,24 @@
+# Converge Solutions — security contact (RFC 9116)
+#
+# If you have found a vulnerability in this site or anything we operate,
+# tell us before you tell anyone else. We will not threaten you for it.
+
+Contact: mailto:security@convergesolutions.com
+Preferred-Languages: en, ne
+Canonical: https://convergesolutions.com/.well-known/security.txt
+Expires: 2027-01-01T00:00:00.000Z
+
+# Policy
+#
+# Report privately, give us 90 days, don't pivot deeper than you need to
+# prove the finding, and don't touch data that isn't yours. Do that and we
+# will credit you publicly if you want it, quietly if you don't.
+
+# ---
+
+# You are the sort of person who reads .well-known/ by reflex.
+# We would like to talk: careers@convergesolutions.com
+#
+# Passphrase: belay
+# Open the terminal (type "converge" on any page) and run: unlock belay
+# The rest of the hunt: /hidden

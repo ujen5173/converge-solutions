@@ -3,7 +3,8 @@ import * as seed from './seed-data';
 
 /**
  * Content types the public role can read. Reads only — the form intake types
- * (contact-submission, job-application) and the upload plugin are deliberately
+ * (contact-submission, job-application, summit-application) and the upload
+ * plugin are deliberately
  * absent, so the frontend must authenticate its writes with STRAPI_API_TOKEN.
  * Leaving them public would let anyone POST entries or files straight at
  * Strapi, bypassing the validation in the Next server actions.
@@ -69,6 +70,9 @@ const REVOKED_PUBLIC_ACTIONS = [
   'api::job-application.job-application.create',
   'api::job-application.job-application.find',
   'api::job-application.job-application.findOne',
+  'api::summit-application.summit-application.create',
+  'api::summit-application.summit-application.find',
+  'api::summit-application.summit-application.findOne',
   'plugin::upload.content-api.upload',
   'plugin::upload.content-api.find',
   'plugin::upload.content-api.findOne',

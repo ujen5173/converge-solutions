@@ -1,0 +1,30 @@
+/* TEAM */
+
+    Converge Solutions
+    Site: convergesolutions.com
+    Contact: hello [at] convergesolutions.com
+    Location: Naikap, Chandragiri, Kathmandu, Nepal
+
+
+/* THANKS */
+
+    You checked humans.txt. Almost nobody does.
+    That is the kind of curiosity we hire for.
+
+
+/* SITE */
+
+    Standards: HTML5, CSS3, ES2022
+    Components: Next.js, TypeScript, Tailwind, GSAP, three.js, Strapi
+    Software: VS Code, Figma, pnpm
+    Timezone: UTC+05:45 (yes, forty-five)
+
+
+/* PASSPHRASE */
+
+    sherpa
+
+    Open the terminal (type "converge" on any page) and run:
+        unlock sherpa
+
+    Ten of these are hidden across the site. Find them all: /hidden

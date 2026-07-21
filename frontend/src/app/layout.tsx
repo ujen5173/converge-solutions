@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Sora } from "next/font/google";
 
 import { Analytics } from "@/components/analytics/posthog-provider";
+import { EasterEggs } from "@/components/easter-eggs";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { BackToTop } from "@/components/motion/back-to-top";
@@ -131,6 +132,21 @@ const RootLayout = async ({
       <body
         className={`${body.variable} ${display.variable} ${mono.variable} font-sans antialiased`}
       >
+        {/* An egg for anyone who still hits Ctrl+U. JSX comments are compiled
+            away, so this has to be injected as raw markup to survive into the
+            served HTML. Static string, no interpolation — nothing to escape. */}
+        <div
+          dangerouslySetInnerHTML={{
+            __html: `<!--
+    You viewed source. Genuinely, thank you.
+
+    This site hides ten of these. Find them all and we will skip you
+    past the first interview round: convergesolutions.com/hidden
+
+    Passphrase: basecamp
+-->`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript(orgJsonLd) }}
@@ -146,6 +162,9 @@ const RootLayout = async ({
         <main>{children}</main>
         <Footer global={global} />
         <BackToTop />
+        {/* Last, and intentionally: everything it renders is an overlay, and
+            the terminal is code-split behind a keystroke. */}
+        <EasterEggs />
       </body>
     </html>
   );

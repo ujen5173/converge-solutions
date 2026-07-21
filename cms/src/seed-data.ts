@@ -16,7 +16,7 @@ export const global = {
   twitterUrl: 'https://twitter.com/convergesol',
   githubUrl: 'https://github.com/converge-solutions',
   footerText:
-    'Converge Solutions is a Kathmandu-based software company building custom platforms, cloud infrastructure, and digital transformation for clients in Nepal and worldwide. Senior teams, honest estimates, and code you own always.',
+    'Quality comes first. We deliver reliable software, scalable cloud solutions, and dedicated guidance from start to finish.',
 };
 
 export const homepage = {

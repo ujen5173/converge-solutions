@@ -242,3 +242,22 @@
 .prose-converge blockquote {
   @apply border-l-2 border-primary/60 pl-4 italic text-muted-foreground my-6;
 }
+
+/* Blueprint mode — toggled by the `blueprint` command in the hidden terminal
+   (components/easter-eggs/terminal.tsx). Outlines every box on the page so the
+   layout reads as a wireframe. Purely additive: one class on <html>, no
+   reflow, and nothing here applies unless the class is present. */
+.blueprint * {
+  outline: 1px solid color-mix(in srgb, var(--color-electric) 45%, transparent);
+  outline-offset: -1px;
+}
+.blueprint section,
+.blueprint header,
+.blueprint footer,
+.blueprint main {
+  outline-color: color-mix(in srgb, var(--color-violet-brand) 70%, transparent);
+}
+/* The terminal itself stays legible — x-raying the x-ray helps nobody. */
+.blueprint [role="dialog"] * {
+  outline: none;
+}

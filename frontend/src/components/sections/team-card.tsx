@@ -23,6 +23,7 @@ function initials(name: string) {
  * component and keyboard focus gets the identical treatment.
  */
 export const TeamCard = ({ member }: { member: TeamMember }) => {
+  console.log({ member });
   return (
     <article
       className="group relative flex flex-col bg-card p-6 border rounded-xl h-full

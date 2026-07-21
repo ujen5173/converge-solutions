@@ -996,6 +996,71 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiSummitApplicationSummitApplication
+  extends Struct.CollectionTypeSchema {
+  collectionName: "summit_applications";
+  info: {
+    description: "Sent by visitors who found all ten Easter eggs and claimed a place. Write-only over the REST API; read them here in the admin panel.";
+    displayName: "Summit Application";
+    pluralName: "summit-applications";
+    singularName: "summit-application";
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 254;
+      }>;
+    hardest: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    link: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::summit-application.summit-application"
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 100;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    role: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    runSummary: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2000;
+      }>;
+    status: Schema.Attribute.Enumeration<
+      ["new", "read", "replied", "archived"]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"new">;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    wouldHide: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2000;
+      }>;
+  };
+}
+
 export interface ApiTermsOfServiceTermsOfService
   extends Struct.SingleTypeSchema {
   collectionName: "terms_of_services";
@@ -1585,6 +1650,7 @@ declare module "@strapi/strapi" {
       "api::privacy-policy.privacy-policy": ApiPrivacyPolicyPrivacyPolicy;
       "api::project.project": ApiProjectProject;
       "api::service.service": ApiServiceService;
+      "api::summit-application.summit-application": ApiSummitApplicationSummitApplication;
       "api::terms-of-service.terms-of-service": ApiTermsOfServiceTermsOfService;
       "api::testimonial.testimonial": ApiTestimonialTestimonial;
       "plugin::content-releases.release": PluginContentReleasesRelease;

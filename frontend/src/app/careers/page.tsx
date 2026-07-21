@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/motion/reveal";
@@ -12,7 +13,9 @@ import { ProcessSteps } from "@/components/sections/process-steps";
 import { RoleMatcher } from "@/components/sections/role-matcher";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { getCareersPage, getJobs } from "@/lib/content";
+import { TOTAL } from "@/lib/eggs";
 
 export const revalidate = 60;
 
@@ -201,6 +204,33 @@ const CareersPage = async () => {
             <RoleMatcher jobs={jobs} />
           </Reveal>
           <JobsExplorer jobs={jobs} />
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto px-4 sm:px-6 max-w-4xl">
+          <Reveal>
+            <div className="p-8 sm:p-10 border border-primary/25 rounded-2xl bg-primary/5 text-center">
+              <p className="font-mono text-primary text-xs uppercase tracking-[0.18em]">
+                Skip a round
+              </p>
+              <h2 className="mt-3 font-display font-bold text-2xl sm:text-3xl">
+                We hid {TOTAL} things in this website
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-muted-foreground leading-7">
+                Some are in the interface. Some are in files no browser renders.
+                One is in an HTTP response header. Find all {TOTAL} and you get
+                a code that takes your application straight to our engineering
+                lead — no first-round screen.
+              </p>
+              <p className="mx-auto mt-3 max-w-xl text-muted-foreground text-sm">
+                We would rather hire the person who went looking.
+              </p>
+              <Button asChild size="lg" className="mt-7">
+                <Link href="/hidden">Start the hunt</Link>
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
 

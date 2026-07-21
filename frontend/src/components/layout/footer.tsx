@@ -170,7 +170,15 @@ export const Footer = ({ global }: { global: GlobalContent }) => {
           <p>
             © {new Date().getFullYear()} {global.siteName}. All rights reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex items-center gap-6">
+            {/* The hunt's only signposted entrance. Deliberately understated —
+                it should read as a reward for looking, not as a promotion. */}
+            <Link
+              href="/hidden"
+              className="font-mono text-white/35 hover:text-white/80 transition-colors"
+            >
+              🥚 10 hidden things
+            </Link>
             <Link href="/privacy-policy" className="hover:text-white/80">
               Privacy Policy
             </Link>
