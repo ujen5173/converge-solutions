@@ -51,14 +51,28 @@ async function setPublicPermissions(strapi: Core.Strapi) {
 }
 
 /**
- * Earlier builds granted the public role create access on contact-submission.
- * Databases seeded back then keep that permission row, so drop it explicitly
- * rather than only omitting it from the grant list above.
+ * Permissions the public role must never hold. Omitting them from the grant
+ * list above isn't enough on its own: permission rows persist in the database,
+ * so anything an earlier build granted (public create on contact-submission
+ * was granted at one point) survives until it's deleted explicitly, and
+ * anything ticked by hand in Settings → Roles → Public comes back off on the
+ * next boot.
+ *
+ * `plugin::upload.content-api.find` is the one to watch. It doesn't look like
+ * much next to the others, but it lists the whole media library — every CV
+ * anyone has ever uploaded, with a direct URL to each.
  */
 const REVOKED_PUBLIC_ACTIONS = [
   'api::contact-submission.contact-submission.create',
+  'api::contact-submission.contact-submission.find',
+  'api::contact-submission.contact-submission.findOne',
   'api::job-application.job-application.create',
+  'api::job-application.job-application.find',
+  'api::job-application.job-application.findOne',
   'plugin::upload.content-api.upload',
+  'plugin::upload.content-api.find',
+  'plugin::upload.content-api.findOne',
+  'plugin::upload.content-api.destroy',
 ];
 
 async function revokePublicWrites(strapi: Core.Strapi, roleId: number) {
@@ -138,7 +152,9 @@ async function seedContent(strapi: Core.Strapi) {
   await doc('api::about-page.about-page').create({ data: seed.aboutPage });
   await doc('api::careers-page.careers-page').create({ data: seed.careersPage });
   await doc('api::privacy-policy.privacy-policy').create({ data: seed.legalPages.privacyPolicy });
-  await doc('api::terms-of-service.terms-of-service').create({ data: seed.legalPages.termsOfService });
+  await doc('api::terms-of-service.terms-of-service').create({
+    data: seed.legalPages.termsOfService,
+  });
 
   strapi.log.info('[seed] Done.');
 }

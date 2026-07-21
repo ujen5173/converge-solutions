@@ -43,7 +43,8 @@ export const IntroLoader = () => {
 
     // Lenis is created in an effect that may not have run yet, so re-read it
     // at each call site rather than capturing it once.
-    const lenis = () => (window as unknown as { lenis?: { stop(): void; start(): void } }).lenis;
+    const lenis = () =>
+      (window as unknown as { lenis?: { stop(): void; start(): void } }).lenis;
 
     document.documentElement.classList.add("intro-locked");
     lenis()?.stop();
@@ -62,7 +63,10 @@ export const IntroLoader = () => {
     };
 
     const ctx = gsap.context(() => {
-      gsap.set("[data-intro-bar]", { scaleX: 0, transformOrigin: "left center" });
+      gsap.set("[data-intro-bar]", {
+        scaleX: 0,
+        transformOrigin: "left center",
+      });
 
       const tl = gsap.timeline({
         onComplete: () => {
@@ -80,7 +84,13 @@ export const IntroLoader = () => {
       })
         .from(
           "[data-intro-meta]",
-          { opacity: 0, y: 12, duration: 0.5, stagger: 0.08, ease: "power2.out" },
+          {
+            opacity: 0,
+            y: 12,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "power2.out",
+          },
           0.15,
         )
         // Climb to 90 on a curve that decelerates, so the wait never feels linear.
@@ -119,7 +129,13 @@ export const IntroLoader = () => {
         )
         .to(
           "[data-intro-fade]",
-          { opacity: 0, y: -14, duration: 0.4, stagger: 0.05, ease: "power2.in" },
+          {
+            opacity: 0,
+            y: -14,
+            duration: 0.4,
+            stagger: 0.05,
+            ease: "power2.in",
+          },
           "+=0.15",
         )
         // Curtain wipe: the panel clips away upward off its own bottom edge.
@@ -165,16 +181,28 @@ export const IntroLoader = () => {
     >
       <div className="absolute inset-0 grid-overlay" />
 
-      <div data-intro-fade className="relative flex justify-between items-start">
-        <span data-intro-meta className="text-white/45 text-xs uppercase tracking-[0.24em]">
+      <div
+        data-intro-fade
+        className="relative flex justify-between items-start"
+      >
+        <span
+          data-intro-meta
+          className="text-white/45 text-xs uppercase tracking-[0.24em]"
+        >
           Converge Solutions
         </span>
-        <span data-intro-meta className="text-white/45 text-xs uppercase tracking-[0.24em]">
+        <span
+          data-intro-meta
+          className="text-white/45 text-xs uppercase tracking-[0.24em]"
+        >
           Kathmandu
         </span>
       </div>
 
-      <div data-intro-fade className="relative flex justify-center items-center grow">
+      <div
+        data-intro-fade
+        className="relative flex justify-center items-center grow"
+      >
         <span data-intro-logo className="inline-block">
           <Logo className="h-12 sm:h-16" />
         </span>

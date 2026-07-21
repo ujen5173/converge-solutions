@@ -18,7 +18,7 @@ export const TestimonialCarousel = ({
   const next = useCallback(() => setIndex((i) => (i + 1) % count), [count]);
   const prev = useCallback(
     () => setIndex((i) => (i - 1 + count) % count),
-    [count]
+    [count],
   );
 
   useEffect(() => {

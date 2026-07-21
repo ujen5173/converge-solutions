@@ -22,7 +22,7 @@ const TermsOfServicePage = async () => {
         title={page.title}
         text={`Last updated ${new Date(page.updatedDate).toLocaleDateString(
           "en-US",
-          { month: "long", day: "numeric", year: "numeric" }
+          { month: "long", day: "numeric", year: "numeric" },
         )}`}
       />
       <section className="py-16">

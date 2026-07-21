@@ -1,6 +1,8 @@
 "use server";
 
-import { postApi, uploadFiles } from "@/lib/strapi";
+import { looksAutomated } from "@/lib/bot-check";
+import { allowRequest } from "@/lib/rate-limit";
+import { postApi, uploadFile } from "@/lib/strapi";
 
 export interface ApplicationFormState {
   status: "idle" | "success" | "error";
@@ -47,6 +49,19 @@ function checkFile(file: File | null, label: string, required: boolean) {
 }
 
 /**
+ * Tighter than the contact form: every application writes two files to disk, so
+ * an unthrottled loop here fills storage, not just a table.
+ */
+const RATE_LIMIT = 3;
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+
+const SUCCESS: ApplicationFormState = {
+  status: "success",
+  message:
+    "Your application is in. We read every one and reply either way, usually within three working days.",
+};
+
+/**
  * Job application intake.
  *
  * Validation is duplicated from the modal on purpose: the client checks are a
@@ -58,6 +73,18 @@ export async function submitApplication(
   _prev: ApplicationFormState,
   formData: FormData,
 ): Promise<ApplicationFormState> {
+  if (!(await allowRequest("application", RATE_LIMIT, RATE_WINDOW_MS))) {
+    return {
+      status: "error",
+      message:
+        "You've submitted a few applications already. If something went wrong, email careers@convergesolutions.com and we'll sort it out.",
+    };
+  }
+
+  // Before any upload: an automated submission must never reach the point of
+  // writing a file to disk.
+  if (looksAutomated(formData)) return SUCCESS;
+
   const get = (k: keyof typeof LIMITS) =>
     String(formData.get(k) ?? "")
       .trim()
@@ -98,34 +125,36 @@ export async function submitApplication(
     return { status: "error", message: coverError, field: "coverLetter" };
   }
 
-  const attachments = [cv!, ...(coverLetter?.size ? [coverLetter] : [])];
-  const uploaded = await uploadFiles(attachments);
+  const failure: ApplicationFormState = {
+    status: "error",
+    message:
+      "We couldn't submit your application right now. Please email it to careers@convergesolutions.com and we'll pick it up from there.",
+  };
 
   // Uploading first means a storage failure never creates an application entry
   // that points at nothing — the candidate is told to email us instead.
-  const ok =
-    uploaded !== null &&
-    (await postApi("job-applications", {
-      jobTitle,
-      jobSlug,
-      fullName,
-      email,
-      notes,
-      cv: uploaded[0],
-      coverLetter: uploaded[1] ?? null,
-    }));
+  // Each file goes up on its own call so the returned IDs can't be mismatched.
+  const cvId = await uploadFile(cv!);
+  if (cvId === null) return failure;
 
-  if (!ok) {
-    return {
-      status: "error",
-      message:
-        "We couldn't submit your application right now. Please email it to careers@convergesolutions.com and we'll pick it up from there.",
-    };
-  }
+  const coverLetterId = coverLetter?.size
+    ? await uploadFile(coverLetter)
+    : null;
+  if (coverLetter?.size && coverLetterId === null) return failure;
 
-  return {
-    status: "success",
-    message:
-      "Your application is in. We read every one and reply either way, usually within three working days.",
-  };
+  // If this is rejected, the CMS deletes the files it just refused, so there's
+  // nothing to clean up from here.
+  const ok = await postApi("job-applications", {
+    jobTitle,
+    jobSlug,
+    fullName,
+    email,
+    notes,
+    cv: cvId,
+    coverLetter: coverLetterId,
+  });
+
+  if (!ok) return failure;
+
+  return SUCCESS;
 }

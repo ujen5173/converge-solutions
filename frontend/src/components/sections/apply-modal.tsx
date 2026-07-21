@@ -17,6 +17,7 @@ import {
   submitApplication,
   type ApplicationFormState,
 } from "@/app/careers/actions";
+import { BotFields } from "@/components/sections/bot-fields";
 import {
   Dialog,
   DialogContent,
@@ -271,6 +272,7 @@ export const ApplyModal = ({
               noValidate
               className="flex flex-col min-h-0 grow"
             >
+              <BotFields />
               <input type="hidden" name="jobTitle" value={jobTitle} />
               <input type="hidden" name="jobSlug" value={jobSlug} />
 
@@ -325,7 +327,10 @@ export const ApplyModal = ({
                   label="CV"
                   hint="Attach a PDF or Word document"
                   required
-                  error={errors.cv ?? (state.field === "cv" ? state.message : undefined)}
+                  error={
+                    errors.cv ??
+                    (state.field === "cv" ? state.message : undefined)
+                  }
                 />
 
                 <FileField

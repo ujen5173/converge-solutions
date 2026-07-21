@@ -13,7 +13,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import type { SearchEntry } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -25,7 +24,7 @@ const NAV = [
   { href: "/faq", label: "FAQ" },
 ];
 
-export const Header = ({ searchEntries }: { searchEntries: SearchEntry[] }) => {
+export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);

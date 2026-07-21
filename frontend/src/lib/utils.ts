@@ -18,8 +18,6 @@ export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(
     /[<\u2028\u2029]/g,
     (c) =>
-      ({ "<": "\\u003c", "\u2028": "\\u2028", "\u2029": "\\u2029" })[
-        c
-      ] ?? c,
+      ({ "<": "\\u003c", "\u2028": "\\u2028", "\u2029": "\\u2029" })[c] ?? c,
   );
 }

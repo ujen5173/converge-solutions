@@ -60,7 +60,9 @@ export const InterviewLogistics = () => {
                 <span className="inline-flex justify-center items-center bg-primary/10 rounded-lg size-10 text-primary">
                   <step.icon className="size-5" />
                 </span>
-                <h3 className="mt-4 font-display font-semibold">{step.title}</h3>
+                <h3 className="mt-4 font-display font-semibold">
+                  {step.title}
+                </h3>
                 <p className="mt-2 text-muted-foreground text-sm leading-6">
                   {step.text}
                 </p>

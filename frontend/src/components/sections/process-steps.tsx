@@ -34,7 +34,7 @@ export const ProcessSteps = ({ steps }: { steps: ProcessStep[] }) => {
             end: "bottom 65%",
             scrub: 0.5,
           },
-        }
+        },
       );
       gsap.fromTo(
         "[data-process-card]",
@@ -47,7 +47,7 @@ export const ProcessSteps = ({ steps }: { steps: ProcessStep[] }) => {
           stagger: 0.14,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 80%", once: true },
-        }
+        },
       );
     }, el);
     return () => ctx.revert();

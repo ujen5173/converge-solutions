@@ -329,8 +329,7 @@ const ConvergingNetwork = ({
       // The canvas is full-bleed so the whole hero reacts to the cursor, but
       // on desktop the copy owns the left column push the sphere right so
       // it sits beside the text rather than behind it.
-      const offset =
-        state.size.width >= 1024 ? state.viewport.width * 0.21 : 0;
+      const offset = state.size.width >= 1024 ? state.viewport.width * 0.21 : 0;
       group.current.position.x += (offset - group.current.position.x) * kScroll;
       state.camera.position.z = 6 + s * 2.2;
     }

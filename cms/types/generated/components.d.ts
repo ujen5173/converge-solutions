@@ -1,9 +1,9 @@
-import type { Schema, Struct } from '@strapi/strapi';
+import type { Schema, Struct } from "@strapi/strapi";
 
 export interface SharedFaq extends Struct.ComponentSchema {
-  collectionName: 'components_shared_faqs';
+  collectionName: "components_shared_faqs";
   info: {
-    displayName: 'Faq';
+    displayName: "Faq";
   };
   attributes: {
     answer: Schema.Attribute.Text;
@@ -12,9 +12,9 @@ export interface SharedFaq extends Struct.ComponentSchema {
 }
 
 export interface SharedFeature extends Struct.ComponentSchema {
-  collectionName: 'components_shared_features';
+  collectionName: "components_shared_features";
   info: {
-    displayName: 'Feature';
+    displayName: "Feature";
   };
   attributes: {
     description: Schema.Attribute.Text;
@@ -24,9 +24,9 @@ export interface SharedFeature extends Struct.ComponentSchema {
 }
 
 export interface SharedMilestone extends Struct.ComponentSchema {
-  collectionName: 'components_shared_milestones';
+  collectionName: "components_shared_milestones";
   info: {
-    displayName: 'Milestone';
+    displayName: "Milestone";
   };
   attributes: {
     description: Schema.Attribute.Text;
@@ -36,9 +36,9 @@ export interface SharedMilestone extends Struct.ComponentSchema {
 }
 
 export interface SharedProcessStep extends Struct.ComponentSchema {
-  collectionName: 'components_shared_process_steps';
+  collectionName: "components_shared_process_steps";
   info: {
-    displayName: 'Process Step';
+    displayName: "Process Step";
   };
   attributes: {
     description: Schema.Attribute.Text;
@@ -47,9 +47,9 @@ export interface SharedProcessStep extends Struct.ComponentSchema {
 }
 
 export interface SharedSeo extends Struct.ComponentSchema {
-  collectionName: 'components_shared_seos';
+  collectionName: "components_shared_seos";
   info: {
-    displayName: 'Seo';
+    displayName: "Seo";
   };
   attributes: {
     metaDescription: Schema.Attribute.Text;
@@ -58,9 +58,9 @@ export interface SharedSeo extends Struct.ComponentSchema {
 }
 
 export interface SharedStat extends Struct.ComponentSchema {
-  collectionName: 'components_shared_stats';
+  collectionName: "components_shared_stats";
   info: {
-    displayName: 'Stat';
+    displayName: "Stat";
   };
   attributes: {
     label: Schema.Attribute.String;
@@ -69,9 +69,9 @@ export interface SharedStat extends Struct.ComponentSchema {
 }
 
 export interface SharedTeamMember extends Struct.ComponentSchema {
-  collectionName: 'components_shared_team_members';
+  collectionName: "components_shared_team_members";
   info: {
-    displayName: 'Team Member';
+    displayName: "Team Member";
   };
   attributes: {
     bio: Schema.Attribute.Text;
@@ -81,16 +81,16 @@ export interface SharedTeamMember extends Struct.ComponentSchema {
   };
 }
 
-declare module '@strapi/strapi' {
+declare module "@strapi/strapi" {
   export namespace Public {
     export interface ComponentSchemas {
-      'shared.faq': SharedFaq;
-      'shared.feature': SharedFeature;
-      'shared.milestone': SharedMilestone;
-      'shared.process-step': SharedProcessStep;
-      'shared.seo': SharedSeo;
-      'shared.stat': SharedStat;
-      'shared.team-member': SharedTeamMember;
+      "shared.faq": SharedFaq;
+      "shared.feature": SharedFeature;
+      "shared.milestone": SharedMilestone;
+      "shared.process-step": SharedProcessStep;
+      "shared.seo": SharedSeo;
+      "shared.stat": SharedStat;
+      "shared.team-member": SharedTeamMember;
     }
   }
 }

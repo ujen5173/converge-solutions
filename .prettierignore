@@ -1,0 +1,15 @@
+node_modules
+pnpm-lock.yaml
+.next
+out
+build
+dist
+.tmp
+.cache
+coverage
+
+# Strapi regenerates these; formatting them just creates diff noise.
+cms/types/generated
+
+# Vendored certificate.
+*.crt

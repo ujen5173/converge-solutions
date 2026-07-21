@@ -37,7 +37,7 @@ export const HeroTitle = ({
           stagger: 0.07,
           delay: 0.15,
           ease: "power4.out",
-        }
+        },
       );
     }, el);
     return () => ctx.revert();
@@ -54,7 +54,7 @@ export const HeroTitle = ({
             data-word
             className={cn(
               "inline-block will-change-transform",
-              i >= gradientFrom && "text-gradient"
+              i >= gradientFrom && "text-gradient",
             )}
           >
             {word}

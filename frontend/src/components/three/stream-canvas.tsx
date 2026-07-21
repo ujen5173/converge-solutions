@@ -15,7 +15,13 @@ import { canvasDpr, glProps, prefersReducedMotion } from "@/lib/perf";
 const COUNT = 420;
 const WIDTH = 18;
 
-const Stream = ({ color, speedScale }: { color: string; speedScale: number }) => {
+const Stream = ({
+  color,
+  speedScale,
+}: {
+  color: string;
+  speedScale: number;
+}) => {
   const geo = useRef<THREE.BufferGeometry>(null);
 
   const { positions, speeds, phases } = useMemo(() => {

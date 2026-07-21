@@ -15,11 +15,7 @@ import { canvasDpr, glProps, prefersReducedMotion } from "@/lib/perf";
 
 const SHAPES: {
   geometry:
-    | "icosahedron"
-    | "octahedron"
-    | "torusKnot"
-    | "dodecahedron"
-    | "tetrahedron";
+    "icosahedron" | "octahedron" | "torusKnot" | "dodecahedron" | "tetrahedron";
   position: [number, number, number];
   scale: number;
   color: string;

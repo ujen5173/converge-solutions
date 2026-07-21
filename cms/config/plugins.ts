@@ -1,27 +1,5 @@
 import type { Core } from '@strapi/strapi';
 
-const allowedMediaTypes = [
-  'image/*',
-  'video/*',
-  'audio/*',
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.*',
-  'text/plain',
-  'text/csv',
-];
-
-const deniedExecutableTypes = [
-  'application/vnd.microsoft.portable-executable',
-  'application/x-msdownload',
-  'application/x-msdos-program',
-  'application/x-executable',
-  'application/x-dosexec',
-  'application/x-sh',
-  'text/x-shellscript',
-  'application/x-mach-binary',
-];
-
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
   'users-permissions': {
     config: {
@@ -33,10 +11,17 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
   },
   upload: {
     config: {
-      security: {
-        allowedTypes: allowedMediaTypes,
-        deniedTypes: deniedExecutableTypes,
-      },
+      /**
+       * Strapi's upload plugin defaults to a 1GB `sizeLimit`. The careers modal
+       * and the Next server action both cap at 10MB, but neither is in the path
+       * when something posts to /api/upload with the API token directly.
+       *
+       * Note this is the only file constraint the plugin itself understands —
+       * it has no allowed/denied MIME options, despite what an earlier version
+       * of this file implied. Type filtering lives in
+       * `src/middlewares/upload-guard.ts`.
+       */
+      sizeLimit: env.int('UPLOAD_MAX_BYTES', 10 * 1024 * 1024),
     },
   },
 });

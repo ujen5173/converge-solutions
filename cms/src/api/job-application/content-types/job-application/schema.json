@@ -4,7 +4,8 @@
   "info": {
     "singularName": "job-application",
     "pluralName": "job-applications",
-    "displayName": "Job Application"
+    "displayName": "Job Application",
+    "description": "Applications sent from the careers page. Write-only over the REST API; read them here in the admin panel."
   },
   "options": {
     "draftAndPublish": false
@@ -13,20 +14,25 @@
   "attributes": {
     "fullName": {
       "type": "string",
-      "required": true
+      "required": true,
+      "maxLength": 100
     },
     "email": {
       "type": "email",
-      "required": true
+      "required": true,
+      "maxLength": 254
     },
     "jobTitle": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 200
     },
     "jobSlug": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 200
     },
     "notes": {
-      "type": "text"
+      "type": "text",
+      "maxLength": 5000
     },
     "cv": {
       "type": "media",
@@ -38,6 +44,12 @@
       "type": "media",
       "multiple": false,
       "allowedTypes": ["files"]
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "reviewing", "interviewing", "rejected", "hired"],
+      "default": "new",
+      "required": true
     }
   }
 }

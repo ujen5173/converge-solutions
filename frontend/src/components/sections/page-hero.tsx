@@ -28,7 +28,7 @@ export const PageHero = ({
     <section
       className={cn(
         "dark band-dark relative overflow-hidden pt-36 pb-20 text-white",
-        className
+        className,
       )}
     >
       <div className="grid-overlay absolute inset-0" aria-hidden="true" />

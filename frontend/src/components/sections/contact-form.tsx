@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 
 import { submitContact, type ContactFormState } from "@/app/contact/actions";
+import { BotFields } from "@/components/sections/bot-fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -45,7 +46,7 @@ const Field = ({
 export const ContactForm = () => {
   const [state, formAction, pending] = useActionState(
     submitContact,
-    initialState
+    initialState,
   );
   // The project estimator links here with its selections already written out,
   // so the first message we receive says what the visitor is trying to build.
@@ -65,9 +66,15 @@ export const ContactForm = () => {
 
   return (
     <form action={formAction} className="space-y-5">
+      <BotFields />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="First name" htmlFor="firstName" required>
-          <Input id="firstName" name="firstName" required autoComplete="given-name" />
+          <Input
+            id="firstName"
+            name="firstName"
+            required
+            autoComplete="given-name"
+          />
         </Field>
         <Field label="Last name" htmlFor="lastName">
           <Input id="lastName" name="lastName" autoComplete="family-name" />
@@ -75,7 +82,13 @@ export const ContactForm = () => {
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Email" htmlFor="email" required>
-          <Input id="email" name="email" type="email" required autoComplete="email" />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+          />
         </Field>
         <Field label="Phone" htmlFor="phone">
           <Input id="phone" name="phone" type="tel" autoComplete="tel" />
@@ -120,7 +133,12 @@ export const ContactForm = () => {
         </p>
       )}
 
-      <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+      <Button
+        type="submit"
+        size="lg"
+        disabled={pending}
+        className="w-full sm:w-auto"
+      >
         {pending && <Loader2 className="size-4 animate-spin" />}
         {pending ? "Sending…" : "Send Message"}
       </Button>

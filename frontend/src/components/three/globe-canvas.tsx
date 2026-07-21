@@ -1,7 +1,12 @@
 "use client";
 
 import { Html, OrbitControls } from "@react-three/drei";
-import { Canvas, type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
+import {
+  Canvas,
+  type ThreeEvent,
+  useFrame,
+  useThree,
+} from "@react-three/fiber";
 import { type RefObject, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 

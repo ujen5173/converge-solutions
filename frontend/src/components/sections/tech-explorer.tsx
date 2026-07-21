@@ -216,8 +216,7 @@ export const TechExplorer = () => {
 
   /** Roving arrow-key navigation between category tabs. */
   const onTabKeyDown = (e: KeyboardEvent) => {
-    const delta =
-      e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!delta) return;
     e.preventDefault();
     const next = (active + delta + CATEGORIES.length) % CATEGORIES.length;

@@ -54,7 +54,11 @@ const ServiceDetailPage = async ({ params }: Params) => {
 
   return (
     <>
-      <PageHero eyebrow={service.tagline} title={service.name} text={service.excerpt}>
+      <PageHero
+        eyebrow={service.tagline}
+        title={service.name}
+        text={service.excerpt}
+      >
         <Reveal delay={0.15} className="mt-8 flex flex-wrap items-center gap-6">
           <div className="flex flex-wrap gap-4">
             <Magnetic>
@@ -95,7 +99,11 @@ const ServiceDetailPage = async ({ params }: Params) => {
 
       <section id="overview" className="scroll-mt-24 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading index="01" eyebrow="Overview" title={service.tagline} />
+          <SectionHeading
+            index="01"
+            eyebrow="Overview"
+            title={service.tagline}
+          />
           <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
             <Reveal>
               {service.overview.split("\n\n").map((para, i) => (
@@ -155,10 +163,17 @@ const ServiceDetailPage = async ({ params }: Params) => {
 
       <section id="case-study" className="scroll-mt-24 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading index="03" eyebrow="Case Study" title={service.caseStudyTitle} />
+          <SectionHeading
+            index="03"
+            eyebrow="Case Study"
+            title={service.caseStudyTitle}
+          />
           <Reveal>
             <div className="dark band-dark relative overflow-hidden rounded-2xl p-8 text-white sm:p-12">
-              <div className="grid-overlay absolute inset-0" aria-hidden="true" />
+              <div
+                className="grid-overlay absolute inset-0"
+                aria-hidden="true"
+              />
               <div className="relative grid gap-10 lg:grid-cols-[1.3fr_1fr]">
                 <p className="text-lg leading-8 text-white/80">
                   {service.caseStudySummary}
@@ -174,7 +189,11 @@ const ServiceDetailPage = async ({ params }: Params) => {
                   ))}
                 </div>
               </div>
-              <Button asChild variant="link" className="relative mt-6 px-0 text-electric">
+              <Button
+                asChild
+                variant="link"
+                className="relative mt-6 px-0 text-electric"
+              >
                 <Link href="/portfolio">
                   See more client work
                   <ArrowRight className="size-4" />
@@ -201,11 +220,17 @@ const ServiceDetailPage = async ({ params }: Params) => {
 
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Related Services" title="Explore other practices" />
+          <SectionHeading
+            eyebrow="Related Services"
+            title="Explore other practices"
+          />
           <div className="grid gap-6 md:grid-cols-3">
             {related.map((s, i) => (
               <Reveal key={s.slug} delay={i * 0.06} className="h-full">
-                <Link href={`/services/${s.slug}`} className="group block h-full">
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="group block h-full"
+                >
                   <Card className="h-full transition-all duration-300 group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-lg">
                     <CardContent className="p-6">
                       <Icon name={s.icon} className="size-5 text-primary" />

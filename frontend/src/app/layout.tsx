@@ -10,7 +10,6 @@ import { IntroLoader } from "@/components/motion/intro-loader";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { getGlobal } from "@/lib/content";
-import { getSearchIndex } from "@/lib/search-index";
 import { jsonLdScript } from "@/lib/utils";
 import "./globals.css";
 
@@ -110,10 +109,7 @@ const RootLayout = async ({
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
-  const [global, searchEntries] = await Promise.all([
-    getGlobal(),
-    getSearchIndex(),
-  ]);
+  const global = await getGlobal();
 
   const orgJsonLd = {
     "@context": "https://schema.org",
@@ -146,7 +142,7 @@ const RootLayout = async ({
         <ScrollProgress />
         <Cursor />
         <Analytics />
-        <Header searchEntries={searchEntries} />
+        <Header />
         <main>{children}</main>
         <Footer global={global} />
         <BackToTop />

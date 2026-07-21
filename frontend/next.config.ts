@@ -1,7 +1,89 @@
 import type { NextConfig } from "next";
 
+const STRAPI_URL =
+  process.env.NEXT_PUBLIC_STRAPI_URL ?? "http://localhost:1337";
+const POSTHOG_HOST =
+  process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
+
+const strapi = new URL(STRAPI_URL);
+const isDev = process.env.NODE_ENV === "development";
+
+/**
+ * Content Security Policy.
+ *
+ * `script-src` keeps `'unsafe-inline'`. The alternative is a per-request nonce,
+ * which means generating one in middleware and threading it through — and a
+ * nonce that changes per request cannot be baked into a static page, so it
+ * would force every route off ISR and into dynamic rendering. For a marketing
+ * site whose only inline scripts are Next's own bootstrap and JSON-LD (escaped
+ * through `jsonLdScript`), that trade isn't worth it.
+ *
+ * The directives that cost nothing are still worth having, and several of them
+ * bound real damage: `object-src 'none'` kills plugin-based payloads,
+ * `base-uri 'self'` stops an injected `<base>` re-pointing every relative URL,
+ * `form-action 'self'` stops an injected form posting form data off-site, and
+ * `frame-ancestors 'none'` blocks clickjacking.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${POSTHOG_HOST}`,
+  // Tailwind v4 and the GSAP/Three inline styles both need this.
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${STRAPI_URL}`,
+  "font-src 'self' data:",
+  `connect-src 'self' ${STRAPI_URL} ${POSTHOG_HOST}${isDev ? " ws: http://localhost:*" : ""}`,
+  // The contact page embeds a Google Maps iframe from `global.mapEmbedUrl`.
+  "frame-src 'self' https://www.google.com https://maps.google.com",
+  "media-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  // Dev runs on plain http://localhost; upgrading those requests to https
+  // would break every local asset.
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Redundant next to `frame-ancestors`, kept for browsers that predate it.
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Removes the `X-Powered-By: Next.js` version banner.
+  poweredByHeader: false,
+
+  images: {
+    /**
+     * Nothing renders CMS-hosted media today, but uploads already live in
+     * Strapi's media library — without this the first image added to a schema
+     * fails at runtime rather than at build time.
+     */
+    remotePatterns: [
+      {
+        protocol: strapi.protocol.replace(":", "") as "http" | "https",
+        hostname: strapi.hostname,
+        port: strapi.port || undefined,
+        pathname: "/uploads/**",
+      },
+    ],
+  },
+
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
 };
 
 export default nextConfig;

@@ -5,57 +5,86 @@ A CMS-editable company website for **Converge Solutions**: Next.js 15 frontend, 
 ## Repository layout
 
 ```
-├── cms/        Strapi 5 (TypeScript, SQLite) content API + admin panel
+├── cms/        Strapi 5 (TypeScript, PostgreSQL) content API + admin panel
 └── frontend/   Next.js 15 (App Router, TypeScript, Tailwind v4, shadcn/ui)
 ```
 
+Both apps use **pnpm**. There is no root `package.json` — run commands from inside `cms/` or `frontend/`.
+
 ## Quick start
 
-Requires Node.js 20+.
+Requires Node.js 20+, pnpm 10+, and a **PostgreSQL database**. Any managed provider works (Supabase, Neon, RDS, Railway); there is no SQLite fallback, and the CMS refuses to boot without a reachable database rather than silently coming up on an empty one.
 
-**1. Start the CMS** (port 1337):
+**1. Configure the CMS**
 
 ```bash
 cd cms
-npm install
-npm run develop
+cp .env.example .env
 ```
 
-On first run the CMS **seeds itself** with the full demo content (services, portfolio, blog, jobs, testimonials, FAQs, page copy) and grants the public role read access no manual setup needed. Visit `http://localhost:1337/admin` and create your admin account to start editing content.
+Fill in the secrets (the file explains how to generate them) and your database connection. If your provider signs its certificates with a private CA — Supabase does — point `DATABASE_SSL_CA_FILE` at the root certificate so TLS stays fully verified. Supabase's is vendored at `cms/config/certs/supabase-prod-ca-2021.crt` and wired up by default.
 
-**2. Start the frontend** (port 3000):
+**2. Start the CMS** (port 1337):
+
+```bash
+pnpm install
+pnpm run develop
+```
+
+On first run the CMS **seeds itself** with the full demo content (services, portfolio, blog, jobs, testimonials, FAQs, page copy) and grants the public role read access — no manual content setup needed. Visit `http://localhost:1337/admin` and create your admin account.
+
+**3. Create an API token**
+
+The forms authenticate their writes, so the frontend needs one. In the admin: **Settings → API Tokens → Create new API Token**
+
+- **Token type: Custom** — never "Full access". This token is used from a public form handler; a full-access token would undo every route and permission restriction in the CMS at once.
+- Permissions: `job-application.create`, `contact-submission.create`, `upload.upload`
+
+**4. Start the frontend** (port 3000):
 
 ```bash
 cd frontend
-npm install
-npm run dev
+cp .env.example .env.local     # paste the API token into STRAPI_API_TOKEN
+pnpm install
+pnpm run dev
 ```
 
 Open `http://localhost:3000`.
 
-> The frontend also works **without** the CMS running every content getter falls back to the bundled seed content (`frontend/src/lib/content/seed-data.ts`). CMS content wins whenever Strapi is reachable, refreshed via ISR every 60 seconds.
+> The frontend also works **without** the CMS running — every content getter falls back to the bundled seed content (`frontend/src/lib/content/seed-data.ts`). CMS content wins whenever Strapi is reachable, refreshed via ISR every 60 seconds.
 
 ## Editing content
 
 All page copy lives in Strapi (`http://localhost:1337/admin`):
 
-- **Collections**: Services, Projects (portfolio), Articles (blog) + Categories/Authors, Testimonials, FAQ Items, Jobs, Contact Submissions (read-only inbox from the site's contact form)
+- **Collections**: Services, Projects (portfolio), Articles (blog) + Categories/Authors, Testimonials, FAQ Items, Jobs
+- **Inboxes** (write-only over REST, read them in the admin): Contact Submissions, Job Applications
 - **Single types**: Global (contact info, socials, footer), Homepage, About Page, Careers Page, Privacy Policy, Terms of Service
 
-The contact form on `/contact` posts into the **Contact Submission** collection via a public `create` permission no API token required.
+Both form endpoints require the API token — the public role is never granted `create` on them, and `cms/src/index.ts` actively revokes it on every boot if it was ever ticked by hand. Neither collection has a REST route that returns entries at all.
 
 ## Environment variables
 
-Copy `frontend/.env.example` to `frontend/.env.local` and adjust:
+**Frontend** — copy `frontend/.env.example` to `frontend/.env.local`:
 
-| Variable                   | Purpose                                      | Default                    |
-| -------------------------- | -------------------------------------------- | -------------------------- |
-| `NEXT_PUBLIC_STRAPI_URL`   | Strapi base URL                              | `http://localhost:1337`    |
-| `NEXT_PUBLIC_SITE_URL`     | Canonical site URL (SEO/sitemap)             | `http://localhost:3000`    |
-| `NEXT_PUBLIC_POSTHOG_KEY`  | PostHog project key analytics off when empty |                            |
-| `NEXT_PUBLIC_POSTHOG_HOST` | PostHog host                                 | `https://us.i.posthog.com` |
+| Variable                   | Purpose                                             | Default                    |
+| -------------------------- | --------------------------------------------------- | -------------------------- |
+| `NEXT_PUBLIC_STRAPI_URL`   | Strapi base URL                                     | `http://localhost:1337`    |
+| `STRAPI_API_TOKEN`         | Server-only token for form writes and CV uploads    | _(required for forms)_     |
+| `NEXT_PUBLIC_SITE_URL`     | Canonical site URL (SEO/sitemap)                    | `http://localhost:3000`    |
+| `TRUSTED_PROXY_HOPS`       | Reverse proxies in front of Next, for rate limiting | `0`                        |
+| `NEXT_PUBLIC_POSTHOG_KEY`  | PostHog project key — analytics off when empty      |                            |
+| `NEXT_PUBLIC_POSTHOG_HOST` | PostHog host                                        | `https://us.i.posthog.com` |
 
-The CMS keeps its secrets in `cms/.env` (generated by Strapi; SQLite database at `cms/.tmp/data.db`).
+**CMS** — copy `cms/.env.example` to `cms/.env`. Beyond the generated secrets and database connection, note:
+
+| Variable               | Purpose                                                           | Default                 |
+| ---------------------- | ----------------------------------------------------------------- | ----------------------- |
+| `FRONTEND_URLS`        | Browser origins allowed to call the REST API (CORS)               | `http://localhost:3000` |
+| `UPLOAD_MAX_BYTES`     | Max CV / cover letter size                                        | `10485760` (10MB)       |
+| `DATABASE_SSL_CA_FILE` | Path to the provider's root CA, for full certificate verification |                         |
+
+`FRONTEND_URLS` must name the real site origin in production. It defaults to localhost only, so the API fails closed from a browser until it's set.
 
 ## Design & motion
 

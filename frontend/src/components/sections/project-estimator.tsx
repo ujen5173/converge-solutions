@@ -42,22 +42,42 @@ type Extra = "design" | "mobile" | "devops" | "reporting" | "support";
 const KINDS: Option<Kind>[] = [
   { value: "web", label: "Web application", hint: "Portals, dashboards, SaaS" },
   { value: "mobile", label: "Mobile app", hint: "iOS, Android, or both" },
-  { value: "cloud", label: "Cloud migration", hint: "Lift, re-platform, modernise" },
-  { value: "integration", label: "Integration & automation", hint: "Systems that don't talk" },
-  { value: "data", label: "Data & reporting", hint: "Pipelines, warehouses, BI" },
+  {
+    value: "cloud",
+    label: "Cloud migration",
+    hint: "Lift, re-platform, modernise",
+  },
+  {
+    value: "integration",
+    label: "Integration & automation",
+    hint: "Systems that don't talk",
+  },
+  {
+    value: "data",
+    label: "Data & reporting",
+    hint: "Pipelines, warehouses, BI",
+  },
 ];
 
 const SIZES: Option<Size>[] = [
   { value: "prototype", label: "Prototype", hint: "Prove the idea works" },
   { value: "mvp", label: "MVP", hint: "First real users" },
   { value: "product", label: "Full product", hint: "Production, at scale" },
-  { value: "platform", label: "Enterprise platform", hint: "Multi-team, multi-year" },
+  {
+    value: "platform",
+    label: "Enterprise platform",
+    hint: "Multi-team, multi-year",
+  },
 ];
 
 const SPEEDS: Option<Speed>[] = [
   { value: "flexible", label: "Flexible", hint: "Best value" },
   { value: "planned", label: "Within 3 months", hint: "Typical" },
-  { value: "urgent", label: "As soon as possible", hint: "Larger team, higher rate" },
+  {
+    value: "urgent",
+    label: "As soon as possible",
+    hint: "Larger team, higher rate",
+  },
 ];
 
 const EXTRAS: Option<Extra>[] = [
@@ -77,12 +97,13 @@ const BASE: Record<Kind, { low: number; high: number; weeks: number }> = {
   data: { low: 16000, high: 30000, weeks: 9 },
 };
 
-const SIZE_FACTOR: Record<Size, { cost: number; time: number; team: number }> = {
-  prototype: { cost: 0.35, time: 0.45, team: 2 },
-  mvp: { cost: 1, time: 1, team: 4 },
-  product: { cost: 2.1, time: 1.8, team: 6 },
-  platform: { cost: 4.2, time: 3.1, team: 9 },
-};
+const SIZE_FACTOR: Record<Size, { cost: number; time: number; team: number }> =
+  {
+    prototype: { cost: 0.35, time: 0.45, team: 2 },
+    mvp: { cost: 1, time: 1, team: 4 },
+    product: { cost: 2.1, time: 1.8, team: 6 },
+    platform: { cost: 4.2, time: 3.1, team: 9 },
+  };
 
 const SPEED_FACTOR: Record<Speed, { cost: number; time: number }> = {
   flexible: { cost: 0.92, time: 1.15 },
@@ -118,7 +139,8 @@ const Choice = <T extends string>({
   onChange: (v: T) => void;
   multi?: boolean;
 }) => {
-  const isOn = (v: T) => (Array.isArray(value) ? value.includes(v) : value === v);
+  const isOn = (v: T) =>
+    Array.isArray(value) ? value.includes(v) : value === v;
   return (
     <fieldset>
       <legend className="font-display font-semibold text-sm">{legend}</legend>

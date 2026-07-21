@@ -88,7 +88,6 @@ const ContactPage = async () => {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </Reveal>
-
           </div>
 
           <Reveal delay={0.05}>

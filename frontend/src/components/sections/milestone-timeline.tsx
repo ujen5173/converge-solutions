@@ -14,7 +14,11 @@ gsap.registerPlugin(ScrollTrigger);
  * dot travels down it; milestone cards alternate sides and slide in from
  * their own edge. Single-column with a left spine on mobile.
  */
-export const MilestoneTimeline = ({ milestones }: { milestones: Milestone[] }) => {
+export const MilestoneTimeline = ({
+  milestones,
+}: {
+  milestones: Milestone[];
+}) => {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -32,12 +36,12 @@ export const MilestoneTimeline = ({ milestones }: { milestones: Milestone[] }) =
       gsap.fromTo(
         "[data-timeline-line]",
         { scaleY: 0 },
-        { scaleY: 1, ease: "none", scrollTrigger: trigger }
+        { scaleY: 1, ease: "none", scrollTrigger: trigger },
       );
       gsap.fromTo(
         "[data-timeline-dot]",
         { top: "0%" },
-        { top: "100%", ease: "none", scrollTrigger: trigger }
+        { top: "100%", ease: "none", scrollTrigger: trigger },
       );
       gsap.utils
         .toArray<HTMLElement>("[data-timeline-item]", el)
@@ -52,7 +56,7 @@ export const MilestoneTimeline = ({ milestones }: { milestones: Milestone[] }) =
               duration: 0.8,
               ease: "power3.out",
               scrollTrigger: { trigger: item, start: "top 85%", once: true },
-            }
+            },
           );
         });
     }, el);
@@ -84,7 +88,7 @@ export const MilestoneTimeline = ({ milestones }: { milestones: Milestone[] }) =
               data-timeline-item
               className={cn(
                 "relative pl-12 md:grid md:grid-cols-2 md:gap-16 md:pl-0",
-                right ? "" : ""
+                right ? "" : "",
               )}
             >
               {/* Year node on the spine */}
@@ -99,7 +103,7 @@ export const MilestoneTimeline = ({ milestones }: { milestones: Milestone[] }) =
                 className={cn(
                   "md:col-start-1",
                   right && "md:col-start-2",
-                  !right && "md:text-right"
+                  !right && "md:text-right",
                 )}
               >
                 <p className="font-display text-sm font-bold tracking-widest text-primary">

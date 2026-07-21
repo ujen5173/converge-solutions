@@ -1,5 +1,7 @@
 "use server";
 
+import { looksAutomated } from "@/lib/bot-check";
+import { allowRequest } from "@/lib/rate-limit";
 import { postApi } from "@/lib/strapi";
 
 export interface ContactFormState {
@@ -24,10 +26,32 @@ const LIMITS = {
   source: 100,
 } as const;
 
+/** Five messages an hour is far above genuine use and well below useful spam. */
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+
+const SUCCESS: ContactFormState = {
+  status: "success",
+  message:
+    "Thanks for reaching out! We'll get back to you within one business day.",
+};
+
 export async function submitContact(
   _prev: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
+  if (!(await allowRequest("contact", RATE_LIMIT, RATE_WINDOW_MS))) {
+    return {
+      status: "error",
+      message:
+        "You've sent us a few messages already — give us a chance to reply before sending another.",
+    };
+  }
+
+  // Reported as success on purpose: a bot that learns it was caught is a bot
+  // whose author can tune around the check.
+  if (looksAutomated(formData)) return SUCCESS;
+
   const field = (name: keyof typeof LIMITS) =>
     String(formData.get(name) ?? "")
       .trim()
@@ -68,9 +92,5 @@ export async function submitContact(
         "We couldn't send your message right now. Please email us directly at hello@convergesolutions.com.",
     };
   }
-  return {
-    status: "success",
-    message:
-      "Thanks for reaching out! We'll get back to you within one business day.",
-  };
+  return SUCCESS;
 }

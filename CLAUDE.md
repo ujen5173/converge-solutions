@@ -7,24 +7,29 @@ Guidance for Claude Code when working in this repository.
 Marketing/company website for **Converge Solutions** (Kathmandu-based software company). Two independent apps in one repo:
 
 ```
-cms/        Strapi 5 headless CMS  (TypeScript, SQLite, port 1337)
+cms/        Strapi 5 headless CMS  (TypeScript, PostgreSQL, port 1337)
 frontend/   Next.js 15 App Router  (TypeScript, Tailwind v4, port 3000)
 ```
 
-There is **no root `package.json`** — run npm commands from inside `cms/` or `frontend/`.
+There is **no root `package.json`** — run commands from inside `cms/` or `frontend/`. Both apps use **pnpm**; there is no npm lockfile, so `npm install` will produce a different tree.
 
 ## Commands
 
 ```bash
-cd frontend && npm run dev     # Next dev server (turbopack)
-cd frontend && npm run build   # production build (turbopack)
-cd frontend && npm run lint    # eslint (flat config, eslint.config.mjs)
+cd frontend && pnpm run dev          # Next dev server (turbopack)
+cd frontend && pnpm run build        # production build (turbopack)
+cd frontend && pnpm run lint         # eslint (flat config, eslint.config.mjs)
+cd frontend && pnpm run typecheck    # tsc --noEmit
+cd frontend && pnpm run format       # prettier --write
 
-cd cms && npm run develop      # Strapi dev + admin at /admin
-cd cms && npm run build
+cd cms && pnpm run develop           # Strapi dev + admin at /admin
+cd cms && pnpm run build
+cd cms && pnpm run typecheck
 ```
 
 There is no test suite. Verify changes by running the dev server and exercising the page.
+
+Prettier is configured at the repo root (`.prettierrc.json`) and covers both apps — the CMS overrides to single quotes and a 100-column width to match Strapi's generated code.
 
 ## The content model — read this before touching data flow
 
@@ -52,13 +57,13 @@ Pages set `export const revalidate = 60` (ISR). Keep that on new routes.
 
 **Component layout:**
 
-| Directory | Contents |
-| --- | --- |
-| `components/ui/` | shadcn/ui primitives — regenerate rather than hand-edit where possible |
-| `components/motion/` | GSAP client wrappers (`Reveal`, `Magnetic`, `TiltCard`, `CountUp`, `HeroTitle`, cursor, scroll-progress, smooth-scroll, intro-loader) |
-| `components/three/` | Three.js scenes. Each has a `*-canvas.tsx` (the scene) plus a thin wrapper that `dynamic(..., { ssr: false })`-imports it |
-| `components/sections/` | Composed page sections (hero, showcases, carousels, explorers) |
-| `components/layout/` | Header, footer |
+| Directory              | Contents                                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/ui/`       | shadcn/ui primitives — regenerate rather than hand-edit where possible                                                                |
+| `components/motion/`   | GSAP client wrappers (`Reveal`, `Magnetic`, `TiltCard`, `CountUp`, `HeroTitle`, cursor, scroll-progress, smooth-scroll, intro-loader) |
+| `components/three/`    | Three.js scenes. Each has a `*-canvas.tsx` (the scene) plus a thin wrapper that `dynamic(..., { ssr: false })`-imports it             |
+| `components/sections/` | Composed page sections (hero, showcases, carousels, explorers)                                                                        |
+| `components/layout/`   | Header, footer                                                                                                                        |
 
 **Motion rules — apply to every new animation:**
 
@@ -76,6 +81,8 @@ Use the tokens (`bg-card`, `text-muted-foreground`, `border-border`, `text-prima
 ## Gotchas
 
 - Strapi 5 flattens responses — `fetchApi` returns `json.data` directly; there is no `attributes` wrapper.
-- The CMS SQLite DB lives at `cms/.tmp/data.db` and is gitignored; deleting it re-triggers seeding.
+- The CMS needs a reachable PostgreSQL database to boot — there is no SQLite fallback. Seeding runs once, guarded by a count of existing services; to re-seed, empty the content tables.
 - Lenis smooth scroll is active site-wide (`components/motion/smooth-scroll.tsx`). Anything that measures scroll position or pins with ScrollTrigger must account for it.
-- `next.config.ts` is currently empty. If you introduce `next/image` for CMS-hosted media, it will need the Strapi host added under `images.remotePatterns`.
+- `next.config.ts` sets a CSP. Anything that loads from a new origin (a font host, an embed, an analytics script) must be added to the matching directive or the browser will silently block it.
+- Both public forms carry hidden bot fields (`components/sections/bot-fields.tsx`). A new form needs `<BotFields />` and a `looksAutomated(formData)` check, or it is the unprotected one.
+- Writes to Strapi need `STRAPI_API_TOKEN`; the public role has read-only access and `cms/src/index.ts` re-revokes write permissions on every boot.

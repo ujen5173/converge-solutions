@@ -54,7 +54,7 @@ export const ServicesShowcase = ({ services }: { services: Service[] }) => {
       // Panels scale/brighten as they ride in, scrubbed against the track
       const cards = gsap.utils.toArray<HTMLElement>(
         "[data-showcase-card]",
-        trk
+        trk,
       );
       const cardTweens = cards.map((card) =>
         gsap.fromTo(
@@ -72,8 +72,8 @@ export const ServicesShowcase = ({ services }: { services: Service[] }) => {
               end: "left 52%",
               scrub: true,
             },
-          }
-        )
+          },
+        ),
       );
 
       return () => {

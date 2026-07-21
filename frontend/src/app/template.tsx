@@ -32,7 +32,9 @@ const Template = ({ children }: { children: React.ReactNode }) => {
     const content = el.querySelector<HTMLElement>("[data-page-content]");
     const hide = () => book?.style.setProperty("display", "none");
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     // First paint of the session, or reduced motion: no page turn. The content
     // is left visible as authored — the intro loader fades it in on a cold
@@ -62,11 +64,7 @@ const Template = ({ children }: { children: React.ReactNode }) => {
         delay: 0.08,
         ease: "power2.in",
       })
-        .to(
-          "[data-book-leaf]",
-          { rotateY: -180, duration: 1.05 },
-          0.12,
-        )
+        .to("[data-book-leaf]", { rotateY: -180, duration: 1.05 }, 0.12)
         .to(
           "[data-book-shadow]",
           { opacity: 0, duration: 0.85, ease: "power2.out" },

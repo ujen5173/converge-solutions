@@ -225,7 +225,8 @@ export const Cursor = () => {
         // Fan the sparks evenly, then bias the whole burst along the direction
         // of travel so a click mid-flick throws them the way the hand is going.
         const angle =
-          (i / SPARKS) * Math.PI * 2 + Math.atan2(mouseY - lastY, mouseX - lastX);
+          (i / SPARKS) * Math.PI * 2 +
+          Math.atan2(mouseY - lastY, mouseX - lastX);
         const reach = 26 + Math.min(speed, 30);
         gsap.fromTo(
           el,

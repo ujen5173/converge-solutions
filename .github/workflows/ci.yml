@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+
+      # No CMS reachable here, which is the point: every content getter has to
+      # fall back to bundled seed data, so a green build proves the site still
+      # renders with Strapi down.
+      - run: pnpm run build
+
+  cms:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cms
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: cms/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
+
+      # Regenerate first: the content-type types are derived from the schema
+      # files, and a schema change that isn't reflected in a committed type is
+      # exactly the drift that broke this before.
+      - run: pnpm exec strapi ts:generate-types
+      - run: pnpm run typecheck
+      - name: Fail if generated types are stale
+        run: git diff --exit-code types/generated
