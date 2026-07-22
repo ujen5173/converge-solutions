@@ -330,3 +330,58 @@ block was rolled back before the corrected re-run, verified with `git diff MIGRA
 returning empty against the committed version. The 4 documents themselves were written by the
 first execution and re-written idempotently by the second — the failure was in the report, not
 in the data.
+
+---
+
+## Phase 2 — `job` (agent: content-migrator)
+
+**Date:** 2026-07-22
+**Source:** `GET /api/jobs`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **8** |
+| Target count (Sanity `count(*[_type=="job"])`) | **8** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | slug |
+| --- | --- | --- | --- |
+| 1 | `leokper5wgefilbbro75bfe1` | `job-1` | `senior-full-stack-engineer` |
+| 2 | `gn0ka20sy1pyeqgfv79k8b44` | `job-2` | `cloud-solutions-architect` |
+| 3 | `dxc54befb8l62v80i0qbxqt7` | `job-3` | `devops-engineer` |
+| 4 | `y2hjma8i8tuwy50d5m27tyas` | `job-4` | `flutter-mobile-engineer` |
+| 5 | `lfi0ainmrgyytu4zpwbubumk` | `job-5` | `ui-ux-designer` |
+| 6 | `dhhtslu7hfrnt7ru6fes2bop` | `job-6` | `technology-strategy-consultant` |
+| 7 | `rr1df7aprk2da6wnwzdcqbno` | `job-7` | `engagement-manager` |
+| 8 | `q6eh5te3meekerpupd44qg4o` | `job-8` | `qa-automation-engineer` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="job"])` = **8**.
+- **Rename `type` → `employmentType` (PLAN.md Q2):** `count(*[_type=="job" && defined(type)])` = **0** — the old field name exists on no document. `count(*[_type=="job" && defined(employmentType)])` = **8**, matching the **8** Strapi row(s) with a non-null `type`; each value was also compared per document against its source.
+- **`postedDate` byte-exact (PLAN.md §5.5):** 8/8 document(s) compared **as strings** against the Strapi source — no parsing to `Date`, so no local-zone off-by-one. Round-trip: `job-1` `2026-06-24` → `2026-06-24`; `job-2` `2026-06-10` → `2026-06-10`; `job-3` `2026-05-28` → `2026-05-28`; `job-4` `2026-06-15` → `2026-06-15`; `job-5` `2026-06-02` → `2026-06-02`; `job-6` `2026-05-19` → `2026-05-19`; `job-7` `2026-04-30` → `2026-04-30`; `job-8` `2026-06-15` → `2026-06-15`.
+- **String arrays are primitives:** 104 item(s) across `responsibilities`/`requirements`/`niceToHave` checked — 0 non-string, 0 carrying a `_key`. Sanity does not key primitive array members (PLAN.md §5.3).
+- **Item order** verified against a fresh Strapi read (not against mapper output): 24/24 array(s) matched source order element-for-element.
+- Per-document array lengths: `job-1`: responsibilities=5, requirements=5, niceToHave=3; `job-2`: responsibilities=5, requirements=5, niceToHave=3; `job-3`: responsibilities=5, requirements=5, niceToHave=3; `job-4`: responsibilities=5, requirements=5, niceToHave=3; `job-5`: responsibilities=5, requirements=5, niceToHave=3; `job-6`: responsibilities=5, requirements=5, niceToHave=3; `job-7`: responsibilities=5, requirements=5, niceToHave=3; `job-8`: responsibilities=5, requirements=5, niceToHave=3.
+- **json guard (PLAN.md §5.3):** never triggered — all 24 json values were arrays of strings; no field was skipped.
+- `count(*[_type=="job" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4.
+- Re-confirmed out-of-band with a throwaway script using a **fresh** `@sanity/client` (no harness
+  code, `useCdn: false`), which reproduced every number above independently: 8 documents,
+  `defined(type)` = 0, `defined(employmentType)` = 8, 8/8 `postedDate` strings byte-identical to
+  Strapi, 24/24 arrays in source order, 104/104 array items plain strings with no `_key`,
+  0 `drafts.*` ids, all 8 slugs equal to their Strapi `uid`. The script was deleted afterwards.
