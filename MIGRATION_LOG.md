@@ -251,3 +251,82 @@ None.
   that must *not* exist is invisible to a comparison against what the mapper produced. The
   two `count(...)` lines above come from that hook, so they are re-checked on every run
   rather than hand-typed. `category` re-verified unaffected (it declares no hook).
+
+---
+
+## Phase 2 — `service` (agent: content-migrator)
+
+**Date:** 2026-07-22
+**Source:** `GET /api/services`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **4** |
+| Target count (Sanity `count(*[_type=="service"])`) | **4** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | slug |
+| --- | --- | --- | --- |
+| 1 | `oseb55ak81zxk2ezmcsckmsa` | `service-1` | `custom-software-development` |
+| 2 | `fh5856lgen0yshpevasysvnx` | `service-2` | `it-consulting` |
+| 3 | `gqxyxs7oj41jjhjjar3cfq4s` | `service-3` | `cloud-solutions` |
+| 4 | `cdaffapq3uhz9s7gr6m6lr24` | `service-4` | `digital-transformation` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="service"])` = **4**.
+- **`projects` omitted:** `count(*[_type=="service" && defined(projects)])` = **0**. The inverse relation (`service.projects`, `mappedBy: service`) was never populated from Strapi and never written; the frontend derives it with `*[_type=="project" && references(^._id)]` (PLAN.md §6.2).
+- `count(*[_type=="service" && _id in path("drafts.**")])` = 0.
+- **`_key` coverage:** 68/68 array-of-object items across 16 component array(s) carry a `_key`; 0 missing, 0 duplicated within an array. Keys are `String(strapiComponentId)` (PLAN.md §5.4) — deterministic, so re-running converges. 0 item(s) retain Strapi's `id` in the body.
+- **`offerings` are primitives:** 24 item(s) checked, 0 non-string, 0 keyed — Sanity does not key primitive array members.
+- **Item order** verified against a fresh Strapi read (not against mapper output): 20 array(s) matched source order element-for-element, comparing Strapi component `id` → Sanity `_key` and the item text.
+- Per-document component array counts: `service-1`: benefits=6, processSteps=4, caseStudyResults=3, faqs=4, offerings=6; `service-2`: benefits=6, processSteps=4, caseStudyResults=3, faqs=4, offerings=6; `service-3`: benefits=6, processSteps=4, caseStudyResults=3, faqs=4, offerings=6; `service-4`: benefits=6, processSteps=4, caseStudyResults=3, faqs=4, offerings=6.
+- **`seo` is unset on all 4 documents — and that is faithful.** Every source row has
+  `seo: null` in Strapi (verified on the raw API response), so the key is omitted entirely
+  rather than written as `null` or `{}`. If an editor later fills it in on the Strapi side,
+  the mapper handles it: `{metaTitle, metaDescription}` with Strapi's component `id` dropped.
+- **Component `_type` is written explicitly** (`feature`, `processStep`, `stat`, `faq`) on
+  every array member, matching what Sanity Studio itself stores, so these arrays stay
+  unambiguous if a second member type is ever added to the schema.
+- Independent read-back, run **outside** the migration harness (a freshly constructed
+  `@sanity/client`, `useCdn: false`, plus a raw `fetch` of `/api/services`): all 4 documents
+  compared field-by-field against Strapi — 8 scalar fields, `slug`, `offerings`, and all
+  4 component arrays per doc. **0 failures.** Checks included: every one of the 68 component
+  items carries a `_key` exactly equal to its Strapi component row `id`, unique within its
+  array; no item retains Strapi's `id` in the object body; all 24 `offerings` entries are
+  plain strings; no `projects` key exists on any document; `count(*[_id in path("drafts.**")])`
+  = 0 across the **whole dataset**, not just this type.
+- `category` = 4 and `author` = 4 re-confirmed unchanged after this run — no previously
+  migrated document was touched.
+- The mapper is deterministic: two consecutive `--dry-run` invocations produced byte-identical
+  output. Combined with `_key = String(strapiComponentId)`, a re-run is a true no-op in
+  content terms rather than re-keying every array item (the failure mode random UUIDs cause).
+
+**Harness change — read-back diff is now object-key-order-insensitive.**
+The first execution of this run reported **FAIL with 16 mismatches**, one per component array.
+Every one was spurious: Sanity returns object fields in its own order (alphabetical, `_`-prefixed
+first), which is not the order the mapper wrote them, and `migrate.ts` compared with a plain
+`JSON.stringify`. The stored values were byte-identical — e.g. `{"_key","_type","title",
+"description","icon"}` written vs `{"_key","_type","description","icon","title"}` read back.
+`category` and `author` never hit this because their fields are scalars plus a two-key `slug`.
+Fixed by adding `stableStringify` to `scripts/lib/migration.ts` (sorts OBJECT keys, preserves
+ARRAY element order, since element order is meaningful content per PLAN.md §5.4) and using it
+for the generic diff. The dataset was **not** written twice into the log: the spurious FAIL
+block was rolled back before the corrected re-run, verified with `git diff MIGRATION_LOG.md`
+returning empty against the committed version. The 4 documents themselves were written by the
+first execution and re-written idempotently by the second — the failure was in the report, not
+in the data.

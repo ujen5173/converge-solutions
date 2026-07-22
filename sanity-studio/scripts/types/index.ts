@@ -1,6 +1,7 @@
 import type { TypeMigration } from '../lib/migration'
 import author from './author'
 import category from './category'
+import service from './service'
 
 /**
  * Registry of migratable types. Add one entry per type — the runner needs no changes.
@@ -9,6 +10,7 @@ import category from './category'
 export const migrations: Record<string, TypeMigration> = {
   category,
   author,
+  service,
 }
 
 export const migrationNames = Object.keys(migrations)

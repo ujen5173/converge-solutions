@@ -9,7 +9,7 @@
  * APPENDS a report block to the repo-root MIGRATION_LOG.md.
  */
 import { appendTypeReport, MIGRATION_LOG_PATH, type IdMappingRow } from './lib/log'
-import { sanityIdFor, type TypeMigration } from './lib/migration'
+import { sanityIdFor, stableStringify, type TypeMigration } from './lib/migration'
 import { countOfType, getSanityClient, replaceAll, type SanityDoc } from './lib/sanity'
 import { fetchCollection } from './lib/strapi'
 import { migrationNames, migrations } from './types/index'
@@ -116,12 +116,14 @@ async function run(migration: TypeMigration, dryRun: boolean): Promise<number> {
       continue
     }
     // Generic field-by-field check against what the mapper intended.
+    // `stableStringify` ignores object KEY order (Sanity re-orders keys on read) but
+    // still compares array ELEMENT order strictly — that order is content.
     for (const [key, value] of Object.entries(doc)) {
       if (key === '_id' || key === '_type') continue
       const liveValue = live[key]
-      if (JSON.stringify(liveValue) !== JSON.stringify(value)) {
+      if (stableStringify(liveValue) !== stableStringify(value)) {
         mismatches.push(
-          `\`${doc._id}\`.${key}: expected ${JSON.stringify(value)}, read back ${JSON.stringify(liveValue)}`,
+          `\`${doc._id}\`.${key}: expected ${stableStringify(value)}, read back ${stableStringify(liveValue)}`,
         )
       }
     }

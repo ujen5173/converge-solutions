@@ -46,6 +46,29 @@ export function toSlug(value: unknown): { _type: 'slug'; current: string } | und
   return { _type: 'slug', current: value }
 }
 
+/**
+ * `JSON.stringify` with OBJECT keys sorted — used by the read-back diff.
+ *
+ * Sanity returns object fields in its own (alphabetical, `_`-prefixed first) order,
+ * which is not the order a mapper wrote them in. A plain `JSON.stringify` comparison
+ * therefore reports a mismatch for documents whose values are byte-identical — first
+ * hit by `service`, whose component arrays contain multi-field objects.
+ *
+ * ARRAY order is deliberately preserved: element order is meaningful content
+ * (PLAN.md §5.4 — `processSteps`, `offerings`) and must still compare strictly.
+ */
+export function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`
+  if (value !== null && typeof value === 'object') {
+    const obj = value as Record<string, unknown>
+    const keys = Object.keys(obj)
+      .filter((key) => obj[key] !== undefined)
+      .sort()
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify(obj[key])}`).join(',')}}`
+  }
+  return JSON.stringify(value) ?? 'null'
+}
+
 /** Drop keys whose value is `undefined`, so they are omitted rather than nulled. */
 export function compact<T extends Record<string, unknown>>(obj: T): T {
   for (const key of Object.keys(obj)) {
