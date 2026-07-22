@@ -133,12 +133,15 @@ created**; `projectId` falls back to the literal `'placeholder'` so the build ru
 
 ---
 
-## Phases 2–6 — NOT STARTED
+## Phases 2–6 — status at end of Phase 1 (SUPERSEDED — kept for history)
 
-**Zero documents have been migrated. Nothing has been written to Sanity.**
+> **This section was accurate when written and is now out of date.** It recorded the state
+> before the Sanity project existed. Phase 2 began once project `v0etj5lk` (dataset
+> `production`, private) was created and a write token was issued. See the per-type reports
+> below for current state.
 
-Blocked on Phase 0 preconditions: a Sanity project, dataset, and write token must exist
-before `content-migrator` can run. See PLAN.md §0.
+At the time of writing: zero documents migrated, blocked on Phase 0 preconditions
+(a Sanity project, dataset, and write token). See PLAN.md §0.
 
 ---
 
@@ -189,3 +192,62 @@ None.
 - Read-back verification queried Sanity independently of the runner:
   `count(*[_type=="category"])` = **4**, `count(*[_type=="category" && _id in path("drafts.**")])` = **0**,
   and all four `slug` values are `{_type:'slug', current:'…'}` objects, not bare strings.
+
+---
+
+## Phase 2 — `author` (agent: content-migrator)
+
+**Date:** 2026-07-22
+**Source:** `GET /api/authors`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **4** |
+| Target count (Sanity `count(*[_type=="author"])`) | **4** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | name |
+| --- | --- | --- | --- |
+| 1 | `l5v19y5h4a2fvy5fzbqfkq2i` | `author-1` | `Ujen Basi` |
+| 2 | `kjo3lopjzqswfyig6aw5777y` | `author-2` | `Bhaibhav Baidhya` |
+| 3 | `d2jochee79wufei2nnrjpw7x` | `author-3` | `Ashwesha Shrestha` |
+| 4 | `ot1el1jo51rn9nfoyk6p3k9n` | `author-4` | `Sujit Ghale ` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="author" && defined(userImage)])` = **0** — the new `userImage` field (PLAN.md §7) is unset on every migrated author; the key is omitted entirely, not written as `null` or an empty object. Editors populate it later.
+- `count(*[_type=="author" && _id in path("drafts.**")])` = 0.
+- **`userImage` confirmed unset on all 4 documents.** Verified two ways: the aggregate GROQ
+  count above, and by listing the stored keys of every author doc —
+  `["_createdAt","_id","_rev","_type","_updatedAt","bio","name","role"]` for all four. The key
+  is absent, not present-and-empty. This is the field PLAN.md §7 reserves for editors.
+- Dataset baseline immediately before this run: `count(*[_type=="author"])` = **0**
+  (`count(*[_type=="category"])` = 4, unchanged by this run — `category` was not touched).
+- Read-back verification was also re-run **independently of the migration runner**, with a
+  freshly constructed `@sanity/client` (`useCdn: false`): source `name`/`role`/`bio` compared
+  byte-for-byte against the stored values for all 4 documents — **exact on all 12 field
+  values**, including the apostrophe in `author-3.bio` ("Converge's"), the ampersand in
+  `author-2.role` ("Founder & Director"), and the trailing space in `author-4.name`
+  (`"Sujit Ghale "`). No non-ASCII characters exist in the source for this type.
+- **Fidelity note — `author-4.name` is `"Sujit Ghale "`, with a trailing space in Strapi.**
+  It was migrated verbatim rather than trimmed: the migration copies values, it does not
+  clean them. Worth an editor fixing at the source or in the Studio.
+- Harness change: `TypeMigration` gained an optional `verify(client)` hook, run after the
+  write, for whole-type assertions a per-document diff structurally cannot make — a field
+  that must *not* exist is invisible to a comparison against what the mapper produced. The
+  two `count(...)` lines above come from that hook, so they are re-checked on every run
+  rather than hand-typed. `category` re-verified unaffected (it declares no hook).

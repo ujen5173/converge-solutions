@@ -1,3 +1,4 @@
+import type { SanityClient } from '@sanity/client'
 import type { StrapiEntry } from './strapi'
 import type { SanityDoc } from './sanity'
 
@@ -25,6 +26,13 @@ export interface TypeMigration {
    * Return a list of human-readable mismatch strings (empty = OK).
    */
   spotCheck?: (fetched: SanityDoc, mapped: SanityDoc) => string[]
+  /**
+   * Optional whole-type assertions run against live Sanity after the write —
+   * for things a per-document diff cannot see (aggregate counts, fields that
+   * must NOT exist, reference integrity). Returned `notes` are written into the
+   * MIGRATION_LOG.md report; returned `mismatches` fail the run.
+   */
+  verify?: (client: SanityClient) => Promise<{ notes?: string[]; mismatches?: string[] }>
 }
 
 /** `_id` for a Strapi entry under this migration. */

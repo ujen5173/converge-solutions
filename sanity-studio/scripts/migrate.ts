@@ -142,6 +142,19 @@ async function run(migration: TypeMigration, dryRun: boolean): Promise<number> {
   )
   notes.push(`All ids are published (no \`drafts.*\` prefix), per PLAN.md §8.2.`)
 
+  // Per-type aggregate assertions (fields that must not exist, reference integrity, …).
+  if (migration.verify) {
+    try {
+      const extra = await migration.verify(client)
+      for (const m of extra.mismatches ?? []) mismatches.push(m)
+      for (const n of extra.notes ?? []) notes.push(n)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      errors.push(`Post-write \`verify\` hook failed: ${message}`)
+      console.error(`  ! verify hook failed: ${message}`)
+    }
+  }
+
   // 5. Append the report.
   appendTypeReport({
     type,
