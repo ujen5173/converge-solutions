@@ -441,3 +441,67 @@ None.
   32/32 scalar strings identical to Strapi at the code-point level, 8/8 `order` values `typeof
   'number'`, `defined(author)` = 0, 0 `drafts.*` ids, and every document carrying exactly the field
   set `quote, authorName, authorRole, company, featured, order`. The script was deleted afterwards.
+
+---
+
+## Phase 2 — `faqItem` (agent: content-migrator)
+
+**Date:** 2026-07-22
+**Source:** `GET /api/faq-items`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **12** |
+| Target count (Sanity `count(*[_type=="faqItem"])`) | **12** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | question (truncated) |
+| --- | --- | --- | --- |
+| 1 | `bh253bahtmtuzwxqyg2nhkkv` | `faqItem-1` | `What services does Converge Solutions offer?` |
+| 2 | `sjzpzn5ircmid4w1ppq5v6hc` | `faqItem-2` | `Where are you located, and who do you work with?` |
+| 3 | `c8syx3n8d069sxn30a3gju43` | `faqItem-3` | `Do you work with international clients across time…` |
+| 4 | `p6il9q5ceirrc09nfjzxgdf7` | `faqItem-4` | `What industries do you know best?` |
+| 5 | `fi45bpxpmj3jxgusccwlbv09` | `faqItem-5` | `How big is a typical engagement?` |
+| 6 | `mrqw83yc85tb96qr7p6qe9nz` | `faqItem-6` | `How do you price projects?` |
+| 7 | `epripmusqd9ioxyftdykp8lu` | `faqItem-7` | `How do you communicate during projects?` |
+| 8 | `wna4x5kxhhyta9lfxjhr7x9v` | `faqItem-8` | `Who owns the intellectual property?` |
+| 9 | `u66kilee0x6421bjbxl9dzl2` | `faqItem-9` | `Can you integrate with hardware kiosks, turnstiles…` |
+| 10 | `u3v45jg5tovnwjl2eef6wpyu` | `faqItem-10` | `What does ongoing support look like after launch?` |
+| 11 | `rsld087fwcx5wdos7yx96420` | `faqItem-11` | `Can you work alongside our in-house team?` |
+| 12 | `rwwxy6zxpe5a59wsntz4d5mc` | `faqItem-12` | `How do we get started?` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="faqItem"])` = **12**.
+- **Pagination (12 rows, the first multi-page type):** the migrating read returned **12** item(s) and Strapi reported `meta.pagination.total` = **12** — equal, so nothing was left behind. Independently re-read with `pagination[pageSize]=5`, which forced **3** page(s) and returned **12** item(s) with an identical id set `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]`. Page 1 alone would have yielded 5.
+- **`category` stayed a PLAIN STRING, not a reference (PLAN.md §6.4):** `count(*[_type=="faqItem" && defined(category._ref)])` = **0**, and all 12 stored `category` value(s) are `typeof === 'string'`. The `category` DOCUMENT type (4 docs) is unrelated to this free-text label and was not linked to.
+- **Distinct `category` labels** (4): `General` (5), `Pricing` (1), `Process` (4), `Services` (2) — identical to the distinct set in Strapi.
+- **Scalars byte-exact:** 36 non-empty `question`/`answer`/`category` value(s) compared **as strings** against a fresh Strapi read — 3 non-ASCII character(s) present (U+2013) and all survived byte-identical.
+- **`order` is a number:** 12/12 value(s) compared, each `typeof === 'number'` in Sanity and equal to the Strapi integer — `faqItem-1`=1, `faqItem-2`=2, `faqItem-3`=3, `faqItem-4`=4, `faqItem-5`=5, `faqItem-6`=6, `faqItem-7`=7, `faqItem-8`=8, `faqItem-9`=9, `faqItem-10`=10, `faqItem-11`=11, `faqItem-12`=12. `count(*[_type=="faqItem" && defined(order)])` = 12.
+- **Field guards:** never triggered — every source row carried string `question`/`answer`/`category` values and an integer `order`; nothing was coerced.
+- `count(*[_type=="faqItem" && _id in path("drafts.**")])` = 0.
+- Source endpoint is `/api/faq-items` (kebab-case plural); the Sanity `_type` is `faqItem` (camelCase) — different spellings, deliberately.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `job` = 8, `testimonial` = 8.
+- Re-confirmed out-of-band with a throwaway script using a **fresh** `@sanity/client` (no harness
+  code, `useCdn: false`), which reproduced every number above independently: Strapi
+  `pagination[pageSize]=100` → 12 items with `total: 12`; `pagination[pageSize]=5` → `pageCount: 3`,
+  5 items on page 1, 12 items over 3 pages, identical id set `[1…12]`; Sanity `count` = 12,
+  `defined(category._ref)` = 0, `typeof category` = `'string'` on all 12, 36/36 scalar strings
+  identical to Strapi at the code-point level (including the 3 U+2013 en-dashes), 12/12 `order`
+  values `typeof 'number'` and equal, 0 `drafts.*` ids, every document carrying exactly the field
+  set `question, answer, category, order`, and label counts General 5 / Process 4 / Services 2 /
+  Pricing 1. The script was deleted afterwards.

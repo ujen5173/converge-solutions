@@ -1,6 +1,7 @@
 import type { TypeMigration } from '../lib/migration'
 import author from './author'
 import category from './category'
+import faqItem from './faqItem'
 import job from './job'
 import service from './service'
 import testimonial from './testimonial'
@@ -15,6 +16,7 @@ export const migrations: Record<string, TypeMigration> = {
   service,
   job,
   testimonial,
+  faqItem,
 }
 
 export const migrationNames = Object.keys(migrations)
