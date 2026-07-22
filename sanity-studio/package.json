@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "sanity dev",
     "build": "sanity build",
-    "start": "sanity start"
+    "start": "sanity start",
+    "migrate": "tsx scripts/migrate.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@sanity/vision": "^3.99.0",
@@ -16,7 +18,10 @@
     "styled-components": "^6.1.15"
   },
   "devDependencies": {
+    "@sanity/client": "^7.24.0",
     "@types/react": "^18.3.12",
+    "dotenv": "^17.4.2",
+    "tsx": "^4.23.1",
     "typescript": "^5.6.3"
   }
 }

@@ -1,0 +1,47 @@
+import type { StrapiEntry } from './strapi'
+import type { SanityDoc } from './sanity'
+
+/**
+ * The contract every per-type mapper implements. Adding a new type to the
+ * migration should mean writing one of these — not touching the runner.
+ */
+export interface TypeMigration {
+  /** Sanity `_type`. */
+  type: string
+  /** Strapi plural API id, e.g. 'categories'. */
+  source: string
+  /** Strapi relation/component fields to populate (Strapi 5 populates nothing by default). */
+  populate?: string[]
+  /** Deterministic `_id` prefix — PLAN.md §6.1. `_id` = `${idPrefix}-${strapiNumericId}`. */
+  idPrefix: string
+  /** Map one Strapi entry to one Sanity document. Throw to fail just this document. */
+  map: (entry: StrapiEntry) => SanityDoc
+  /** Third column of the `_id` mapping table in MIGRATION_LOG.md. */
+  label?: (entry: StrapiEntry) => string | undefined
+  /** Heading for that column. Defaults to 'slug'. */
+  labelHeading?: string
+  /**
+   * Optional per-type assertions on a document read back from Sanity.
+   * Return a list of human-readable mismatch strings (empty = OK).
+   */
+  spotCheck?: (fetched: SanityDoc, mapped: SanityDoc) => string[]
+}
+
+/** `_id` for a Strapi entry under this migration. */
+export function sanityIdFor(migration: TypeMigration, entry: StrapiEntry): string {
+  return `${migration.idPrefix}-${entry.id}`
+}
+
+/** `{_type:'slug', current: ...}` from a Strapi `uid` string — PLAN.md §5.2. */
+export function toSlug(value: unknown): { _type: 'slug'; current: string } | undefined {
+  if (typeof value !== 'string' || value.length === 0) return undefined
+  return { _type: 'slug', current: value }
+}
+
+/** Drop keys whose value is `undefined`, so they are omitted rather than nulled. */
+export function compact<T extends Record<string, unknown>>(obj: T): T {
+  for (const key of Object.keys(obj)) {
+    if (obj[key] === undefined) delete obj[key]
+  }
+  return obj
+}

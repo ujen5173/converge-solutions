@@ -139,3 +139,53 @@ created**; `projectId` falls back to the literal `'placeholder'` so the build ru
 
 Blocked on Phase 0 preconditions: a Sanity project, dataset, and write token must exist
 before `content-migrator` can run. See PLAN.md §0.
+
+---
+
+## Phase 2 — `category` (agent: content-migrator)
+
+**Date:** 2026-07-22
+**Source:** `GET /api/categories`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **4** |
+| Target count (Sanity `count(*[_type=="category"])`) | **4** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | slug |
+| --- | --- | --- | --- |
+| 1 | `ifi2yyn5m95vcen8imf0o8sv` | `category-1` | `cloud-infrastructure` |
+| 2 | `v3jgcmjto7gyl5p0tpght2kd` | `category-2` | `engineering` |
+| 3 | `egavqdsd0d4omjnxw7hkpt4w` | `category-3` | `strategy` |
+| 4 | `dw089aj5ok6sn03oqz43kc0z` | `category-4` | `company-news` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- **Supersedes the "Phases 2–6 — NOT STARTED" section above**, which was accurate when written.
+  Phase 2 is now in progress: `category` is done, the other five leaf types are not.
+- Reusable harness added at `sanity-studio/scripts/` — `npx tsx scripts/migrate.ts <type>`.
+  `lib/strapi.ts` (paginated fetch), `lib/sanity.ts` (client + transaction), `lib/log.ts`
+  (appends these report blocks), `lib/migration.ts` (per-type contract), `types/<type>.ts`
+  (mappers), `types/index.ts` (registry). Adding a type = one mapper module + one registry line.
+- Pagination was exercised against a multi-page collection (`faq-items` at `pageSize=5`):
+  12 entries over 3 pages, matching `meta.pagination.total` — the runner does not assume one page.
+- Dataset baseline before this run: `count(*[_type=="category"])` = 0; the only documents present
+  were 12 `system.*` docs (`system.group`, `system.retention`), excluded from all counts.
+- Read-back verification queried Sanity independently of the runner:
+  `count(*[_type=="category"])` = **4**, `count(*[_type=="category" && _id in path("drafts.**")])` = **0**,
+  and all four `slug` values are `{_type:'slug', current:'…'}` objects, not bare strings.
