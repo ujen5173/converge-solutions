@@ -385,3 +385,59 @@ None.
   `defined(type)` = 0, `defined(employmentType)` = 8, 8/8 `postedDate` strings byte-identical to
   Strapi, 24/24 arrays in source order, 104/104 array items plain strings with no `_key`,
   0 `drafts.*` ids, all 8 slugs equal to their Strapi `uid`. The script was deleted afterwards.
+
+---
+
+## Phase 2 — `testimonial` (agent: content-migrator)
+
+**Date:** 2026-07-22
+**Source:** `GET /api/testimonials`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **8** |
+| Target count (Sanity `count(*[_type=="testimonial"])`) | **8** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | authorName — company |
+| --- | --- | --- | --- |
+| 1 | `bnajju5uw68d99wxr5oifziu` | `testimonial-1` | `Rajesh Shrestha — Himalayan United Bank` |
+| 2 | `uufsci0uxw10kokqc4ekb3b6` | `testimonial-2` | `Anisha Gurung — IronPeak Fitness` |
+| 3 | `lzht1jri9rt3778vog9qf9gm` | `testimonial-3` | `Sarah Whitfield — Meridian Logistics` |
+| 4 | `s8quc32asujy7jkgqmntcwkn` | `testimonial-4` | `Dr. Alan Reyes — Northgate Health` |
+| 5 | `ze0mcgi0ihkt1rjb9m3l7ae6` | `testimonial-5` | `James Okafor — Atlas Retail Group` |
+| 6 | `mgo9pzpku22tchpwg3cgfmp1` | `testimonial-6` | `Michelle Tran — FinEdge Capital` |
+| 7 | `jzn9wtu7wa6w8ch6i9n1ai4s` | `testimonial-7` | `Robert Castellanos — Bluepeak Manufacturing` |
+| 8 | `sldv17tq8cy5k1mlr5gb9zvv` | `testimonial-8` | `Patricia Nwosu — Veridian Energy` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="testimonial"])` = **8**.
+- **`featured: false` is WRITTEN, not omitted (PLAN.md §5.6):** `count(*[_type=="testimonial" && defined(featured)])` = **8** — every document stores the field. Breakdown: `featured == true` = **4** (source: 4), `featured == false` = **4** (source: 4). GROQ filters on `featured == true` therefore see a real boolean on all 8 document(s).
+- Per-document `featured` round-trip: `testimonial-1` `true` → `true`; `testimonial-2` `true` → `true`; `testimonial-3` `true` → `true`; `testimonial-4` `true` → `true`; `testimonial-5` `false` → `false`; `testimonial-6` `false` → `false`; `testimonial-7` `false` → `false`; `testimonial-8` `false` → `false`.
+- **Scalars byte-exact:** 32 non-empty `quote`/`authorName`/`authorRole`/`company` value(s) compared **as strings** against a fresh Strapi read — all characters are ASCII (no curly apostrophes or em-dashes in the source), so nothing could be mangled by an encoding round-trip.
+- **`order` is a number:** 8/8 value(s) compared, each `typeof === 'number'` in Sanity and equal to the Strapi integer — `testimonial-1`=1, `testimonial-2`=2, `testimonial-3`=3, `testimonial-4`=4, `testimonial-5`=5, `testimonial-6`=6, `testimonial-7`=7, `testimonial-8`=8.
+- **`authorName`/`authorRole` stay denormalised strings (PLAN.md §6.4):** `count(*[_type=="testimonial" && defined(author)])` = **0** — no testimonial was "improved" into a reference to the `author` documents.
+- **Field guards:** never triggered — every source row carried a real boolean `featured` and an integer `order`; nothing was coerced or defaulted.
+- `count(*[_type=="testimonial" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `job` = 8.
+- Re-confirmed out-of-band with a throwaway script using a **fresh** `@sanity/client` (no harness
+  code, `useCdn: false`), which reproduced every number above independently: 8 documents,
+  `defined(featured)` = 8, `featured == true` = 4, `featured == false` = 4 (matching 4/4 in Strapi),
+  32/32 scalar strings identical to Strapi at the code-point level, 8/8 `order` values `typeof
+  'number'`, `defined(author)` = 0, 0 `drafts.*` ids, and every document carrying exactly the field
+  set `quote, authorName, authorRole, company, featured, order`. The script was deleted afterwards.
