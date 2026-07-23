@@ -4,6 +4,7 @@ import author from './author'
 import category from './category'
 import faqItem from './faqItem'
 import global from './global'
+import homepage from './homepage'
 import job from './job'
 import project from './project'
 import service from './service'
@@ -23,6 +24,7 @@ export const migrations: Record<string, TypeMigration> = {
   testimonial,
   faqItem,
   global,
+  homepage,
 }
 
 export const migrationNames = Object.keys(migrations)

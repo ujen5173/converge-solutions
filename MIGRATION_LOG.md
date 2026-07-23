@@ -651,3 +651,47 @@ None.
 - `count(*[_type=="global" && _id in path("drafts.**")])` = 0.
 - Source endpoint is the SINGULAR `/api/global` (a Strapi single type), fetched with `fetchSingle` — its `data` is one object, not an array.
 - Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `job` = 8, `testimonial` = 8, `faqItem` = 12.
+
+---
+
+## Phase 2 — `homepage` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/homepage`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **1** |
+| Target count (Sanity `count(*[_type=="homepage"])`) | **1** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | heroTitle |
+| --- | --- | --- | --- |
+| 1 | `izcejh9osltyo70i4y9a1nr1` | `homepage` | `Where great ideas and great engineering converge` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="homepage"])` = **1**, all with the bare fixed `_id == "homepage"`.
+- **Singleton `_id` (PLAN.md §2.2 line 250 / §3):** the document uses the bare string `"homepage"`, NOT `homepage-1` — nothing references a singleton. `count(*[_type=="homepage" && _id=="homepage"])` = **1**; no `homepage-<numericId>` document exists.
+- **Every component-array item is keyed (PLAN.md §5.4 — the load-bearing invariant):** `count(*[_type=="homepage"][0].stats[!defined(_key)])` = 0; `count(*[_type=="homepage"][0].processSteps[!defined(_key)])` = 0; `count(*[_type=="homepage"][0].industries[!defined(_key)])` = 0; `count(*[_type=="homepage"][0].whyUs[!defined(_key)])` = 0. Each item's `_key` is `String(Strapi component id)`, order preserved, Strapi's inner `id` dropped.
+- **Component array item counts:** `stats` = 4, `processSteps` = 4, `industries` = 6, `whyUs` = 6.
+- **`seo` unset — faithful:** source `seo` is `null`, so the key is omitted rather than written as `null` or `{}` (PLAN.md §3). `defined(seo)` on the stored doc = false.
+- **Scalars byte-exact:** 8 non-empty value(s) across heroEyebrow/heroTitle/heroSubtitle/missionTitle/missionText/processTitle/industriesTitle/whyUsTitle compared **as strings** against a fresh `fetchSingle('/api/homepage')` read — 3 non-ASCII character(s) present (U+00B7) and all survived byte-identical.
+- **No references, no media:** `homepage` has 0 relations and — the source schema and every component has NO media field — 0 image/media fields, so nothing is skipped and no Strapi URL is inlined.
+- `count(*[_type=="homepage" && _id in path("drafts.**")])` = 0.
+- Source endpoint is the SINGULAR `/api/homepage` (a Strapi single type), fetched with `fetchSingle` — its `data` is one object, not an array.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1.
