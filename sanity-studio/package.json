@@ -7,6 +7,7 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "start": "sanity start",
+    "deploy": "sanity deploy",
     "migrate": "tsx scripts/migrate.ts",
     "typecheck": "tsc --noEmit"
   },
