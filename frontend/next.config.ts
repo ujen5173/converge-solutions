@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
 
-const STRAPI_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL ?? "http://localhost:1337";
 const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
 
-const strapi = new URL(STRAPI_URL);
+// Sanity's image CDN — where CMS-hosted media (e.g. team/author photos) is served
+// from once editors upload it. Content itself is read server-side, so it needs no
+// CSP entry; only browser-loaded images do.
+const SANITY_IMAGE_CDN = "https://cdn.sanity.io";
+
 const isDev = process.env.NODE_ENV === "development";
 
 /**
@@ -29,9 +31,9 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${POSTHOG_HOST}`,
   // Tailwind v4 and the GSAP/Three inline styles both need this.
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${STRAPI_URL}`,
+  `img-src 'self' data: blob: ${SANITY_IMAGE_CDN}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${STRAPI_URL} ${POSTHOG_HOST}${isDev ? " ws: http://localhost:*" : ""}`,
+  `connect-src 'self' ${POSTHOG_HOST}${isDev ? " ws: http://localhost:*" : ""}`,
   // The contact page embeds a Google Maps iframe from `global.mapEmbedUrl`.
   "frame-src 'self' https://www.google.com https://maps.google.com",
   "media-src 'self'",
@@ -82,16 +84,16 @@ const nextConfig: NextConfig = {
 
   images: {
     /**
-     * Nothing renders CMS-hosted media today, but uploads already live in
-     * Strapi's media library — without this the first image added to a schema
-     * fails at runtime rather than at build time.
+     * No page renders CMS-hosted media yet, but the schema has image fields
+     * (author/team `userImage`) that editors will populate. Allowing Sanity's
+     * image CDN now means the first uploaded photo works at runtime instead of
+     * throwing.
      */
     remotePatterns: [
       {
-        protocol: strapi.protocol.replace(":", "") as "http" | "https",
-        hostname: strapi.hostname,
-        port: strapi.port || undefined,
-        pathname: "/uploads/**",
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+        pathname: "/images/**",
       },
     ],
   },

@@ -1,8 +1,8 @@
 "use server";
 
 import { looksAutomated } from "@/lib/bot-check";
+import { INBOX, sendFormEmail } from "@/lib/email";
 import { allowRequest } from "@/lib/rate-limit";
-import { postApi } from "@/lib/strapi";
 
 export interface SummitFormState {
   status: "idle" | "success" | "error";
@@ -76,14 +76,19 @@ export async function submitSummit(
     return { status: "error", message: "Please enter a valid email address." };
   }
 
-  const ok = await postApi("summit-applications", {
-    name,
-    email,
-    link: field("link"),
-    role: field("role"),
-    hardest: field("hardest"),
-    wouldHide,
-    runSummary: field("runSummary"),
+  const ok = await sendFormEmail({
+    to: INBOX.careers,
+    subject: `Summit egg claim — ${name}`,
+    replyTo: email,
+    fields: [
+      ["Name", name],
+      ["Email", email],
+      ["Link", field("link")],
+      ["Role", field("role")],
+      ["Hardest egg", field("hardest")],
+      ["Egg they'd hide", wouldHide],
+      ["Run summary", field("runSummary")],
+    ],
   });
 
   if (!ok) {
