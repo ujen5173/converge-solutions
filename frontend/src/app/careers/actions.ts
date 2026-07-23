@@ -1,8 +1,8 @@
 "use server";
 
 import { looksAutomated } from "@/lib/bot-check";
+import { INBOX, sendFormEmail, type FormAttachment } from "@/lib/email";
 import { allowRequest } from "@/lib/rate-limit";
-import { postApi, uploadFile } from "@/lib/strapi";
 
 export interface ApplicationFormState {
   status: "idle" | "success" | "error";
@@ -131,27 +131,30 @@ export async function submitApplication(
       "We couldn't submit your application right now. Please email it to careers@convergesolutions.com and we'll pick it up from there.",
   };
 
-  // Uploading first means a storage failure never creates an application entry
-  // that points at nothing — the candidate is told to email us instead.
-  // Each file goes up on its own call so the returned IDs can't be mismatched.
-  const cvId = await uploadFile(cv!);
-  if (cvId === null) return failure;
+  // The validated files become email attachments. Read them into buffers here —
+  // the size cap above already bounds how much we pull into memory.
+  const attachments: FormAttachment[] = [
+    { filename: cv!.name, content: Buffer.from(await cv!.arrayBuffer()) },
+  ];
+  if (coverLetter?.size) {
+    attachments.push({
+      filename: coverLetter.name,
+      content: Buffer.from(await coverLetter.arrayBuffer()),
+    });
+  }
 
-  const coverLetterId = coverLetter?.size
-    ? await uploadFile(coverLetter)
-    : null;
-  if (coverLetter?.size && coverLetterId === null) return failure;
-
-  // If this is rejected, the CMS deletes the files it just refused, so there's
-  // nothing to clean up from here.
-  const ok = await postApi("job-applications", {
-    jobTitle,
-    jobSlug,
-    fullName,
-    email,
-    notes,
-    cv: cvId,
-    coverLetter: coverLetterId,
+  const ok = await sendFormEmail({
+    to: INBOX.careers,
+    subject: `Job application — ${jobTitle || jobSlug || "General"} — ${fullName}`,
+    replyTo: email,
+    fields: [
+      ["Applicant", fullName],
+      ["Email", email],
+      ["Position", jobTitle],
+      ["Job slug", jobSlug],
+      ["Notes", notes],
+    ],
+    attachments,
   });
 
   if (!ok) return failure;

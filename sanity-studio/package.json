@@ -1,0 +1,29 @@
+{
+  "name": "sanity-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Converge Solutions — Sanity Studio v3",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "start": "sanity start",
+    "migrate": "tsx scripts/migrate.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/vision": "^3.99.0",
+    "marked": "^18.0.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.99.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@sanity/client": "^7.24.0",
+    "@types/jsdom": "^28.0.3",
+    "@types/react": "^18.3.12",
+    "dotenv": "^17.4.2",
+    "tsx": "^4.23.1",
+    "typescript": "^5.6.3"
+  }
+}

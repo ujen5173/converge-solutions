@@ -1,8 +1,8 @@
 "use server";
 
 import { looksAutomated } from "@/lib/bot-check";
+import { INBOX, sendFormEmail } from "@/lib/email";
 import { allowRequest } from "@/lib/rate-limit";
-import { postApi } from "@/lib/strapi";
 
 export interface ContactFormState {
   status: "idle" | "success" | "error";
@@ -75,14 +75,19 @@ export async function submitContact(
     return { status: "error", message: "Please enter a valid email address." };
   }
 
-  const ok = await postApi("contact-submissions", {
-    firstName,
-    lastName,
-    email,
-    phone,
-    company,
-    message,
-    source,
+  const fullName = `${firstName} ${lastName}`.trim();
+  const ok = await sendFormEmail({
+    to: INBOX.contact,
+    subject: `New contact message — ${fullName}`,
+    replyTo: email,
+    fields: [
+      ["Name", fullName],
+      ["Email", email],
+      ["Phone", phone],
+      ["Company", company],
+      ["Heard about us via", source],
+      ["Message", message],
+    ],
   });
 
   if (!ok) {
