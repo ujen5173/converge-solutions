@@ -505,3 +505,57 @@ None.
   values `typeof 'number'` and equal, 0 `drafts.*` ids, every document carrying exactly the field
   set `question, answer, category, order`, and label counts General 5 / Process 4 / Services 2 /
   Pricing 1. The script was deleted afterwards.
+
+---
+
+## Phase 2 — `project` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/projects`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **8** |
+| Target count (Sanity `count(*[_type=="project"])`) | **8** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | slug |
+| --- | --- | --- | --- |
+| 1 | `ki19lgb7vw5jxpsx96jppxd8` | `project-1` | `kiosk-banking-platform` |
+| 2 | `v3p4aky8x449v0iqg6lhkru9` | `project-2` | `gym-automation-system` |
+| 3 | `p7yswnrep9l03mb8q23r3ivl` | `project-3` | `meridian-fleet-platform` |
+| 4 | `envmrnatdo1dioej9hepxh2g` | `project-4` | `northgate-patient-portal` |
+| 5 | `z1bysy38wkigqqx1z1ku1uje` | `project-5` | `atlas-cloud-migration` |
+| 6 | `zaegdskmxo430eeukons0kdf` | `project-6` | `finedge-technology-strategy` |
+| 7 | `ji3p4t54uihx4a57x6ug7869` | `project-7` | `bluepeak-iot-analytics` |
+| 8 | `wikhljl5zex4o3fey0rh8p8v` | `project-8` | `veridian-erp-modernization` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="project"])` = **8**.
+- **`service` references all resolve (PLAN.md §6.2/§6.3):** `count(*[_type=="project" && defined(service)])` = **8** (source: 8); 0 dangling, 0 pointing at a non-`service` document. Resolution table: `project-1` → `service-1` ✓ (custom-software-development); `project-2` → `service-4` ✓ (digital-transformation); `project-3` → `service-1` ✓ (custom-software-development); `project-4` → `service-4` ✓ (digital-transformation); `project-5` → `service-3` ✓ (cloud-solutions); `project-6` → `service-2` ✓ (it-consulting); `project-7` → `service-1` ✓ (custom-software-development); `project-8` → `service-4` ✓ (digital-transformation).
+- Per-document `service` round-trip vs Strapi relation id: `project-1` → `service-1`; `project-2` → `service-4`; `project-3` → `service-1`; `project-4` → `service-4`; `project-5` → `service-3`; `project-6` → `service-2`; `project-7` → `service-1`; `project-8` → `service-4`.
+- **`featured: false` is WRITTEN, not omitted (PLAN.md §5.6):** `count(*[_type=="project" && defined(featured)])` = **8**. Breakdown: `featured == true` = **3** (source: 3), `featured == false` = **5** (source: 5).
+- **`seo` unset on all documents — faithful:** `count(*[_type=="project" && defined(seo)])` = **0**; every source row has `seo: null`, so the key is omitted rather than written as `null` or `{}`.
+- **Scalars byte-exact:** 88 non-empty value(s) across `title`/`client`/`industry`/`year`/`summary`/`challenge`/`approach`/`solution`/`testimonialQuote`/`testimonialAuthor`/`testimonialRole` compared **as strings** against a fresh Strapi read — all characters are ASCII. `year` stays a **string** (e.g. "2025"), never parsed to a number.
+- **`testimonialQuote`/`testimonialAuthor`/`testimonialRole` stay denormalised strings (PLAN.md §6.4)** — not converted into references to the `testimonial` documents.
+- **`results` `_key` + order:** 24 `stat` item(s) checked, 0 retaining Strapi's `id`; 8/8 arrays matched source order element-for-element (Strapi component `id` → Sanity `_key`, plus value/label).
+- **`tags` are primitives (PLAN.md §5.3):** 38 item(s) checked, 0 non-string; 8/8 arrays matched source order element-for-element.
+- Per-document array counts: `project-1`: results=3, tags=5; `project-2`: results=3, tags=5; `project-3`: results=3, tags=5; `project-4`: results=3, tags=5; `project-5`: results=3, tags=5; `project-6`: results=3, tags=4; `project-7`: results=3, tags=5; `project-8`: results=3, tags=4.
+- **Field guards:** never triggered — every source row carried a real boolean `featured` and a `tags` array of strings; nothing was coerced or skipped.
+- `count(*[_type=="project" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `job` = 8, `testimonial` = 8, `faqItem` = 12.

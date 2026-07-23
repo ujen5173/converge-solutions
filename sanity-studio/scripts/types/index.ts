@@ -3,6 +3,7 @@ import author from './author'
 import category from './category'
 import faqItem from './faqItem'
 import job from './job'
+import project from './project'
 import service from './service'
 import testimonial from './testimonial'
 
@@ -14,6 +15,7 @@ export const migrations: Record<string, TypeMigration> = {
   category,
   author,
   service,
+  project,
   job,
   testimonial,
   faqItem,
