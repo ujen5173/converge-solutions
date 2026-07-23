@@ -695,3 +695,48 @@ None.
 - `count(*[_type=="homepage" && _id in path("drafts.**")])` = 0.
 - Source endpoint is the SINGULAR `/api/homepage` (a Strapi single type), fetched with `fetchSingle` — its `data` is one object, not an array.
 - Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1.
+
+---
+
+## Phase 2 — `aboutPage` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/about-page`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **1** |
+| Target count (Sanity `count(*[_type=="aboutPage"])`) | **1** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | heroTitle |
+| --- | --- | --- | --- |
+| 1 | `z18d0ftpftp4q6uwsrzp53b1` | `aboutPage` | `World-class software, built in Kathmandu` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="aboutPage"])` = **1**, all with the bare fixed `_id == "aboutPage"`.
+- **Singleton `_id` (PLAN.md §2.2 line 250 / §3):** the document uses the bare string `"aboutPage"`, NOT `aboutPage-1` — nothing references a singleton. `count(*[_type=="aboutPage" && _id=="aboutPage"])` = **1**; no `aboutPage-<numericId>` document exists. Source endpoint is the KEBAB-CASE `/api/about-page` (a Strapi single type), fetched with `fetchSingle` — its `data` is one object, not an array.
+- **Every component-array item is keyed (PLAN.md §5.4 — the load-bearing invariant):** `count(*[_id=="aboutPage"][0].milestones[!defined(_key)])` = 0; `count(*[_id=="aboutPage"][0].values[!defined(_key)])` = 0; `count(*[_id=="aboutPage"][0].team[!defined(_key)])` = 0; `count(*[_id=="aboutPage"][0].stats[!defined(_key)])` = 0. Each item's `_key` is `String(Strapi component id)`, order preserved, Strapi's inner `id` dropped.
+- **Component array item counts:** `milestones` = 8, `values` = 6, `team` = 4, `stats` = 4.
+- **`userImage` UNSET on every team member (PLAN.md §7 / ground rule #4 — CRITICAL):** `count(*[_id=="aboutPage"][0].team)` = **4** member(s), `count(*[_id=="aboutPage"][0].team[defined(userImage)])` = **0**. The Strapi `shared.team-member` component has no image field, so nothing was mapped; `userImage` is a Sanity-only field left for editors to populate (0 stored member(s) carry the key).
+- **No image OPEN QUESTION:** the Strapi team-member component exposes only name/role/bio/funFact — no avatar/photo/image field resolved, so there was nothing that could have been mapped into `userImage`.
+- **`seo` unset — faithful:** source `seo` is `null`, so the key is omitted rather than written as `null` or `{}` (PLAN.md §3). `defined(seo)` on the stored doc = false.
+- **Scalars byte-exact:** 8 non-empty value(s) across heroTitle/heroText/storyTitle/storyText/globalTitle/globalText/milestonesTitle/valuesTitle compared **as strings** against a fresh `fetchSingle('/api/about-page')` read — all characters are ASCII.
+- **No references, no media:** `aboutPage` has 0 relations and 0 image/media fields in the source, so nothing is skipped and no Strapi URL is inlined.
+- `count(*[_type=="aboutPage" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1, `homepage` = 1.

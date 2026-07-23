@@ -1,4 +1,5 @@
 import type { TypeMigration } from '../lib/migration'
+import aboutPage from './aboutPage'
 import article from './article'
 import author from './author'
 import category from './category'
@@ -25,6 +26,7 @@ export const migrations: Record<string, TypeMigration> = {
   faqItem,
   global,
   homepage,
+  aboutPage,
 }
 
 export const migrationNames = Object.keys(migrations)
