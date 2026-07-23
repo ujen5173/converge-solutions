@@ -8,8 +8,10 @@ import faqItem from './faqItem'
 import global from './global'
 import homepage from './homepage'
 import job from './job'
+import privacyPolicy from './privacyPolicy'
 import project from './project'
 import service from './service'
+import termsOfService from './termsOfService'
 import testimonial from './testimonial'
 
 /**
@@ -29,6 +31,8 @@ export const migrations: Record<string, TypeMigration> = {
   homepage,
   aboutPage,
   careersPage,
+  privacyPolicy,
+  termsOfService,
 }
 
 export const migrationNames = Object.keys(migrations)

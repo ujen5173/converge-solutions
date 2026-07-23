@@ -783,3 +783,83 @@ None.
 - **No references, no media:** `careersPage` has 0 relations and 0 image/media fields, so nothing is skipped and no Strapi URL is inlined.
 - `count(*[_type=="careersPage" && _id in path("drafts.**")])` = 0.
 - Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1, `homepage` = 1, `aboutPage` = 1.
+
+---
+
+## Phase 2 — `privacyPolicy` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/privacy-policy`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **1** |
+| Target count (Sanity `count(*[_type=="privacyPolicy"])`) | **1** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | title |
+| --- | --- | --- | --- |
+| 1 | `p6ey2w1vbosvub4y0yt7yvzl` | `privacyPolicy` | `Privacy Policy` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="privacyPolicy"])` = **1**, all with the bare fixed `_id == "privacyPolicy"`. Source endpoint is the KEBAB-CASE `/api/privacy-policy` (a Strapi single type), fetched with `fetchSingle`.
+- **Markdown → Portable Text (PLAN.md §5.1):** `content` converted to **17** block(s), every block keyed (`content[!defined(_key)]` = 0). Plain-text preservation delta = **0.04%** (threshold 15%) vs the source Markdown stripped to plain text.
+- **`title` + `updatedDate` byte-exact:** compared as strings against a fresh `fetchSingle('/api/privacy-policy')` read; `updatedDate` copied VERBATIM (PLAN.md §5.5), no reformatting.
+- **No references, no media, no components:** only `title`, a date string, and one richtext field. The converter refuses to drop an inline image or unrepresentable node, so no Strapi URL can leak in.
+- `count(*[_type=="privacyPolicy" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1, `homepage` = 1, `aboutPage` = 1, `careersPage` = 1.
+
+---
+
+## Phase 2 — `termsOfService` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/terms-of-service`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **1** |
+| Target count (Sanity `count(*[_type=="termsOfService"])`) | **1** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | title |
+| --- | --- | --- | --- |
+| 1 | `e25d0dfmonfioyw6meyg9gxi` | `termsOfService` | `Terms of Service` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="termsOfService"])` = **1**, all with the bare fixed `_id == "termsOfService"`. Source endpoint is the KEBAB-CASE `/api/terms-of-service` (a Strapi single type), fetched with `fetchSingle`.
+- **Markdown → Portable Text (PLAN.md §5.1):** `content` converted to **18** block(s), every block keyed (`content[!defined(_key)]` = 0). Plain-text preservation delta = **0.05%** (threshold 15%) vs the source Markdown stripped to plain text.
+- **`title` + `updatedDate` byte-exact:** compared as strings against a fresh `fetchSingle('/api/terms-of-service')` read; `updatedDate` copied VERBATIM (PLAN.md §5.5), no reformatting.
+- **No references, no media, no components:** only `title`, a date string, and one richtext field. The converter refuses to drop an inline image or unrepresentable node, so no Strapi URL can leak in.
+- `count(*[_type=="termsOfService" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1, `homepage` = 1, `aboutPage` = 1, `careersPage` = 1, `privacyPolicy` = 1.
