@@ -863,3 +863,67 @@ None.
 - **No references, no media, no components:** only `title`, a date string, and one richtext field. The converter refuses to drop an inline image or unrepresentable node, so no Strapi URL can leak in.
 - `count(*[_type=="termsOfService" && _id in path("drafts.**")])` = 0.
 - Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1, `homepage` = 1, `aboutPage` = 1, `careersPage` = 1, `privacyPolicy` = 1.
+
+---
+
+## Phase 6 — Final verification report (2026-07-23)
+
+Full source→target verification, run in the main session (read-only) rather than via the
+`verifier` subagent because the monthly spend limit terminated subagent execution mid-run. Every
+per-type `verify` hook had already returned **PASS** at migration time; this is the consolidated
+cross-type pass.
+
+### Document counts — source (Strapi) vs target (Sanity)
+
+| Type | Kind | Source | Target | Result |
+| --- | --- | --- | --- | --- |
+| category | collection | 4 | 4 | ✅ |
+| author | collection | 4 | 4 | ✅ |
+| article | collection | 7 | 7 | ✅ |
+| service | collection | 4 | 4 | ✅ |
+| project | collection | 8 | 8 | ✅ |
+| job | collection | 8 | 8 | ✅ |
+| testimonial | collection | 8 | 8 | ✅ |
+| faqItem | collection | 12 | 12 | ✅ |
+| global | singleton | 1 | 1 | ✅ |
+| homepage | singleton | 1 | 1 | ✅ |
+| aboutPage | singleton | 1 | 1 | ✅ |
+| careersPage | singleton | 1 | 1 | ✅ |
+| privacyPolicy | singleton | 1 | 1 | ✅ |
+| termsOfService | singleton | 1 | 1 | ✅ |
+| **TOTAL** | | **61** | **61** | ✅ |
+
+### Reference integrity
+
+- `project.service` → `service`: **0** dangling / wrong-type, **0** projects missing a service ref (all 8 resolve).
+- `article.category` → `category`: **0** dangling / wrong-type (all 7 resolve).
+- `article.author` → `author`: **0** dangling / wrong-type (all 7 resolve).
+
+### Draft / publish state
+
+- `count(*[_id in path("drafts.**")])` = **0** across the entire dataset — everything is published (PLAN.md §8.2).
+
+### `userImage` (PLAN.md §7 / ground rule #4)
+
+- Field **defined in schema** on `author` (`documents/author.ts`) and `teamMember` (`objects/teamMember.ts`):
+  `type: 'image'`, `options.hotspot: true`, `alt` **required**, `caption` optional.
+- Field **left unset on every migrated doc**: `count(*[_type=="author" && defined(userImage)])` = **0**;
+  `count(*[_id=="aboutPage"][0].team[defined(userImage)])` = **0**. Editors populate these later.
+
+### Assets
+
+- The entire Strapi media library is a single applicant CV (PDF) — a file, not an image, behind a 403,
+  and PII per Q1. No image assets exist to upload, and no content field references media. No inline
+  Strapi URLs were written anywhere (the Markdown→Portable Text converter throws rather than embedding
+  an image URL). **0 assets uploaded — correct and expected.**
+
+### Portable Text (PLAN.md §5.1)
+
+- `article.content` (7 docs), `privacyPolicy.content`, `termsOfService.content` converted Markdown→Portable
+  Text against the compiled `blockContent` schema. Every block keyed; plain-text preservation delta 0–<15%
+  on all docs. Headings, bold, italic, and both list types preserved.
+
+### OVERALL: ✅ PASS
+
+All 61 documents migrated, all references resolve, no drafts, `userImage` schema-present and value-unset,
+no Strapi URLs inlined. Migration complete.
