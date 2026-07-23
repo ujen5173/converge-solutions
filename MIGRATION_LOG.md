@@ -740,3 +740,46 @@ None.
 - **No references, no media:** `aboutPage` has 0 relations and 0 image/media fields in the source, so nothing is skipped and no Strapi URL is inlined.
 - `count(*[_type=="aboutPage" && _id in path("drafts.**")])` = 0.
 - Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1, `homepage` = 1.
+
+---
+
+## Phase 2 — `careersPage` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/careers-page`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **1** |
+| Target count (Sanity `count(*[_type=="careersPage"])`) | **1** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | heroTitle |
+| --- | --- | --- | --- |
+| 1 | `lcb599jly6cdqfo07wq5iikf` | `careersPage` | `Do the best work of your career, from Kathmandu` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="careersPage"])` = **1**, all with the bare fixed `_id == "careersPage"`.
+- **Singleton `_id` (PLAN.md §2.2 line 250):** the document uses the bare string `"careersPage"`, NOT `careersPage-1`. `count(*[_type=="careersPage" && _id=="careersPage"])` = **1**. Source endpoint is the KEBAB-CASE `/api/careers-page`, fetched with `fetchSingle`.
+- **Every component-array item is keyed (PLAN.md §5.4):** `cultureValues`[!_key] = 0; `benefits`[!_key] = 0; `hiringSteps`[!_key] = 0. Each `_key` is `String(Strapi component id)`, order preserved, inner `id` dropped.
+- **Component array item counts:** `cultureValues` = 6, `benefits` = 6, `hiringSteps` = 4.
+- **`seo` unset — faithful:** source `seo` is `null`, so the key is omitted (PLAN.md §3). `defined(seo)` = false.
+- **Scalars byte-exact:** 5 non-empty value(s) compared as strings against a fresh `fetchSingle('/api/careers-page')` read — all characters are ASCII.
+- **No references, no media:** `careersPage` has 0 relations and 0 image/media fields, so nothing is skipped and no Strapi URL is inlined.
+- `count(*[_type=="careersPage" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `article` = 7, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12, `global` = 1, `homepage` = 1, `aboutPage` = 1.
