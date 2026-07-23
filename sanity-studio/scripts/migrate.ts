@@ -11,7 +11,7 @@
 import { appendTypeReport, MIGRATION_LOG_PATH, type IdMappingRow } from './lib/log'
 import { sanityIdFor, stableStringify, type TypeMigration } from './lib/migration'
 import { countOfType, getSanityClient, replaceAll, type SanityDoc } from './lib/sanity'
-import { fetchCollection } from './lib/strapi'
+import { fetchCollection, fetchSingle, type StrapiEntry } from './lib/strapi'
 import { migrationNames, migrations } from './types/index'
 
 function usage(): never {
@@ -27,13 +27,25 @@ async function run(migration: TypeMigration, dryRun: boolean): Promise<number> {
   console.log(`\n=== migrate: ${type} (source: /api/${source}) ===`)
   if (dryRun) console.log('(dry run — nothing will be written to Sanity)')
 
-  // 1. Read every page from Strapi.
-  const { entries, reportedTotal, pagesFetched } = await fetchCollection(source, {
-    populate: migration.populate,
-  })
-  console.log(
-    `Strapi: fetched ${entries.length} entries over ${pagesFetched} page(s); meta.pagination.total = ${reportedTotal}`,
-  )
+  // 1. Read from Strapi. A single type returns one OBJECT (fetchSingle → treat as a
+  //    one-element set); a collection pages until `meta.pagination` is exhausted.
+  let entries: StrapiEntry[]
+  let reportedTotal: number
+  let pagesFetched: number
+  if (migration.single) {
+    const data = await fetchSingle(source, { populate: migration.populate })
+    entries = data ? [data] : []
+    reportedTotal = entries.length
+    pagesFetched = 1
+    console.log(`Strapi: fetched single type /api/${source} → ${entries.length} document(s).`)
+  } else {
+    ;({ entries, reportedTotal, pagesFetched } = await fetchCollection(source, {
+      populate: migration.populate,
+    }))
+    console.log(
+      `Strapi: fetched ${entries.length} entries over ${pagesFetched} page(s); meta.pagination.total = ${reportedTotal}`,
+    )
+  }
 
   const errors: string[] = []
   const mismatches: string[] = []

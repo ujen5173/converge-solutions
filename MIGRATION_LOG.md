@@ -610,3 +610,44 @@ None.
 - **Field guards:** never triggered — every source row carried a real boolean `featured`; nothing was coerced.
 - `count(*[_type=="article" && _id in path("drafts.**")])` = 0.
 - Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12.
+
+---
+
+## Phase 2 — `global` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/global`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **1** |
+| Target count (Sanity `count(*[_type=="global"])`) | **1** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | siteName |
+| --- | --- | --- | --- |
+| 1 | `yygwrymz3ns7pzg3143ojca7` | `global` | `Converge Solutions` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="global"])` = **1**, all with the bare fixed `_id == "global"`.
+- **Singleton `_id` (PLAN.md §2.2 line 250 / §3):** the document uses the bare string `"global"`, NOT `global-1` — nothing references a singleton, so the `${type}-${numericId}` convention does not apply. `count(*[_type=="global" && _id=="global"])` = **1**; no `global-<numericId>` document exists.
+- **No components, references, or media.** All ten fields are flat scalars — 0 component arrays (PLAN.md §5.4 `_key` handling N/A), 0 references to resolve, and 0 image/media fields (the source `global` schema has none), so no Strapi URL is inlined and nothing is skipped.
+- **Scalars byte-exact:** 10 non-empty value(s) (siteName, tagline, email, phone, address, linkedinUrl, twitterUrl, githubUrl, mapEmbedUrl, footerText) compared **as strings** against a fresh `fetchSingle('/api/global')` read — all characters are ASCII, so nothing could be mangled by an encoding round-trip.
+- `count(*[_type=="global" && _id in path("drafts.**")])` = 0.
+- Source endpoint is the SINGULAR `/api/global` (a Strapi single type), fetched with `fetchSingle` — its `data` is one object, not an array.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `job` = 8, `testimonial` = 8, `faqItem` = 12.

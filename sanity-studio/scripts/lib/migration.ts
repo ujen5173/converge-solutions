@@ -15,6 +15,17 @@ export interface TypeMigration {
   populate?: string[]
   /** Deterministic `_id` prefix — PLAN.md §6.1. `_id` = `${idPrefix}-${strapiNumericId}`. */
   idPrefix: string
+  /**
+   * Strapi SINGLE type (PLAN.md §1.1). Its REST response `data` is one OBJECT, not an
+   * array — the runner fetches it with `fetchSingle` and treats it as a one-element set.
+   */
+  single?: boolean
+  /**
+   * Fixed `_id` for a singleton (PLAN.md §2.2 line 250 / §3). A singleton uses a bare,
+   * hardcoded id (e.g. `global`, not `global-1`), because nothing references it; the
+   * `${idPrefix}-${id}` convention exists only so references resolve. Overrides `sanityIdFor`.
+   */
+  fixedId?: string
   /** Map one Strapi entry to one Sanity document. Throw to fail just this document. */
   map: (entry: StrapiEntry) => SanityDoc
   /** Third column of the `_id` mapping table in MIGRATION_LOG.md. */
@@ -35,8 +46,9 @@ export interface TypeMigration {
   verify?: (client: SanityClient) => Promise<{ notes?: string[]; mismatches?: string[] }>
 }
 
-/** `_id` for a Strapi entry under this migration. */
+/** `_id` for a Strapi entry under this migration. Singletons use their fixed `_id`. */
 export function sanityIdFor(migration: TypeMigration, entry: StrapiEntry): string {
+  if (migration.fixedId) return migration.fixedId
   return `${migration.idPrefix}-${entry.id}`
 }
 
