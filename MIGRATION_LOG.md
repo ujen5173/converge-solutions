@@ -559,3 +559,54 @@ None.
 - **Field guards:** never triggered — every source row carried a real boolean `featured` and a `tags` array of strings; nothing was coerced or skipped.
 - `count(*[_type=="project" && _id in path("drafts.**")])` = 0.
 - Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `job` = 8, `testimonial` = 8, `faqItem` = 12.
+
+---
+
+## Phase 2 — `article` (agent: content-migrator)
+
+**Date:** 2026-07-23
+**Source:** `GET /api/articles`
+**Result: PASS**
+
+| Metric | Value |
+| --- | --- |
+| Source count (Strapi) | **7** |
+| Target count (Sanity `count(*[_type=="article"])`) | **7** |
+| Mismatches | 0 |
+| Errors | 0 |
+
+### `_id` mapping
+
+| Strapi `id` | Strapi `documentId` | Sanity `_id` | slug |
+| --- | --- | --- | --- |
+| 1 | `rjweystc40g23xeg37cbqlwl` | `article-1` | `why-cloud-bills-grow` |
+| 2 | `xd2al4w1c46tiqn5nb58gd28` | `article-2` | `strangler-fig-legacy-modernization` |
+| 3 | `rc6ks9q5fhiszfzag6a48fk0` | `article-3` | `offline-first-software-nepal` |
+| 4 | `pnevji6cngxwxnnhlf5omb4k` | `article-4` | `choosing-software-development-partner` |
+| 5 | `nbfsjse8v8bqcs9ptai4col5` | `article-5` | `zero-trust-pragmatic-guide` |
+| 6 | `cvofb57rtduoy8lhq6vq9vxk` | `article-6` | `weekly-demos-software-delivery` |
+| 7 | `qd12y7zjf17wdk5dx46sjuuk` | `article-7` | `converge-twelve-years` |
+
+### Mismatches
+
+None.
+
+### Errors
+
+None.
+
+### Notes
+
+- Written with `createOrReplace` in a single transaction — re-running converges rather than duplicating.
+- All ids are published (no `drafts.*` prefix), per PLAN.md §8.2.
+- `count(*[_type=="article"])` = **7**.
+- **`category` references all resolve (PLAN.md §6.2/§6.3):** `count(*[_type=="article" && defined(category)])` = **7** (source: 7); 0 dangling, 0 non-`category`. Round-trip vs Strapi relation id: `article-1` → `category-1`; `article-2` → `category-2`; `article-3` → `category-2`; `article-4` → `category-3`; `article-5` → `category-1`; `article-6` → `category-2`; `article-7` → `category-4`.
+- **`author` references all resolve (PLAN.md §6.2/§6.3):** `count(*[_type=="article" && defined(author)])` = **7** (source: 7); 0 dangling, 0 non-`author`. Round-trip vs Strapi relation id: `article-1` → `author-3`; `article-2` → `author-1`; `article-3` → `author-1`; `article-4` → `author-2`; `article-5` → `author-1`; `article-6` → `author-1`; `article-7` → `author-2`.
+- **`featured: false` is WRITTEN, not omitted (PLAN.md §5.6):** `count(*[_type=="article" && defined(featured)])` = **7**. Breakdown: `featured == true` = **2** (source: 2), `featured == false` = **5** (source: 5).
+- **`seo` unset on all documents — faithful:** `count(*[_type=="article" && defined(seo)])` = **0**; every source row has `seo: null`, so the key is omitted rather than written as `null`/`{}`.
+- **Markdown → Portable Text (PLAN.md §5.1):** 7/7 article(s) carry non-empty `content`; 109 block(s) total, 0 without a `_key`. Marks/styles surviving: 33 heading block(s) (h2–h4), 20 list item(s) (bullet+number), 26 strong span(s), 4 emphasis span(s). Per-article: `article-1`: blocks=18, headings=4, listItems=4, strong=9, em=0; `article-2`: blocks=16, headings=4, listItems=4, strong=7, em=1; `article-3`: blocks=15, headings=6, listItems=0, strong=0, em=0; `article-4`: blocks=20, headings=5, listItems=8, strong=5, em=1; `article-5`: blocks=14, headings=6, listItems=0, strong=0, em=0; `article-6`: blocks=15, headings=4, listItems=4, strong=4, em=2; `article-7`: blocks=11, headings=4, listItems=0, strong=1, em=0.
+- **Content preservation:** worst plain-text delta (source Markdown stripped vs flattened Portable Text) = **0.00%** (threshold 15%). Per-article: `article-1`: src=2351 pt=2351 Δ=0.00%; `article-2`: src=2372 pt=2372 Δ=0.00%; `article-3`: src=2708 pt=2708 Δ=0.00%; `article-4`: src=2322 pt=2322 Δ=0.00%; `article-5`: src=2019 pt=2019 Δ=0.00%; `article-6`: src=2010 pt=2010 Δ=0.00%; `article-7`: src=1908 pt=1908 Δ=0.00%.
+- **Note — source has `*italic*` emphasis** (articles 2, 4, 6), beyond the "headings/bold/lists" audit summary; `em` is an allowed `blockContent` decorator, so it is preserved rather than dropped.
+- **Field guards:** never triggered — every source row carried a real boolean `featured`; nothing was coerced.
+- `count(*[_type=="article" && _id in path("drafts.**")])` = 0.
+- Previously migrated types re-checked and unchanged: `category` = 4, `author` = 4, `service` = 4, `project` = 8, `job` = 8, `testimonial` = 8, `faqItem` = 12.

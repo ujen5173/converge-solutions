@@ -1,4 +1,5 @@
 import type { TypeMigration } from '../lib/migration'
+import article from './article'
 import author from './author'
 import category from './category'
 import faqItem from './faqItem'
@@ -14,6 +15,7 @@ import testimonial from './testimonial'
 export const migrations: Record<string, TypeMigration> = {
   category,
   author,
+  article,
   service,
   project,
   job,
